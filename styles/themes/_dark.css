@@ -1,0 +1,8 @@
+/* Dark theme token overrides */
+
+[data-theme="dark"] {
+        --bg-color: var(--main-100);
+        --text-color: var(--main-w-100);
+        --toggle-border: var(--main-w-100);
+        --toggle-shadow: rgba(255, 255, 255, 0.1);
+    }

@@ -192,7 +192,9 @@ svg:hover {
 
 @media (max-width: 600px) {
     .button {
-        padding-bottom: px;
+        display: inline-block;
+        padding-top: 10px;
+        padding-bottom: 10px;
         padding-left: 0px;
         padding-right: 0px;
         font-size: 16px;
@@ -214,4 +216,17 @@ svg:hover {
 
 .button mailto:hover {
     color: var(--hero-text);
+}
+/* Press feedback — near-imperceptible scale for high-frequency controls */
+.button {
+    transition: color 1s ease, transform 160ms ease-out;
+}
+
+.tab-button {
+    transition: color 0.1s ease, transform 160ms ease-out;
+}
+
+.button:active,
+.tab-button:active {
+    transform: scale(0.97);
 }

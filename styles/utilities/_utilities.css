@@ -1,0 +1,221 @@
+/* Color / type / background utility classes and legacy <spanN> element styles.
+   Loaded in the last cascade layer so contextual overrides always win. */
+
+/* ============================================================
+   COLOR / UTILITY CLASSES
+   ============================================================ */
+
+.bg-space-color {
+    background: var(--main-w-100);
+}
+
+/* SPANS — used by legacy project pages via <spanN> tags */
+
+span1 {
+    color: var(--main-w-100);
+}
+
+spaname {
+    color: #DF2253;
+}
+
+span3 {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+span4 {
+    color: var(--span4);
+}
+
+/* LINKS WITH SVG */
+
+.links-svg {
+    color: var(--links-svg);
+}
+
+.links-svg a {
+    color: var(--links-svg);
+}
+
+.links-svg svg {
+    color: var(--links-svg);
+}
+
+/* WORKS COLORS */
+
+.bg-color-work {
+    background: var(--bg-works);
+    color: var(--text-work);
+}
+
+.bg-color-work p {
+    color: var(--text-work);
+}
+
+.bg-color-work span2 {
+    color: var(--main-68);
+}
+
+.bg-color-work h3 {
+    color: var(--main-w-100);
+}
+
+/* FOOTER COLORS*/
+
+.bg-black .box-L {
+    background: var(--bg-footer);
+    color: var(--main-w-100);
+    z-index: var(--z-content);
+}
+
+.bg-black {
+    background: var(--bg-footer);
+    color: var(--main-w-100);
+    z-index: var(--z-content);
+}
+
+.bg-black .links {
+    background: var(--bg-footer);
+    color: var(--main-w-100);
+    z-index: var(--z-content);
+}
+
+.bg-black span1 {
+    color: var(--main-w-100);
+    z-index: var(--z-content);
+}
+
+.bg-black h1 {
+    color: var(--main-w-100);
+    padding-top: 43px;
+    z-index: var(--z-content);
+}
+
+.bg-black p {
+    background: var(--bg-footer);
+    color: var(--main-w-100);
+    letter-spacing: 0.0em;
+    z-index: var(--z-content);
+}
+
+.bg-black a {
+    text-decoration: none;
+}
+
+.bg-black .button {
+    color: var(--main-w-100);
+}
+
+.bg-black span3 {
+    color: var(--main-w-100);
+}
+
+/* ABOUT COLORS */
+
+.bg-color-about {
+    background: var(--links-color2);
+    color: var(--main-w-100);
+}
+
+.bg-color-about p {
+    color: var(--main-w-100);
+}
+
+.bg-color-about span2 {
+    color: var(--main-w-90);
+}
+
+.bg-color-about h2 {
+    color: var(--main-w-100);
+}
+
+.bg-color-about .button .active {
+    color: var(--links-color2);
+    border-bottom: 2px solid var(--links-color2);
+}
+
+.bg-color-about #navbar {
+    color: var(--links-color2);
+    border-bottom: 2px solid var(--links-color2);
+}
+
+.type-black {
+    color: var(--main-100);
+}
+
+.type-white {
+    color: var(--main-w-100);
+}
+
+span {
+    color: var(--links-color100);
+}
+
+span2 {
+    color: var(--main-68);
+}
+
+span5 {
+    color: var(--gold-color);
+}
+
+.bg-color-hero2 {
+    background: var(--lab-bg);
+}
+
+.lab-bg {
+    background: var(--lab-bg);
+}
+
+.lab-page-colors {
+    background: var(--main-100);
+    color: var(--main-w-100);
+}
+
+.lab-page-colors #navbar {
+    background: var(--main-100);
+    color: var(--main-w-100);
+}
+
+.lab-page-colors .button:hover {
+    border-bottom: 2px solid var(--lab-bg);
+}
+
+.lab-page-colors .button:active {
+    color: var(--lab-bg);
+}
+
+.lab-page-colors .button:focus {
+    border-bottom: 2px solid var(--lab-bg);
+}
+
+.lab-page-colors .active {
+    border-bottom: 2px solid var(--lab-bg);
+    color: var(--main-w-100);
+}
+
+.bg-color-gold {
+    background: var(--gold-color);
+    color: var(--main-100);
+}
+
+.bg-color-gold .button {
+    background: var(--gold-color);
+    color: red;
+}
+
+
+/* Screen Reader Only */
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

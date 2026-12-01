@@ -159,6 +159,7 @@ a.svg-link: focus {
 .cursor_hand {
 
     cursor: var(--cursor);
+    display: block;
 }
 
 

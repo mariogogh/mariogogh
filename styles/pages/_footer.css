@@ -391,3 +391,15 @@ iframe {
     border: none;
     /* Remove a borda do iframe */
 }
+/* Inlined footer (replaces former iframe embed) */
+.site-footer {
+    position: relative;
+    min-height: 100vh;
+}
+
+.site-footer .section-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}

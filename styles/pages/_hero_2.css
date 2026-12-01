@@ -199,3 +199,9 @@
         padding: 0px;
     }
 }
+/* Hero image entrance — one-time fade for randomly injected images */
+.hero_img_A,
+.hero_img_AB {
+    animation: hero-fade-in 500ms ease-out both;
+}
+

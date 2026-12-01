@@ -5,7 +5,7 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility !important;
-    font-family: var(--main-font), var(--hero-font), var(--hero-font-2) sans-serif;
+    font-family: var(--main-font), var(--hero-font), var(--hero-font-2), sans-serif;
 }
 
 html {

@@ -1,0 +1,58 @@
+/* ============================================================
+   MAIN ENTRY — portfolio styles
+   7-1 structure + cascade layers. Layer order preserves the
+   original global.css cascade (later layers win).
+   ============================================================ */
+
+/* Web fonts — must precede all other rules */
+@import url("https://use.typekit.net/ret3spf.css");
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&display=swap');
+@import url("https://rsms.me/inter/inter.css");
+@import url("https://use.typekit.net/grn6fkm.css");
+
+/* Layer order is defined by first-use order below:
+   abstracts < reset < base < layout < components < pages < themes < utilities */
+
+/* abstracts — design tokens (custom properties) */
+@import "./abstracts/_variables.css" layer(abstracts);
+
+/* reset */
+@import "./base/_reset.css" layer(reset);
+
+/* base — element defaults, typography, keyframes, a11y */
+@import "./base/_base.css" layer(base);
+@import "./base/_typography.css" layer(base);
+@import "./base/_keyframes.css" layer(base);
+
+/* layout — macro structure (grid helpers, works shell, header) */
+@import "./layout/_compo.css" layer(layout);
+@import "./layout/_works.css" layer(layout);
+@import "./layout/_header.css" layer(layout);
+
+/* components — reusable UI, in original cascade order */
+@import "./components/_thumbs.css" layer(components);
+@import "./components/_svg.css" layer(components);
+@import "./components/_button.css" layer(components);
+@import "./components/_links.css" layer(components);
+@import "./components/_gallery.css" layer(components);
+@import "./components/_theme-toggle.css" layer(components);
+@import "./components/_images.css" layer(components);
+@import "./components/_home-cover.css" layer(components);
+@import "./components/_masonry.css" layer(components);
+@import "./components/_states.css" layer(components);
+@import "./components/_moreworks.css" layer(components);
+@import "./components/_slideshow.css" layer(components);
+@import "./components/_loading.css" layer(components);
+@import "./components/_tabs.css" layer(components);
+
+/* pages — page-specific sections, in original cascade order */
+@import "./pages/_hero.css" layer(pages);
+@import "./pages/_hero_2.css" layer(pages);
+@import "./pages/_sections.css" layer(pages);
+@import "./pages/_footer.css" layer(pages);
+
+/* themes — token overrides */
+@import "./themes/_dark.css" layer(themes);
+
+/* utilities — color/type/bg helpers; last so overrides always win */
+@import "./utilities/_utilities.css" layer(utilities);

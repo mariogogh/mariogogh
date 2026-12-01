@@ -1,0 +1,36 @@
+.hover_img a {
+    position: relative;
+}
+
+.hover_img a span {
+    position: absolute;
+    display: none;
+    z-index: 99;
+}
+
+.hover_img a:hover span {
+    display: block;
+    text-decoration: none;
+}
+/* Stage C — consistent interactive feedback */
+
+/* Visible focus for keyboard users on custom controls (supplements global :focus-visible) */
+.item-gallery a:focus-visible,
+.work-list a:focus-visible,
+.tab-button:focus-visible,
+.prev:focus-visible,
+.next:focus-visible,
+.progress-bar:focus-visible {
+    outline: 2px solid var(--links-svg);
+    outline-offset: 3px;
+}
+
+/* Subtle lift on archive project rows */
+.work-list a .project_grid {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.work-list a:hover .project_grid,
+.work-list a:focus-visible .project_grid {
+    transform: translateY(-2px);
+}

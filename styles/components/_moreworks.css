@@ -173,3 +173,10 @@
     }
 
 }
+/* Touch devices / small screens: disable mouse-follow image preview
+   (it can stick on tap and overflows small viewports) */
+@media (max-width: 768px), (hover: none) {
+    .image-preview {
+        display: none;
+    }
+}

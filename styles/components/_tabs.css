@@ -87,6 +87,13 @@
         width: 90vw;
     }
 
+    .tab-button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 12px;
+    }
+
 
 
     .tabs-container {
@@ -103,3 +110,8 @@
         margin-top: 20px;
     }
 }
+/* Tab panel transition — fade + slight rise on the incoming panel */
+.tab-panel.active {
+    animation: tab-panel-in 240ms ease-out;
+}
+

@@ -1,0 +1,48 @@
+/* Accessibility — skip link, focus indicators, reduced motion */
+
+/* ============================================================
+   ACCESSIBILITY — skip link, focus indicators, reduced motion
+   ============================================================ */
+
+.skip-link {
+position: absolute;
+top: -48px;
+left: 16px;
+z-index: var(--z-toggle);
+padding: 12px 20px;
+background: var(--main-w-100);
+color: var(--main-100);
+font-family: var(--body-font);
+font-size: 14px;
+text-decoration: none;
+border-radius: var(--radius-pill);
+transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+top: 12px;
+}
+
+/* Consistent visible focus for keyboard users */
+:focus-visible {
+outline: 2px solid var(--links-svg);
+outline-offset: 2px;
+}
+
+/* Respect reduced-motion preferences: disable AOS-style transforms,
+   smooth scrolling, autoplay video and transitions */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+[data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+}

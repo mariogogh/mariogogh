@@ -45,18 +45,31 @@
     padding-bottom: 1rem;
     overflow: hidden;
     border-bottom: 0px solid;
-    transition: scale 2s;
     scale: 100%;
 
 }
 
-.item-gallery:hover img {
-    border-bottom: 0px solid;
+/* Hover zoom transitions live on the base elements so un-hover animates back smoothly */
+.item-gallery img,
+.item-gallery > iframe,
+.yt-frame-container {
+    transition: scale 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
 
-    cursor: var(--cursor);
-    scale: 105%;
-    transition: scale 1s;
+@media (hover: hover) and (pointer: fine) {
+    .item-gallery:hover img {
+        border-bottom: 0px solid;
 
+        cursor: var(--cursor);
+        scale: 105%;
+    }
+
+    /* Same hover affordance for embedded media (YouTube/SoundCloud/Spotify).
+       `> iframe` = direct embeds only; YouTube's iframe sits inside .yt-frame-container. */
+    .item-gallery:hover .yt-frame-container,
+    .item-gallery:hover > iframe {
+        scale: 1.03;
+    }
 }
 
 .item-gallery img,

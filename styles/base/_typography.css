@@ -3,29 +3,29 @@
         font-family: var(--body-font);
         font-style: normal;
         font-weight: normal;
-        font-size: 16px;
-        line-height: 148%;
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
         /* or 33px */
-        letter-spacing: 0em;
+        letter-spacing: var(--letter-spacing-none);
     }
 
     h100 {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: 100;
-        font-size: 10.7vw;
-        line-height: 110%;
-        letter-spacing: -0.02em;
+        font-weight: var(--font-weight-thin);
+        font-size: var(--font-size-display);
+        line-height: var(--line-height-display);
+        letter-spacing: var(--letter-spacing-tight);
     }
 
     .name_project {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: 100;
-        font-size: 32px;
-        line-height: 110%;
+        font-weight: var(--font-weight-thin);
+        font-size: var(--font-size-name);
+        line-height: var(--line-height-display);
 
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     p a {
@@ -33,10 +33,10 @@
         font-family: var(--hero-font);
         font-style: normal;
         font-weight: normal;
-        font-size: 12px;
-        line-height: 125%;
+        font-size: var(--font-size-caption);
+        line-height: var(--line-height-link);
         /* or 33px */
-        letter-spacing: 0em;
+        letter-spacing: var(--letter-spacing-none);
     }
 
 
@@ -45,9 +45,9 @@
         font-family: var(--body-font);
         font-style: normal;
         font-weight: normal;
-        line-height: 172%;
+        line-height: var(--line-height-relaxed);
         /* or 33px */
-        letter-spacing: 0em;
+        letter-spacing: var(--letter-spacing-none);
         padding-bottom: 32px;
     }
 
@@ -55,15 +55,15 @@
         color: var(--main-w-100);
         font-family: var(--body-font);
         font-style: 400;
-        font-size: 40px;
-        line-height: 172%;
-        letter-spacing: 0em;
+        font-size: var(--font-size-lead);
+        line-height: var(--line-height-relaxed);
+        letter-spacing: var(--letter-spacing-none);
     }
 
     span30 {
         color: var(--main-w-100);
 
-        font-size: 16px;
+        font-size: var(--font-size-body);
     }
 
 
@@ -76,14 +76,45 @@
 
     }
 
+    /* Display heading — replicates h1 metrics for non-h1 elements (a11y) */
+    .display-h1 {
+        color: var(--main-w-100);
+        font-family: var(--hero-font);
+        font-weight: var(--font-weight-thin);
+        font-size: var(--font-size-h1);
+        line-height: var(--line-height-display);
+        letter-spacing: var(--letter-spacing-tight);
+    }
+
+    /* Footer display type — sized to match footer links (.section-footer a) */
+    .footer-display {
+        color: var(--main-50);
+        font-family: var(--body-font);
+        font-weight: var(--font-weight-regular);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+        letter-spacing: var(--letter-spacing-none);
+    }
+
+    @media (max-width: 600px) {
+        .display-h1 {
+            font-size: var(--font-size-h1-mobile);
+        }
+
+        .section-hero-elements .footer-display {
+            padding: 24px;
+            font-size: var(--font-size-small);
+        }
+    }
+
     h1 {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: 100;
-        font-size: 5vw;
-        line-height: 110%;
+        font-weight: var(--font-weight-thin);
+        font-size: var(--font-size-h1);
+        line-height: var(--line-height-display);
 
-        letter-spacing: -0.02em;
+        letter-spacing: var(--letter-spacing-tight);
     }
 
     span19 {
@@ -99,10 +130,10 @@
     h2 {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: 100;
-        font-size: 7vw;
-        line-height: 110%;
-        letter-spacing: -0.02em;
+        font-weight: var(--font-weight-thin);
+        font-size: var(--font-size-h2);
+        line-height: var(--line-height-display);
+        letter-spacing: var(--letter-spacing-tight);
 
     }
 
@@ -110,28 +141,28 @@
         color: var(--main-100);
         font-family: var(--main-font);
         font-style: normal;
-        font-weight: 400;
-        font-size: 5vw;
+        font-weight: var(--font-weight-regular);
+        font-size: var(--font-size-h1);
         line-height: 120.5%;
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     h3 {
         font-family: var(--main-font);
         font-style: normal;
-        font-weight: 200;
-        font-size: 2vw;
+        font-weight: var(--font-weight-extralight);
+        font-size: var(--font-size-h3);
         line-height: 120.5%;
         /* or 79px */
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
         color: var(--main-100);
     }
 
     h4 {
         color: var(--main-100);
         font-family: var(--main-font);
-        font-weight: 200;
-        font-size: 10vw;
+        font-weight: var(--font-weight-extralight);
+        font-size: var(--font-size-h4);
         line-height: 90.5%;
         letter-spacing: -0.05em;
     }
@@ -139,52 +170,52 @@
     h5 {
         color: var(--main-100);
         font-family: var(--main-font);
-        font-weight: 200;
-        font-size: 24px;
+        font-weight: var(--font-weight-extralight);
+        font-size: var(--font-size-lg);
         line-height: 120.5%;
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     h9 {
         color: var(--main-100);
         font-family: var(--hero-font);
-        font-weight: 200;
-        font-size: 9vw;
+        font-weight: var(--font-weight-extralight);
+        font-size: var(--font-size-h9);
         line-height: 124%;
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     .about {
         color: var(--main-50);
         font-family: var(--body-font);
-        font-weight: 800;
+        font-weight: var(--font-weight-extrabold);
         font-style: normal;
-        font-size: 24px;
+        font-size: var(--font-size-lg);
         line-height: 158%;
         /* or 22px */
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     .legenda {
         color: var(--main-100);
         font-family: var(--body-font);
-        font-weight: 800;
+        font-weight: var(--font-weight-extrabold);
         font-style: normal;
-        font-size: 24px;
+        font-size: var(--font-size-lg);
         line-height: 129%;
         /* or 33px */
         padding-top: 26px;
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     .title {
         font-family: var(--body-font);
         color: var(--main-50%);
         font-weight: regular;
-        font-size: 18px;
+        font-size: var(--font-size-title);
         line-height: 139%;
         padding-bottom: 32px;
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     .about-bold {
@@ -192,10 +223,10 @@
         font-style: normal;
         font-weight: bold;
         font-style: normal;
-        font-size: 24px;
+        font-size: var(--font-size-lg);
         line-height: 158%;
         color: var(--main-100);
-        letter-spacing: -0.04em;
+        letter-spacing: var(--letter-spacing-tighter);
     }
 
     .p-bold {
@@ -211,20 +242,20 @@
 
     .eyebrown {
         color: var(--eyebrown);
-        font-size: 12px;
+        font-size: var(--font-size-caption);
         padding-bottom: 16px;
-        font-weight: 400;
+        font-weight: var(--font-weight-regular);
         letter-spacing: -0.0em;
     }
 
     @media (max-width: 600px) {
         h1 {
-            font-size: 8vw;
+            font-size: var(--font-size-h1-mobile);
         }
 
         h2 {
 
-            font-size: 10vw;
+            font-size: var(--font-size-h2-mobile);
 
 
         }
@@ -237,7 +268,7 @@
         }
 
         h3 {
-            font-size: 5vw;
+            font-size: var(--font-size-h3-mobile);
         }
 
         .box-R .title br {
@@ -247,7 +278,7 @@
         p {
             font-style: normal;
             font-weight: normal;
-            font-size: 16px;
+            font-size: var(--font-size-body);
             line-height: 168%;
             /* or 33px */
         }
@@ -264,8 +295,8 @@
             color: var(--main-100);
             font-family: var(--body-font);
             font-style: regular;
-            font-weight: 400;
-            font-size: 26px;
+            font-weight: var(--font-weight-regular);
+            font-size: var(--font-size-lead-mobile);
             line-height: 130%;
             /* or 33px */
             letter-spacing: -0.0em;
@@ -273,9 +304,9 @@
 
         .eyebrown {
             color: var(--eyebrown);
-            font-size: 12px;
+            font-size: var(--font-size-caption);
             padding-bottom: 16px;
             font-weight: regular;
-            letter-spacing: 0.0em;
+            letter-spacing: var(--letter-spacing-none);
         }
     }
