@@ -92,6 +92,6 @@ Single `:root` block: fonts, neutral/brand colors, spacing scale (`--space-1…5
 - `components/` — 14 partials in original cascade order (thumbs, svg, button, links, gallery, theme-toggle, images, home-cover, masonry, states/hover, moreworks, slideshow, loading, tabs).
 - `pages/` — `_hero.css`, `_hero_2.css`, `_sections.css`, `_footer.css`.
 - `themes/_dark.css` — `[data-theme="dark"]` token overrides. `utilities/_utilities.css` — color/type/bg helpers, loaded last.
-- `vendors/_locomotive-scroll.css` kept on disk, NOT imported (dead). `gallery.css`, `mansory.css`, `moreworks.css` remain as dead files.
+- Unused legacy files moved to `depreciated/` (`depreciated/js/`, `depreciated/css/`): 13 unreferenced scripts, dead CSS incl. locomotive-scroll. Only 4 JS files are live: `loading_page.js`, `page_transitions.js`, `section_moreworks.js`, `lazy-load.js`.
 - CAUTION: unlayered CSS beats all layers — never link a stylesheet outside `main.css`, and always use `layer()` on `@import`.
 - BUGFIX: defined missing `--hero-font-2` token and added missing comma in `body { font-family }` (was invalid → body fell back to Times; now resolves to the active font stack).
