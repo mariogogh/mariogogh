@@ -21,22 +21,6 @@
     }
 }
 
-@media (max-width: 480px) {
-    .gallery {
-        column-count: 2;
-        column-gap: 1rem;
-        padding: 0.5rem;
-    }
-
-
-    .item-gallery {
-
-        padding-bottom: 0rem;
-
-
-    }
-}
-
 .item-gallery {
     break-inside: avoid;
     padding-top: 2rem;
@@ -49,26 +33,56 @@
 
 }
 
-/* Hover zoom transitions live on the base elements so un-hover animates back smoothly */
-.item-gallery img,
-.item-gallery > iframe,
-.yt-frame-container {
-    transition: scale 300ms cubic-bezier(0.23, 1, 0.32, 1);
+#panel-all .gallery .feed-image-frame {
+    display: block;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .item-gallery:hover img {
-        border-bottom: 0px solid;
+#panel-all .gallery .feed-image-frame::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background-color: var(--feed-placeholder-color);
+    opacity: var(--feed-cover-opacity, 1);
+    transform: scale(var(--feed-cover-scale, 1));
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+}
 
-        cursor: var(--cursor);
-        scale: 105%;
+#panel-all .gallery .feed-image-frame img {
+    transform: scale(var(--feed-image-scale, 0.92));
+    border-radius: inherit;
+}
+
+#panel-all .gallery .feed-image-frame.feed-image-revealed::before {
+    opacity: 0;
+    transform: scale(0.92);
+}
+
+#panel-all .gallery .feed-image-frame.feed-image-revealed img {
+    transform: scale(1);
+}
+
+#panel-all .gallery .feed-image-link {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #panel-all .gallery .feed-image-frame::before {
+        opacity: 1;
+        transform: none;
     }
 
-    /* Same hover affordance for embedded media (YouTube/SoundCloud/Spotify).
-       `> iframe` = direct embeds only; YouTube's iframe sits inside .yt-frame-container. */
-    .item-gallery:hover .yt-frame-container,
-    .item-gallery:hover > iframe {
-        scale: 1.03;
+    #panel-all .gallery .feed-image-frame.feed-image-revealed::before {
+        opacity: 0;
+    }
+
+    #panel-all .gallery .feed-image-frame img {
+        transform: none;
     }
 }
 

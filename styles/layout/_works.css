@@ -50,42 +50,6 @@
     color: var(--hero-accent);
 }
 
-.hero-work-link .button:focus {
-    border-bottom: 2px solid var(--hero);
-}
-
-.hero-work-link .active {
-    border-bottom: 2px solid var(--hero);
-}
-
-.hero-work-link .button:hover {
-    border-bottom: 2px solid var(--work);
-}
-
-.hero-about-link .button:focus {
-    border-bottom: 2px solid var(--about);
-}
-
-.hero-about-link .active {
-    border-bottom: 2px solid var(--about);
-}
-
-.hero-about-link .button:hover {
-    border-bottom: 2px solid var(--about);
-}
-
-.hero-lab-link .button:focus {
-    border-bottom: 2px solid var(--lab);
-}
-
-.hero-lab-link .active {
-    border-bottom: 2px solid var(--lab);
-}
-
-.hero-lab-link .button:hover {
-    border-bottom: 2px solid var(--lab);
-}
-
 .workslide-work {
     z-index: 1;
     position: sticky;
@@ -110,18 +74,6 @@
 
 .workslide-work svg {
     fill: var(--main-w-100);
-}
-
-.workslide-work a:visited {
-    color: var(--main-w-100);
-}
-
-.workslide-work a:link {
-    color: var(--main-w-100);
-}
-
-.workslide-work a:hover {
-    color: white;
 }
 
 .workslide-lab {
@@ -344,15 +296,6 @@
 
 
 
-
-img :hover {
-
-    spandisplay: none;
-
-    before {
-        content: "Reply!";
-    }
-}
 
 .img2 {}
 

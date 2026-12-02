@@ -21,7 +21,7 @@
     .name_project {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: var(--font-weight-thin);
+
         font-size: var(--font-size-name);
         line-height: var(--line-height-display);
 
@@ -80,7 +80,7 @@
     .display-h1 {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: var(--font-weight-thin);
+
         font-size: var(--font-size-h1);
         line-height: var(--line-height-display);
         letter-spacing: var(--letter-spacing-tight);
@@ -88,12 +88,11 @@
 
     /* Footer display type — sized to match footer links (.section-footer a) */
     .footer-display {
-        color: var(--main-50);
+        color: var(--main-w-10050);
         font-family: var(--body-font);
         font-weight: var(--font-weight-regular);
-        font-size: var(--font-size-body);
-        line-height: var(--line-height-body);
-        letter-spacing: var(--letter-spacing-none);
+        font-size: var(--font-size-h4);
+
     }
 
     @media (max-width: 600px) {
@@ -110,10 +109,9 @@
     h1 {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: var(--font-weight-thin);
+        font-weight: var(--font-weight-medium);
         font-size: var(--font-size-h1);
         line-height: var(--line-height-display);
-
         letter-spacing: var(--letter-spacing-tight);
     }
 
@@ -130,7 +128,7 @@
     h2 {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-        font-weight: var(--font-weight-thin);
+
         font-size: var(--font-size-h2);
         line-height: var(--line-height-display);
         letter-spacing: var(--letter-spacing-tight);
@@ -150,7 +148,6 @@
     h3 {
         font-family: var(--main-font);
         font-style: normal;
-        font-weight: var(--font-weight-extralight);
         font-size: var(--font-size-h3);
         line-height: 120.5%;
         /* or 79px */
@@ -159,9 +156,9 @@
     }
 
     h4 {
-        color: var(--main-100);
+        color: var(--main-w-100);
         font-family: var(--main-font);
-        font-weight: var(--font-weight-extralight);
+
         font-size: var(--font-size-h4);
         line-height: 90.5%;
         letter-spacing: -0.05em;

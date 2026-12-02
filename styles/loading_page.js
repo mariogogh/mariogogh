@@ -10,16 +10,34 @@ document.addEventListener("DOMContentLoaded", function () {
     loadingPercentage.id = "loading-percentage";
     loadingPercentage.textContent = "0%";
 
+    const loadingProgressTrack = document.createElement("div");
+    loadingProgressTrack.id = "loading-progress-track";
+    loadingProgressTrack.setAttribute("role", "progressbar");
+    loadingProgressTrack.setAttribute("aria-label", "Carregamento da página");
+    loadingProgressTrack.setAttribute("aria-valuemin", "0");
+    loadingProgressTrack.setAttribute("aria-valuemax", "100");
+    loadingProgressTrack.setAttribute("aria-valuenow", "0");
+
+    const loadingProgressFill = document.createElement("div");
+    loadingProgressFill.id = "loading-progress-fill";
+    loadingProgressTrack.appendChild(loadingProgressFill);
+
     loadingScreen.appendChild(loadingImagesContainer);
     loadingScreen.appendChild(loadingPercentage);
+    loadingScreen.appendChild(loadingProgressTrack);
     document.body.appendChild(loadingScreen);
     document.body.classList.add("loading-overlay-active");
 
+    let finished = false;
+    const progressRevealTimeout = setTimeout(() => {
+        if (finished) return;
+        loadingPercentage.classList.add("is-visible");
+        loadingProgressTrack.classList.add("is-visible");
+    }, 1500);
+
     // ---- Fontes / elementos a pré-carregar ----
     const imageUrls = [
-        "images/all/img_loading.gif",
-        "images/all/img_loading2.gif",
-        "images/all/img_loading3.gif",
+        "images/svg/avatar_2025.svg",
     ];
     const allElements = Array.from(document.querySelectorAll(".All"));
 
@@ -28,7 +46,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let imagesLoaded = 0;
     const totalImages = imageUrls.length;
     const totalElements = allElements.length;
-    let finished = false;
     let startTime = Date.now();
 
     // ---- Percentual animado (mais lento) ----
@@ -48,7 +65,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 const inc = Math.max(0.5, Math.ceil(diff / 15));
                 currentPercent += inc;
                 if (currentPercent > targetPercent) currentPercent = targetPercent;
-                loadingPercentage.textContent = `${Math.floor(currentPercent)}%`;
+                const displayedPercent = Math.floor(currentPercent);
+                loadingPercentage.textContent = `${displayedPercent}%`;
+                loadingProgressTrack.setAttribute("aria-valuenow", String(displayedPercent));
+                loadingProgressFill.style.transform = `scaleX(${currentPercent / 100})`;
                 rafId = requestAnimationFrame(step);
             } else {
                 isAnimating = false;
@@ -56,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (currentPercent >= 100 && loadedElements >= totalElements && imagesLoaded >= totalImages) {
                     // Aguarda pelo menos 1.5 segundos antes de remover
                     const elapsedTime = Date.now() - startTime;
-                    const minLoadTime = 1500; // 1.5 segundos
+                    const minLoadTime = 2000;
                     const remainingTime = Math.max(0, minLoadTime - elapsedTime);
                     setTimeout(removeLoadingScreen, remainingTime + 300);
                 }
@@ -92,8 +112,9 @@ document.addEventListener("DOMContentLoaded", function () {
     function removeLoadingScreen() {
         if (finished) return;
         finished = true;
+        clearTimeout(progressRevealTimeout);
         document.body.classList.remove("loading-overlay-active");
-        loadingScreen.style.opacity = "0";
+        loadingScreen.classList.add("is-complete");
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; isAnimating = false; }
         if (fallbackTimeout) { clearTimeout(fallbackTimeout); fallbackTimeout = null; }
         setTimeout(() => {
@@ -109,7 +130,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 10000);
 
     // ---- Função de pré-load para imagens de loading ----
-    function preloadLoadingImage(url, index, onLoad) {
+    function preloadLoadingImage(url, onLoad) {
         const img = new window.Image();
         let isLoaded = false;
 
@@ -161,20 +182,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ---- PRIMEIRO: Pré-carrega as imagens de loading ----
-    imageUrls.forEach((url, index) => {
+    imageUrls.forEach((url) => {
         const img = document.createElement("img");
         img.className = "loading-image";
-        img.alt = "loading";
+        img.alt = "Avatar de Mário Gogh";
         loadingImagesContainer.appendChild(img);
 
         // Pré-carrega a imagem primeiro
-        preloadLoadingImage(url, index, () => {
+        preloadLoadingImage(url, () => {
             // Só mostra a imagem após ela estar carregada
             img.src = url;
-            setTimeout(() => {
-                img.classList.add("visible");
-                setTimeout(() => img.classList.remove("visible"), 600);
-            }, index * 400); // Animação mais lenta entre imagens
+            img.classList.add("visible");
         });
     });
 

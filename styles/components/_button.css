@@ -1,6 +1,5 @@
 .navbar .button {
     font-size: 12px;
-    transition: background 1s ease;
     letter-spacing: -0.00em;
     text-decoration: none;
 }
@@ -12,20 +11,10 @@
     letter-spacing: -0.00em;
     text-decoration: none;
     color: var(--main-w-100);
-    transition: background 0.2s ease;
 }
 
 .zoom {
-    transition: transform .4s;
-    transition: background 0.2s ease;
     cursor: var(--cursor);
-    /* Animation */
-}
-
-.zoom:hover {
-    transform: scale(1.03);
-    transition: background 0.2s ease;
-    /* (150% zoom - Note: if theffffjdjasda zoom is too large, it will go outside of the viewport) */
 }
 
 .button {
@@ -35,10 +24,8 @@
     font-weight: normal;
     font-size: 16px;
     letter-spacing: -0.00em;
-    border-bottom: 1px solid transparent;
-    text-decoration: underline;
+    text-decoration: none;
     cursor: var(--cursor);
-    transition: color 1s ease;
     /* or 33px */
 }
 
@@ -46,82 +33,18 @@
     color: var(--hero-text);
 }
 
-svg:hover {
-    fill-opacity: "1.9";
-}
-
-
-/* visited link */
-
-.button:visited {}
-
-
-/* mouse over link */
-
-.button:hover {
-    color: var(--main-25);
-    transition: background 1s ease;
-    opacity: 0.8;
-    transition: color 1s;
-    transition: border-bottom 1s;
-    border-bottom: 1px solid var(--hero-text);
-    transition: color 1s ease;
-}
-
 .button svg {
     fill: var(--main-w-100);
-    width: 8px;
-    height: 8px;
-
-}
-
-.button:hover svg {
-    color: var(--main-25);
-    transition: fill 1s ease;
-    opacity: 0.8;
-    transition: color 1s;
-    transition: fill 1s ease;
-
-}
-
-/* selected link */
-
-.button:active {
-    border: none;
-    outline: none;
-    color: var(--main-w-100);
-}
-
-.button:focus {
-    color: var(--main-w-100);
-    transition: background 1s ease;
-    border: none;
-    border-bottom: 1px solid var(--hero-text);
-    outline: none;
+    width: 16px;
+    height: 16px;
+    padding-left: 5px;
+    padding-top: 6px;
 }
 
 .active {
     opacity: 100%;
-    transition-duration: 0.4s;
     color: var(--main-w-100);
-    transition: background 1s ease;
 }
-
-.active svg {
-    fill: var(--main-25)
-}
-
-
-.active:hover {
-    color: var(--main-50);
-    transition: background 1s ease;
-    opacity: 1;
-    transition: color 1s;
-    transition: border-bottom 1s;
-    border-bottom: 1px solid var(--hero-text);
-    transition: color 1s ease;
-}
-
 
 .disable {
     opacity: 0.2;
@@ -149,11 +72,8 @@ svg:hover {
 .button-huge {
     display: inline-block;
     border: none;
-    transition-duration: 0.9s;
     background-color: transparent;
     color: var(--main-w-50);
-    border: none;
-    border-bottom: 1px solid transparent;
     cursor: url("https://cdn.glitch.com/834fa98e-ba51-4bb5-b1ee-3b506c1833c8%2F0be45a09-7125-4325-95a5-3f32f1f48968_maozinha.png?v=1610492124794"), auto;
     cursor: pointer;
     display: inline-block;
@@ -161,33 +81,6 @@ svg:hover {
     padding-left: 0px;
     padding-right: 0px;
     padding-top: 8px;
-}
-
-.button-huge span {
-    cursor: pointer;
-    display: inline-block;
-    position: relative;
-    transition: 0.9s;
-}
-
-.button-huge span:after {
-    content: "·";
-    color: var(--hero-text);
-    position: absolute;
-    opacity: 0;
-    top: 0;
-    right: -8px;
-    transition: 0.9s;
-}
-
-.button-huge:hover span {
-    padding-right: 128px;
-}
-
-.button-huge:hover span:after {
-    color: var(--hero-text);
-    opacity: 0.9;
-    border-bottom: 1px solid white;
 }
 
 @media (max-width: 600px) {
@@ -203,30 +96,8 @@ svg:hover {
     .hugelink a {
         font-size: 9vw;
         height: 6.8vh;
-        transition-duration: 0.4s;
         padding-top: 10px;
         height: 70px;
         padding-bottom: 8px;
     }
-}
-
-.button mailto {
-    color: var(--hero-text);
-}
-
-.button mailto:hover {
-    color: var(--hero-text);
-}
-/* Press feedback — near-imperceptible scale for high-frequency controls */
-.button {
-    transition: color 1s ease, transform 160ms ease-out;
-}
-
-.tab-button {
-    transition: color 0.1s ease, transform 160ms ease-out;
-}
-
-.button:active,
-.tab-button:active {
-    transform: scale(0.97);
 }

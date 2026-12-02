@@ -5,11 +5,12 @@
 
 
 .more_works {
-    position: relative height: 100%;
-    width: 106vw;
+    position: relative;
+    height: 100%;
+    width: 100%;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+
     align-content: flex-start;
     display: grid;
     padding-bottom: 50px;
@@ -18,29 +19,40 @@
     cursor: var(--cursor);
 }
 
+.work-list {
+    width: 100%;
+
+    cursor: var(--cursor);
+
+}
+
+
+
+.work-list .box-L {
+    width: 100%;
+
+}
+
 .more_works a {
     cursor: var(--cursor);
+    text-decoration: none;
+}
+
+.more_works a::after {
+    content: none;
+}
+
+.more_works h3 {
+    text-decoration: none;
 }
 
 .work-list .svg-line-bar {
-    width: 85.6vw;
+    width: 100%;
     height: 10px;
     display: flex;
     fill: var(--main-50);
     margin-left: 0px;
     flex-direction: row;
-}
-
-.work-list {
-    width: 100%;
-    display: flex;
-    cursor: var(--cursor);
-
-}
-
-
-.more_works .box-L {
-    width: 50%;
 }
 
 
@@ -67,7 +79,6 @@
     align-items: center;
     display: flex;
     align-content: flex-start cursor: pointer;
-    transition: background-color 0.3s ease;
 }
 
 .svg-color {
@@ -101,10 +112,6 @@
 
 
 
-.project_grid:hover {
-    background: var(--main-90);
-}
-
 .project_grid .title {
     font-size: 1.2rem;
     color: #333;
@@ -119,7 +126,6 @@
     background-size: cover;
     background-position: center;
     background-color: rgba(0, 0, 0, 0.05);
-    transition: opacity 0.3s ease, transform 0.3s ease;
     opacity: 0;
     transform: translate(-0%, -0%);
     z-index: 1;
@@ -140,6 +146,7 @@
     .more_works {
         display: flex;
         flex-direction: column;
+        padding: 20px;
     }
 
     .more_works .section-hero-elements {
@@ -164,7 +171,7 @@
     }
 
     .work-list .svg-line-bar {
-        width: 90.6vw;
+        width: 100%;
         height: 10px;
         display: flex;
         margin-left: 0px;
@@ -173,9 +180,11 @@
     }
 
 }
+
 /* Touch devices / small screens: disable mouse-follow image preview
    (it can stick on tap and overflows small viewports) */
-@media (max-width: 768px), (hover: none) {
+@media (max-width: 768px),
+(hover: none) {
     .image-preview {
         display: none;
     }

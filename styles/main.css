@@ -11,7 +11,7 @@
 @import url("https://use.typekit.net/grn6fkm.css");
 
 /* Layer order is defined by first-use order below:
-   abstracts < reset < base < layout < components < pages < themes < utilities */
+   abstracts < reset < base < layout < components < pages < themes < utilities < interactions */
 
 /* abstracts — design tokens (custom properties) */
 @import "./abstracts/_variables.css" layer(abstracts);
@@ -39,7 +39,6 @@
 @import "./components/_images.css" layer(components);
 @import "./components/_home-cover.css" layer(components);
 @import "./components/_masonry.css" layer(components);
-@import "./components/_states.css" layer(components);
 @import "./components/_moreworks.css" layer(components);
 @import "./components/_slideshow.css" layer(components);
 @import "./components/_loading.css" layer(components);
@@ -54,5 +53,15 @@
 /* themes — token overrides */
 @import "./themes/_dark.css" layer(themes);
 
-/* utilities — color/type/bg helpers; last so overrides always win */
+/* utilities — color/type/bg helpers */
 @import "./utilities/_utilities.css" layer(utilities);
+
+/* interactions — shared hover, focus, active, and link feedback */
+@import "./components/_interactions.css" layer(interactions);
+
+/* Preserve full-bleed section backgrounds while centering their content. */
+.GlobalPadding > :not(.sr-only) {
+    width: min(100%, var(--content-max-width));
+    max-width: 100%;
+    margin-inline: auto;
+}

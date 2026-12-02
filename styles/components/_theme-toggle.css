@@ -16,7 +16,6 @@
     align-items: center;
     justify-content: center;
     z-index: var(--z-toggle);
-    transition: all 0.3s ease;
     padding: 0;
     box-shadow: 0 2px 8px var(--toggle-shadow);
 }
@@ -25,26 +24,11 @@
     border-color: var(--main-w-100);
 }
 
-.theme-toggle:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px var(--toggle-shadow);
-}
-
-.theme-toggle:focus {
-    outline: 2px solid var(--links-svg);
-    outline-offset: 2px;
-}
-
-.theme-toggle:active {
-    transform: scale(0.95);
-}
-
 /* Estilização dos Ícones SVG */
 .theme-toggle svg {
     width: 24px;
     height: 24px;
     position: absolute;
-    transition: opacity 0.3s ease, transform 0.3s ease;
     fill: currentColor;
 }
 

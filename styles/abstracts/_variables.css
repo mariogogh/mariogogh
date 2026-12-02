@@ -7,142 +7,143 @@
    ============================================================ */
 
 :root {
-        /* Typography */
-        --main-font: var(--font-active);
-        --hero-font: var(--font-active);
-        --hero-font-2: var(--font-active);
-        --body-font: var(--font-active);
+   /* Typography */
+   --main-font: var(--font-active);
+   --hero-font: var(--font-active);
+   --hero-font-2: var(--font-active);
+   --body-font: var(--font-active);
 
-        /* Font stacks — toggle active stack for the Inter Display test.
+   /* Font stacks — toggle active stack for the Inter Display test.
            Revert: set --font-active to var(--font-stack-dm-sans). */
-        --font-stack-dm-sans: "DM Sans", sans-serif;
-        --font-stack-inter-display: "InterDisplay", "Inter var", "Inter", "DM Sans", sans-serif;
-        --font-active: var(--font-stack-inter-display);
-        --font-fallback: sans-serif;
-        font-optical-sizing: auto;
+   --font-stack-dm-sans: "DM Sans", sans-serif;
+   --font-stack-inter-display: "InterDisplay", "Inter var", "Inter", "DM Sans", sans-serif;
+   --font-active: var(--font-stack-inter-display);
+   --font-fallback: sans-serif;
+   font-optical-sizing: auto;
 
-        /* Type scale (matches tipografia.css) */
-        --font-size-caption: 12px;
-        --font-size-small: 14px;
-        --font-size-body: 16px;
-        --font-size-title: 18px;
-        --font-size-name: 32px;
-        --font-size-lead: 40px;
-        --font-size-h3: 2vw;
-        --font-size-h4: 10vw;
-        --font-size-lg: 24px;
-        --font-size-h9: 9vw;
-        --font-size-h1: 5vw;
-        --font-size-h2: 7vw;
-        --font-size-display: 10.7vw;
-        --font-size-h1-mobile: 8vw;
-        --font-size-h2-mobile: 10vw;
-        --font-size-h3-mobile: 5vw;
-        --font-size-lead-mobile: 26px;
+   /* Type scale (matches tipografia.css) */
+   --font-size-caption: 12px;
+   --font-size-small: 14px;
+   --font-size-body: 16px;
+   --font-size-title: 18px;
+   --font-size-name: 32px;
+   --font-size-lead: 40px;
+   --font-size-h3: clamp(1.25rem, 2vw, 2rem);
+   --font-size-h4: 10vw;
+   --font-size-lg: 24px;
+   --font-size-h9: 9vw;
+   --font-size-h1: clamp(2rem, 5vw, 5rem);
+   --font-size-h2: clamp(2.5rem, 7vw, 6rem);
+   --font-size-display: 10.7vw;
+   --font-size-h1-mobile: clamp(2rem, 8vw, 3rem);
+   --font-size-h2-mobile: clamp(2.25rem, 10vw, 3.75rem);
+   --font-size-h3-mobile: clamp(1.25rem, 5vw, 1.875rem);
+   --font-size-lead-mobile: 26px;
 
-        /* Line height / tracking / weight */
-        --line-height-body: 148%;
-        --line-height-link: 125%;
-        --line-height-relaxed: 172%;
-        --line-height-display: 110%;
-        --letter-spacing-none: 0em;
-        --letter-spacing-tight: -0.02em;
-        --letter-spacing-tighter: -0.04em;
-        --font-weight-thin: 100;
-        --font-weight-extralight: 200;
-        --font-weight-regular: 400;
-        --font-weight-medium: 500;
-        --font-weight-extrabold: 800;
+   /* Line height / tracking / weight */
+   --line-height-body: 148%;
+   --line-height-link: 125%;
+   --line-height-relaxed: 172%;
+   --line-height-display: 110%;
+   --letter-spacing-none: 0em;
+   --letter-spacing-tight: -0.05em;
+   --letter-spacing-tighter: -0.04em;
+   --font-weight-thin: 100;
+   --font-weight-extralight: 200;
+   --font-weight-regular: 400;
+   --font-weight-medium: 500;
+   --font-weight-extrabold: 800;
 
-        /* Neutrals — black scale */
-        --main-100: #131313;
-        --main-90: #222020;
-        --main-75: #353333a8;
-        --main-50: #808080;
-        --main-25: #BFBFBF;
-        --main-15: #D9D9D9;
-        --main-5: #F6F6F6;
-        --main-50%: rgba(0, 0, 0, 0.15);
-        --main-68: rgba(0, 0, 0, 0.68);
-        --eyebrown: #ADADAD;
+   /* Neutrals — black scale */
+   --main-100: #131313;
+   --main-90: #222020;
+   --main-75: #353333a8;
+   --main-50: #808080;
+   --main-25: #BFBFBF;
+   --main-15: #D9D9D9;
+   --main-5: #F6F6F6;
+   --main-50%: rgba(0, 0, 0, 0.15);
+   --main-68: rgba(0, 0, 0, 0.68);
+   --eyebrown: #ADADAD;
 
-        /* Neutrals — white scale */
-        --main-w-100: #FFFFFF;
-        --main-w-95: #D9D9D9;
-        --main-w-90: #C5C6BC;
-        --main-w-50: #A2A6A3;
-        --main-w-25: #84898D;
-        --main-w-5: #656C77;
+   /* Neutrals — white scale */
+   --main-w-100: #FFFFFF;
+   --main-w-95: #D9D9D9;
+   --main-w-90: #C5C6BC;
+   --main-w-50: #A2A6A3;
+   --main-w-25: #84898D;
+   --main-w-5: #656C77;
 
-        /* Page / section colors */
-        --hero: #066455;
-        --work: #022720;
-        --about: #022720;
-        --lab: #022720;
-        --bg-footer: #022720;
+   /* Page / section colors */
+   --hero: #066455;
+   --work: #022720;
+   --about: #022720;
+   --lab: #022720;
+   --bg-footer: #022720;
 
-        /* Accent colors */
-        --hero-text: #FFFFFF;
-        --hero-accent: #FFFFFF;
-        --color-blue: #D6AA3A;
-        --bg-works: #D6AA3A;
-        --bg-works2: #293872;
-        --text-work: #FFFFFFcc;
-        --gold: #D6AA3A;
-        --gold-color: #D6AA3A;
-        --lab-bg: #3F8C94;
-        --lab-page-colors: #363D38;
+   /* Accent colors */
+   --hero-text: #FFFFFF;
+   --hero-accent: #FFFFFF;
+   --color-blue: #D6AA3A;
+   --bg-works: #D6AA3A;
+   --bg-works2: #293872;
+   --text-work: #FFFFFFcc;
+   --gold: #D6AA3A;
+   --gold-color: #D6AA3A;
+   --lab-bg: #3F8C94;
+   --lab-page-colors: #363D38;
 
-        /* Header / nav */
-        --links-color1: red;
-        --links-color2: #3F8C94;
-        --links-color100: var(--main-100);
-        --header-links: #355C36;
-        --header-active: #d6aa3a;
-        --links-svg: #647CD4;
+   /* Header / nav */
+   --links-color1: red;
+   --links-color2: #3F8C94;
+   --links-color100: var(--main-100);
+   --header-links: #355C36;
+   --header-active: #d6aa3a;
+   --links-svg: #647CD4;
 
-        /* Works section */
-        --span4: #9A9EB2;
-        --span3: #355C36;
-        --span1: #191919;
-        --svg: #989898;
+   /* Works section */
+   --span4: #9A9EB2;
+   --span3: #355C36;
+   --span1: #191919;
+   --svg: #989898;
 
-        /* Type utilities */
-        --Type-color-black: rgba(0, 0, 0, 0.7);
-        --Type-color-white: rgba(0, 0, 0, 0.9);
+   /* Type utilities */
+   --Type-color-black: rgba(0, 0, 0, 0.7);
+   --Type-color-white: rgba(0, 0, 0, 0.9);
 
-        /* Theme toggle (light defaults; dark overrides below) */
-        --bg-color: var(--main-w-100);
-        --text-color: var(--main-100);
-        --toggle-border: var(--main-100);
-        --toggle-shadow: rgba(0, 0, 0, 0.1);
+   /* Theme toggle (light defaults; dark overrides below) */
+   --bg-color: var(--main-w-100);
+   --text-color: var(--main-100);
+   --toggle-border: var(--main-100);
+   --toggle-shadow: rgba(0, 0, 0, 0.1);
 
-        /* Spacing scale (matches .space24/.space50/.space100/.space200/.space300) */
-        --space-1: 24px;
-        --space-2: 50px;
-        --space-3: 100px;
-        --space-4: 200px;
-        --space-5: 300px;
+   /* Spacing scale (matches .space24/.space50/.space100/.space200/.space300) */
+   --space-1: 24px;
+   --space-2: 50px;
+   --space-3: 100px;
+   --space-4: 200px;
+   --space-5: 300px;
 
-        /* Layout */
-        --page-padding-x: 16%;
-        --page-padding-x-mobile: 4%;
+   /* Layout */
+   --content-max-width: 1400px;
+   --page-padding-x: clamp(32px, 4vw, 64px);
+   --page-padding-x-mobile: clamp(16px, 4vw, 24px);
 
-        /* Radius / shadow / motion */
-        --radius-img: 16px;
-        --radius-pill: 999px;
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
-        --ease-standard: ease;
-        --dur-fast: 0.3s;
-        --dur-med: 0.5s;
+   /* Radius / shadow / motion */
+   --radius-img: 16px;
+   --radius-pill: 999px;
+   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+   --ease-standard: ease;
+   --dur-fast: 0.3s;
+   --dur-med: 0.5s;
 
-        /* Z-index layers */
-        --z-base: 1;
-        --z-content: 2;
-        --z-nav: 100;
-        --z-toggle: 1000;
+   /* Z-index layers */
+   --z-base: 1;
+   --z-content: 2;
+   --z-nav: 100;
+   --z-toggle: 1000;
 
-        /* Cursor */
-        --cursor: url("https://cdn.glitch.com/834fa98e-ba51-4bb5-b1ee-3b506c1833c8%2F0be45a09-7125-4325-95a5-3f32f1f48968_maozinha.png?v=1610492124794"), pointer;
-    }
+   /* Cursor */
+   --cursor: url("https://cdn.glitch.com/834fa98e-ba51-4bb5-b1ee-3b506c1833c8%2F0be45a09-7125-4325-95a5-3f32f1f48968_maozinha.png?v=1610492124794"), pointer;
+}

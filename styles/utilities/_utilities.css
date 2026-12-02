@@ -178,20 +178,7 @@ span5 {
     color: var(--main-w-100);
 }
 
-.lab-page-colors .button:hover {
-    border-bottom: 2px solid var(--lab-bg);
-}
-
-.lab-page-colors .button:active {
-    color: var(--lab-bg);
-}
-
-.lab-page-colors .button:focus {
-    border-bottom: 2px solid var(--lab-bg);
-}
-
 .lab-page-colors .active {
-    border-bottom: 2px solid var(--lab-bg);
     color: var(--main-w-100);
 }
 

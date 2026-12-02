@@ -16,17 +16,6 @@ font-family: var(--body-font);
 font-size: 14px;
 text-decoration: none;
 border-radius: var(--radius-pill);
-transition: top 0.2s ease;
-}
-
-.skip-link:focus {
-top: 12px;
-}
-
-/* Consistent visible focus for keyboard users */
-:focus-visible {
-outline: 2px solid var(--links-svg);
-outline-offset: 2px;
 }
 
 /* Respect reduced-motion preferences: disable AOS-style transforms,

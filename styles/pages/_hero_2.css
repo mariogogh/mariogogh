@@ -5,8 +5,8 @@
     width: auto;
     color: white;
     background: var(--hero);
-    padding-left: 16%;
-    padding-right: 16%;
+    padding-left: 0%;
+    padding-right: 0%;
     bottom: 0%;
     z-index: 50;
     padding-bottom: -2px;
@@ -37,14 +37,16 @@
 
 .img_hero_A {
     height: 50%;
-    width: 100%;
+    width: min(100%, var(--content-max-width));
+    margin-inline: auto;
     position: relative;
     bottom: -3px;
 }
 
 .img_hero_B {
     height: 50%;
-    width: 100%;
+    width: min(100%, var(--content-max-width));
+    margin-inline: auto;
 }
 
 .hero_B .desktop {
@@ -62,8 +64,8 @@
     width: auto;
     background: var(--work);
     z-index: 20;
-    padding-left: 16%;
-    padding-right: 16%;
+    padding-left: 0%;
+    padding-right: 0%;
     padding-top: 0px;
     z-index: 49;
     position: sticky;
@@ -97,8 +99,30 @@
     z-index: 0;
 }
 
+
+.site-footer .box-A {
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+
+    padding-right: 0%;
+    transition: opacity 0.2s ease-in-out;
+    transition: transform 0.9s ease;
+    z-index: 0;
+}
+
+.box-A .h4 {
+    width: 100vw;
+
+}
+
+
 .hero_A .section-hero-elements {
-    padding-left: 0px;
+    box-sizing: border-box;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding-left: 0;
+    padding-right: var(--page-padding-x);
 }
 
 .box-B {
@@ -135,14 +159,18 @@
         padding-right: 8%;
     }
 
+    .hero_A .section-hero-elements {
+        padding-inline: 0;
+    }
+
     .img_hero_A {
         height: 50%;
-        width: 100%;
+        width: min(100%, var(--content-max-width));
     }
 
     .img_hero_B {
         height: 50%;
-        width: 100%;
+        width: min(100%, var(--content-max-width));
 
     }
 
@@ -159,7 +187,7 @@
         flex-direction: column;
         height: 50%;
         width: 100%;
-        padding-left:8%;
+        padding-left: 8%;
         padding-right: 8%;
     }
 
@@ -181,6 +209,7 @@
     .box-A {
         width: 100%;
         height: 50%;
+        padding-top: 50px;
         padding-left: 0%;
         padding-right: 8%;
     }
@@ -199,9 +228,9 @@
         padding: 0px;
     }
 }
+
 /* Hero image entrance — one-time fade for randomly injected images */
 .hero_img_A,
 .hero_img_AB {
     animation: hero-fade-in 500ms ease-out both;
 }
-

@@ -35,33 +35,19 @@
 
 .carousele .svg-line-bar {
     height: 2px;
-    width: 100vw;
-}
-
-.carousele .active:hover {
-    border-bottom: 0px solid;
+    width: 100%;
 }
 
 .slideshow-container {
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 95vw;
-    /* Fixed frame matching the reference slide ratio (3200x1864) — zero layout shift */
+    /* Cap height at 95vh by constraining width to the same 3200:1864 ratio. */
+    max-width: min(100%, 163.09vh);
+    margin-inline: auto;
     position: relative;
     aspect-ratio: 3200 / 1864;
-    max-height: 95vh;
-
     cursor: var(--cursor), pointer;
-}
-
-@media (max-width: 768px) {
-
-
-    .slideshow-container {
-        max-height: 95vh;
-
-    }
 }
 
 @media (max-width: 500px) {
@@ -72,8 +58,8 @@
 
 
     .slideshow-container {
-        max-height: 70vh;
-
+        /* Mobile cap: 70vh, converted to width using the slide aspect ratio. */
+        max-width: min(100%, 120.17vh);
     }
 }
 
@@ -88,7 +74,7 @@
     visibility: hidden;
     transition: opacity 300ms ease, visibility 0s linear 300ms;
     overflow: hidden;
-    max-height: 95vh;
+
     flex-wrap: wrap;
     border-radius: 2px;
     cursor: var(--cursor), link;
@@ -107,20 +93,20 @@
 /* Cuckoo variant: paired video slides use plain <div> wrappers (no .item),
    so they collapsed to intrinsic width. Make them share the grid cell and
    fill it edge-to-edge with cover — Fill/Cover instead of Fit. */
-.slideshow-container--cuckoo .slide_grid > div:not(.item) {
+.slideshow-container--cuckoo .slide_grid>div:not(.item) {
     flex: 1 1 0;
     min-width: 0;
     height: 100%;
     display: flex;
 }
 
-.slideshow-container--cuckoo .slide_grid > div:not(.item) > .video {
+.slideshow-container--cuckoo .slide_grid>div:not(.item)>.video {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.slide > div {
+.slide>div {
     height: 100%;
 }
 
@@ -138,9 +124,6 @@
     width: 100%;
     height: 100%;
 
-
-    max-height: 95vh;
-    /* Match the height of the .slide class */
     margin-bottom: 3px;
     display: block;
     object-fit: cover;
@@ -152,7 +135,6 @@
 
 .carousel-image {
     opacity: 0;
-    transition: opacity 0.1s ease-in-out;
 }
 
 .carousel-image.active {
@@ -165,7 +147,8 @@
 .slide_grid {
     display: flex;
     flex-wrap: nowrap;
-    gap: 5px;
+    /* At 3200px wide this creates a 20px gutter between 1590px portraits. */
+    gap: 0.625%;
     height: 100%;
 
 }
@@ -211,12 +194,11 @@
     background: rgba(18, 18, 18, 0.45);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+
     user-select: none;
     z-index: 10;
     border-radius: 50%;
 
-    transition: transform 160ms ease-out, background 160ms ease-out, border-color 160ms ease-out;
 }
 
 .prev svg,
@@ -224,18 +206,6 @@
     width: 18px;
     height: 18px;
     display: block;
-}
-
-.prev:hover,
-.next:hover {
-    background: rgba(18, 18, 18, 0.65);
-    border-color: rgba(255, 255, 255, 0.4);
-}
-
-.prev:focus-visible,
-.next:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
 }
 
 .prev {
@@ -283,15 +253,8 @@
     height: 4px;
     transform: translateY(-50%);
     background-color: #ffffff3c;
-    transition: background-color 0.3s ease;
     border-radius: 2px;
 }
-
-.progress-bar.active::before {
-    background-color: #ffffff;
-}
-
-
 
 .slideshow-container img {
     text-decoration: none;
@@ -302,15 +265,8 @@
     /* Remove underline */
 }
 
-.slideshow-container img:hover {
-    text-decoration: none;
-    opacity: 1;
-    border: none;
-
-    /* Ensure no underline on hover */
-}
-
 @media screen and (max-width:1200px) {
+
     .slideshow-container img,
     .slide img,
     .slide .video,
@@ -330,33 +286,10 @@
     .next {
         font-size: 14px;
     }
-}
-
-@media screen and (max-width:1000px) {
-    .slideshow-container img,
-    .slide img,
-    .slide .video,
-    .slide-grid .item {
-        width: 100%;
-        height: 100%;
-        max-height: none;
-        min-height: 0;
-        object-fit: cover;
-    }
-
-    .portfolio {
-        padding: 0px;
-    }
-
-    .prev,
-    .next {
-        font-size: 14px;
-    }
-
-
 }
 
 @media screen and (max-width: 768px) {
+
     .slide img,
     .slide .video,
     .slide-grid .item {
@@ -368,20 +301,10 @@
     }
 }
 
-@media screen and (max-width: 500px) {
-    .slide img,
-    .slide .video,
-    .slide-grid .item {
-        width: 100%;
-        height: 100%;
-        max-height: none;
-        min-height: 0;
-        object-fit: cover;
-    }
-}
 /* Mobile: eliminate 100vw overflow (scrollbar-width overflow on small screens)
    and enforce 44px touch targets */
 @media (max-width: 768px) {
+
     .slideshow-container,
     .slide,
     .item {
@@ -407,23 +330,4 @@
     .progress-bar {
         min-height: 44px;
     }
-}
-
-/* Press feedback on carousel controls (prev/next keep their translateY centering) */
-.prev,
-.next {
-    transition: transform 160ms ease-out;
-}
-
-.prev:active,
-.next:active {
-    transform: translateY(-50%) scale(0.97);
-}
-
-.progress-bar {
-    transition: transform 160ms ease-out;
-}
-
-.progress-bar:active {
-    transform: scaleY(1.6);
 }

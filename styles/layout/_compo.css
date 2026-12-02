@@ -14,13 +14,8 @@ html {
 
 
 
-.GlobalPadding .active:hover {
-    border-bottom: 0px solid;
-}
-
 .GlobalPadding {
-    padding-left: 16%;
-    padding-right: 16%;
+    padding-inline: var(--page-padding-x);
     margin: auto;
     background: var(--main-100);
     transition: background 5s ease;
@@ -38,16 +33,6 @@ img {
     text-decoration: none;
     border: none;
     border-radius: 16px;
-}
-
-.active img:hover {
-    opacity: 1;
-}
-
-img:hover {
-    text-decoration: none;
-    border: none;
-    opacity: 1;
 }
 
 .all-content {
@@ -166,7 +151,7 @@ img:hover {
 
 @media (max-width: 600px) {
     .GlobalPadding {
-        padding: 4%;
+        padding-inline: var(--page-padding-x-mobile);
         margin: auto;
     }
 
@@ -486,8 +471,4 @@ html.has-scroll-dragging {
         padding-left: 88px;
     }
 
-    .GlobalPadding {
-        padding: 2%;
-        margin: auto;
-    }
 }
