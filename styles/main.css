@@ -29,10 +29,12 @@
 @import "./layout/_works.css" layer(layout);
 @import "./layout/_header.css" layer(layout);
 
+
 /* components — reusable UI, in original cascade order */
 @import "./components/_thumbs.css" layer(components);
 @import "./components/_svg.css" layer(components);
 @import "./components/_button.css" layer(components);
+@import "./components/_easter-egg.css" layer(components);
 @import "./components/_links.css" layer(components);
 @import "./components/_gallery.css" layer(components);
 @import "./components/_theme-toggle.css" layer(components);
@@ -49,6 +51,7 @@
 @import "./pages/_hero_2.css" layer(pages);
 @import "./pages/_sections.css" layer(pages);
 @import "./pages/_footer.css" layer(pages);
+@import "./pages/_about.css" layer(pages);
 
 /* themes — token overrides */
 @import "./themes/_dark.css" layer(themes);
@@ -59,9 +62,52 @@
 /* interactions — shared hover, focus, active, and link feedback */
 @import "./components/_interactions.css" layer(interactions);
 
+/* Section rhythm formerly supplied by empty .space* elements in index.html. */
+.section-space-after-space50 {
+   padding-block-end: var(--space-2);
+}
+
+.section-space-after-space100 {
+   padding-block-end: var(--space-3);
+}
+
+.section-space-after-space200 {
+   padding-block-end: var(--space-4);
+}
+
+.section-space-after-space300 {
+   padding-block-end: var(--space-5);
+}
+
+.section-space-before-space100 {
+   padding-block-start: var(--space-3);
+}
+
+.section-space-before-space200 {
+   padding-block-start: var(--space-4);
+}
+
+.section-space-before-space300-space200 {
+   padding-block-start: calc(var(--space-5) + var(--space-4));
+}
+
+.section-space-before-space300-space300 {
+   padding-block-start: calc(var(--space-5) + var(--space-5));
+}
+
+.tabs.section-space-after-space300 {
+   padding-block-end: 190px;
+   margin-block-end: calc(20px + var(--space-5));
+}
+
+.slideshow-container.section-space-after-space50 {
+   padding-block-end: 0;
+   margin-block-end: var(--space-2);
+}
+
 /* Preserve full-bleed section backgrounds while centering their content. */
-.GlobalPadding > :not(.sr-only) {
-    width: min(100%, var(--content-max-width));
-    max-width: 100%;
-    margin-inline: auto;
+.GlobalPadding> :not(.sr-only) {
+   width: min(100%, var(--content-max-width));
+   max-width: 100%;
+   margin-inline: auto;
 }

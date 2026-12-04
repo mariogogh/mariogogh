@@ -26,6 +26,10 @@ html {
     box-sizing: border-box;
 }
 
+.theme-surface {
+    transition: background-color 240ms ease-out, color 240ms ease-out;
+}
+
 img {
     opacity: 1;
     transition: transform 0.5s ease;
@@ -46,28 +50,29 @@ img {
 
 .space300 {
     width: 100%;
-    height: 300px;
+    height: var(--space-5);
 }
 
 .space200 {
     width: 100%;
-    height: 200px;
+    height: var(--space-4);
 }
 
 .space100 {
     width: 100%;
-    height: 100px;
+    height: var(--space-3);
 }
 
 .space50 {
     width: 100%;
-    height: 50px;
+    height: var(--space-2);
 }
 
 .space24 {
     width: 100%;
-    height: 24px;
+    height: var(--space-1);
 }
+
 
 .arrow {
     width: 90%;
@@ -155,30 +160,6 @@ img {
         margin: auto;
     }
 
-    .space300 {
-        width: 100%;
-        height: 150px;
-    }
-
-    .space200 {
-        width: 100%;
-        height: 100px;
-    }
-
-    .space100 {
-        width: 100%;
-        height: 50px;
-    }
-
-    .space50 {
-        width: 100%;
-        height: 24px;
-    }
-
-    .space24 {
-        width: 100%;
-        height: 12px;
-    }
 }
 
 html.has-scroll-smooth {

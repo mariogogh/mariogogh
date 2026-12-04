@@ -1,29 +1,49 @@
 const gridItems = document.querySelectorAll(".project_grid");
 const preview = document.querySelector(".image-preview");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-gridItems.forEach((item) => {
-    item.addEventListener("mouseenter", () => {
-        const imageUrl = item.getAttribute("data-image");
-        preview.style.backgroundImage = `url(${imageUrl})`;
-        preview.style.opacity = "1";
+if (preview && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frame = 0;
 
-        // Get the position of the grid item
-        const itemRect = item.getBoundingClientRect();
-        const itemCenterX = itemRect.left + itemRect.width / 2;
-        const itemCenterY = itemRect.top + itemRect.height / 2;
-        preview.style.left = `${itemCenterX + window.scrollX}px`;
-        preview.style.top = `${itemCenterY + window.scrollY}px`;
-        preview.style.transform = "translate(-50%, -50%)"; // Center the preview
+    const animatePreview = () => {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+        preview.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+
+        if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+            frame = window.requestAnimationFrame(animatePreview);
+        } else {
+            frame = 0;
+        }
+    };
+
+    const movePreview = (event) => {
+        const halfWidth = preview.offsetWidth / 2;
+        const halfHeight = preview.offsetHeight / 2;
+        targetX = Math.min(window.innerWidth - halfWidth, Math.max(halfWidth, event.clientX + 10));
+        targetY = Math.min(window.innerHeight - halfHeight, Math.max(halfHeight, event.clientY + 10));
+
+        if (!frame) frame = window.requestAnimationFrame(animatePreview);
+    };
+
+    gridItems.forEach((item) => {
+        item.addEventListener("mouseenter", (event) => {
+            const imageUrl = item.getAttribute("data-image");
+            if (!imageUrl) return;
+
+            preview.style.backgroundImage = `url(${imageUrl})`;
+            preview.style.opacity = "1";
+            movePreview(event);
+        });
+
+        item.addEventListener("mouseleave", () => {
+            preview.style.opacity = "0";
+        });
+
+        item.addEventListener("mousemove", movePreview);
     });
-
-    item.addEventListener("mouseleave", () => {
-        preview.style.opacity = "0";
-    });
-
-    item.addEventListener("mousemove", (e) => {
-        const mouseX = e.pageX + 10; // Adjust for closer position
-        const mouseY = e.pageY + 10; // Adjust for closer position
-        preview.style.left = `${mouseX}px`;
-        preview.style.top = `${mouseY}px`;
-    });
-});
+}

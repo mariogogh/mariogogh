@@ -1,54 +1,99 @@
-/* Theme toggle (dormant — no toggle button in markup) */
+.back-to-top,
+.theme-toggle {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    place-items: center;
+    appearance: none;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.31);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18),
+        0 2px 8px rgba(0, 0, 0, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    color: var(--main-w-100);
+    cursor: pointer;
+    transition: transform 160ms ease-out, opacity 160ms ease-out,
+        background-color 160ms ease-out;
+}
 
-/* Theme Toggle Button - Acessível */
+.back-to-top:hover,
+.back-to-top:focus-visible,
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background-color: rgba(0, 0, 0, 0.42);
+}
+
+.back-to-top:focus-visible,
+.theme-toggle:focus-visible {
+    outline: 2.5px solid var(--gold-color);
+    outline-offset: 3px;
+}
+
+[data-theme="light"] .back-to-top,
+[data-theme="light"] .theme-toggle {
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    color: var(--main-100);
+}
+
+[data-theme="light"] .back-to-top:hover,
+[data-theme="light"] .back-to-top:focus-visible,
+[data-theme="light"] .theme-toggle:hover,
+[data-theme="light"] .theme-toggle:focus-visible {
+    background-color: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="light"] .back-to-top:focus-visible,
+[data-theme="light"] .theme-toggle:focus-visible {
+    outline-color: var(--main-100);
+}
+
 .theme-toggle {
     position: fixed;
-    left: 48px;
-    bottom: 48px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 2px solid var(--toggle-border);
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    top: 16px;
+    right: 16px;
     z-index: var(--z-toggle);
-    padding: 0;
-    box-shadow: 0 2px 8px var(--toggle-shadow);
+    transform: translateY(calc(-100% - 16px));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 240ms ease-out, opacity 240ms ease-out,
+        visibility 0s linear 240ms, background-color 160ms ease-out;
 }
 
-[data-theme="dark"] .theme-toggle {
-    border-color: var(--main-w-100);
+.theme-toggle.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
 }
 
-/* Estilização dos Ícones SVG */
+.theme-toggle.is-visible:hover,
+.theme-toggle.is-visible:focus-visible {
+    transform: translateY(-2px);
+}
+
+.theme-toggle.is-visible:active {
+    transform: scale(0.96);
+}
+
 .theme-toggle svg {
     width: 24px;
     height: 24px;
-    position: absolute;
-    fill: currentColor;
 }
 
-/* Lógica de Visibilidade dos Ícones */
-.theme-toggle .sun-icon {
-    opacity: 1;
-    transform: rotate(0deg);
-}
-
-.theme-toggle .moon-icon {
-    opacity: 0;
-    transform: rotate(-180deg);
-}
-
-[data-theme="dark"] .theme-toggle .sun-icon {
-    opacity: 0;
-    transform: rotate(180deg);
-}
-
-[data-theme="dark"] .theme-toggle .moon-icon {
-    opacity: 1;
-    transform: rotate(0deg);
+@media (max-width: 600px) {
+    .theme-toggle {
+        top: 12px;
+        right: 12px;
+    }
 }

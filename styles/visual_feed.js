@@ -5,20 +5,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!items.length) return;
 
     const colors = ["#F9E098", "#DA9E01", "#D9DDCB", "#022720", "#7BACA4", "#066454"];
-    const revealEndViewportRatio = 0.75;
-    const initialImageScale = 0.92;
+    const revealEndViewportRatio = 0.25;
+    const revealDelayViewportRatio = 0.15;
     const activeItems = new Set();
     const states = new Map();
     let updateFrame = 0;
     let observer;
 
-    const reveal = (item, state) => {
-        state.frame.style.setProperty("--feed-cover-opacity", "0");
-        state.frame.style.setProperty("--feed-cover-scale", String(initialImageScale));
-        state.frame.style.setProperty("--feed-image-scale", "1");
-        state.frame.classList.add("feed-image-revealed");
-        activeItems.delete(item);
-        observer?.unobserve(item);
+    const setRevealed = (state, revealed) => {
+        state.revealed = revealed;
+        state.frame.classList.toggle("feed-image-revealed", revealed);
     };
 
     const updateProgress = () => {
@@ -26,32 +22,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const viewportHeight = window.innerHeight || 1;
         const revealStart = viewportHeight;
         const revealEnd = viewportHeight * revealEndViewportRatio;
-        const revealDistance = revealStart - revealEnd;
+        const revealDelay = viewportHeight * revealDelayViewportRatio;
+        const revealDistance = revealStart - revealEnd - revealDelay;
 
         activeItems.forEach(item => {
             const state = states.get(item);
             const progress = Math.min(1, Math.max(
                 0,
-                (revealStart - item.getBoundingClientRect().top) / revealDistance
+                (revealStart - item.getBoundingClientRect().top - revealDelay) / revealDistance
             ));
 
-            if (progress >= 1) {
-                state.passedRevealPoint = true;
-                if (state.imageReady) reveal(item, state);
-                return;
+            if (!state.imageReady || state.failed) return;
+
+            if (!state.revealed && progress >= 0.72) {
+                setRevealed(state, true);
+            } else if (state.revealed && progress <= 0.28) {
+                setRevealed(state, false);
             }
-
-            if (!state.imageReady) return;
-
-            state.frame.style.setProperty("--feed-cover-opacity", (1 - progress).toFixed(3));
-            state.frame.style.setProperty(
-                "--feed-cover-scale",
-                (1 - (1 - initialImageScale) * progress).toFixed(3)
-            );
-            state.frame.style.setProperty(
-                "--feed-image-scale",
-                (initialImageScale + (1 - initialImageScale) * progress).toFixed(3)
-            );
         });
     };
 
@@ -63,17 +50,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if ("IntersectionObserver" in window) {
         observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
-                const state = states.get(entry.target);
                 if (entry.isIntersecting) {
                     activeItems.add(entry.target);
                     return;
                 }
 
                 activeItems.delete(entry.target);
-                if (entry.boundingClientRect.top < 0) {
-                    state.passedRevealPoint = true;
-                    if (state.imageReady) reveal(entry.target, state);
-                }
             });
             scheduleProgressUpdate();
         }, { threshold: 0 });
@@ -92,11 +74,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const state = {
             frame,
             imageReady: image.complete && image.naturalWidth > 0,
-            passedRevealPoint: false
+            failed: false,
+            revealed: false
         };
         states.set(item, state);
 
-        const handleError = () => reveal(item, state);
+        const handleError = () => {
+            state.failed = true;
+            state.frame.classList.add("feed-image-failed");
+            setRevealed(state, true);
+        };
 
         if (image.complete && !state.imageReady) {
             handleError();
@@ -106,11 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!state.imageReady) {
             image.addEventListener("load", () => {
                 state.imageReady = true;
-                if (state.passedRevealPoint) {
-                    reveal(item, state);
-                } else {
-                    scheduleProgressUpdate();
-                }
+                scheduleProgressUpdate();
             }, { once: true });
             image.addEventListener("error", handleError, { once: true });
         }

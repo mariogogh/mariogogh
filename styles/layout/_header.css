@@ -3,9 +3,21 @@
     position: fixed;
     top: 16px;
     left: 16px;
-    z-index: 2;
+    z-index: var(--z-nav);
     width: auto;
     pointer-events: none;
+    transform: translateY(calc(-100% - 16px));
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 240ms ease-out, opacity 240ms ease-out,
+        visibility 0s linear 240ms;
+}
+
+.site-header.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
 }
 
 .navbar {
@@ -26,9 +38,14 @@
     height: 48px;
     align-items: center;
     justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
     border-radius: 50%;
     text-decoration: none;
     pointer-events: auto;
+    cursor: pointer;
 }
 
 .avatar {
@@ -37,6 +54,7 @@
     height: 48px;
     object-fit: contain;
     border-radius: 50%;
+    z-index: 2;
 }
 
 @media (max-width: 600px) {

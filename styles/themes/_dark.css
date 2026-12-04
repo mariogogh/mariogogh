@@ -1,8 +1,26 @@
-/* Dark theme token overrides */
+/* The colored sections keep their original palette in both themes. */
+[data-theme="light"] body {
+    background-color: #f6f6f6;
+}
 
-[data-theme="dark"] {
-        --bg-color: var(--main-100);
-        --text-color: var(--main-w-100);
-        --toggle-border: var(--main-w-100);
-        --toggle-shadow: rgba(255, 255, 255, 0.1);
-    }
+[data-theme="light"] .theme-surface {
+    --main-100: #f6f6f6;
+    --main-90: #e5e5e5;
+    --main-w-100: #131313;
+    --main-w-95: #393939;
+    --main-w-90: #454545;
+    --main-w-50: #595959;
+    --hero-text: #131313;
+    --hero-accent: #131313;
+    --eyebrown: #646464;
+    --slideshow-progress: rgba(19, 19, 19, 0.3);
+    --slideshow-progress-active: #131313;
+}
+
+[data-theme="light"] .theme-surface .tab-button.active {
+    color: var(--main-w-100);
+}
+
+[data-theme="light"] .theme-surface .name-project-icon path {
+    fill: var(--main-w-100);
+}

@@ -1,5 +1,11 @@
 # Portfolio — Architecture & Audit Summary
 
+## Theme and intro highlight
+
+- The glass theme control appears when the neutral work area enters the viewport. It saves the selected theme in `localStorage` and restores it before styles load; dark remains the default.
+- Light mode remaps neutral colors within `.theme-surface`, leaving the hero, intro, About, and project imagery in their original colors. Shared glass-control styles live in `styles/components/_theme-toggle.css`.
+- `styles/text_reveal.js` preserves the introductory text and highlights `.intro-statement__highlight` after the text entrance finishes by dimming the surrounding words. The highlight remains active below the intro and reverses when scrolling back; reduced motion leaves all text white.
+
 > Updated after Phase 3 refactor (2026-11-30). Single-file site: `index.html` + inlined footer (formerly `footer.html` via `<iframe>`), all styles through `styles/global.css` (`@import` chain).
 
 ## Structure (current)
@@ -56,7 +62,7 @@ Single `:root` block: fonts, neutral/brand colors, spacing scale (`--space-1…5
 
 ## Dead code (files left on disk per "remove dead imports only")
 
-- Unused JS never loaded: `jquery.js`, `locomotive-scroll.*`, `smooth-slow-scroll.js`, `mansory.js`, `scroll.js`, `script.js`, `script_02.js`, `home-cover.js`, `tab_bar.js`, `content_loading.js`, `slideshow_1.js` (inline script is used instead), `theme-toggle.js` (no toggle button in markup). NOTE: `loading_page.js` IS loaded (`index.html` head) and drives the intro loading screen.
+- Unused JS never loaded: `jquery.js`, `locomotive-scroll.*`, `smooth-slow-scroll.js`, `mansory.js`, `scroll.js`, `script.js`, `script_02.js`, `home-cover.js`, `tab_bar.js`, `content_loading.js`, `slideshow_1.js` (inline script is used instead), and the legacy `depreciated/js/theme-toggle.js` (replaced by `styles/theme_toggle.js`). NOTE: `loading_page.js` IS loaded (`index.html` head) and drives the intro loading screen.
 - 0-byte: `mansory.css/.js`, `moreworks.css`; dead CSS: `gallery.css` (`#randomimag` unused)
 - `mansory.css`/`moreworks.css`/`gallery.css` imports removed from `global.css`
 

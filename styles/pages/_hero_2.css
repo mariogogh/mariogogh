@@ -1,12 +1,12 @@
 .hero_A {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     height: 100%;
     width: auto;
     color: white;
     background: var(--hero);
-    padding-left: 0%;
-    padding-right: 0%;
+    padding-inline: var(--cover-gutter);
     bottom: 0%;
     z-index: 50;
     padding-bottom: -2px;
@@ -57,15 +57,24 @@
     display: none;
 }
 
+.hero-work {
+    padding-inline: var(--cover-gutter);
+}
+
+.hero-work .content-full-screen {
+    width: min(100%, var(--content-max-width));
+    margin-inline: auto;
+}
+
 .hero_B {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     height: 100%;
     width: auto;
     background: var(--work);
     z-index: 20;
-    padding-left: 0%;
-    padding-right: 0%;
+    padding-inline: var(--cover-gutter);
     padding-top: 0px;
     z-index: 49;
     position: sticky;
@@ -154,9 +163,6 @@
         flex-direction: column;
         height: 50%;
         width: 100%;
-        padding-left: 16px;
-        padding-left: 8%;
-        padding-right: 8%;
     }
 
     .hero_A .section-hero-elements {
@@ -187,8 +193,6 @@
         flex-direction: column;
         height: 50%;
         width: 100%;
-        padding-left: 8%;
-        padding-right: 8%;
     }
 
     .hero_image_A {

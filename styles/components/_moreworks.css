@@ -55,6 +55,10 @@
     flex-direction: row;
 }
 
+.work-list:last-child .svg-line-bar {
+    display: none;
+}
+
 
 .more_works .box-R-2collumn {
     padding-left: 104px;
@@ -118,8 +122,9 @@
 }
 
 .image-preview {
-    position: absolute;
-    /* Changed from fixed to absolute */
+    position: fixed;
+    left: 0;
+    top: 0;
     width: 500px;
     height: 400px;
     pointer-events: none;
@@ -127,7 +132,7 @@
     background-position: center;
     background-color: rgba(0, 0, 0, 0.05);
     opacity: 0;
-    transform: translate(-0%, -0%);
+    transform: translate3d(0, 0, 0) translate(-50%, -50%);
     z-index: 1;
     box-shadow: 0px 16px 48px 0px rgba(0, 0, 0, 0.25);
     border-radius: 16px;
@@ -185,6 +190,12 @@
    (it can stick on tap and overflows small viewports) */
 @media (max-width: 768px),
 (hover: none) {
+    .image-preview {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
     .image-preview {
         display: none;
     }

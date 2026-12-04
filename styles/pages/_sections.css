@@ -155,7 +155,7 @@
     width: 50%;
     height: 100%;
     font-size: 16px;
-    padding-top: 32px;
+    padding-top: 14px;
     padding-right: 0%;
     transition: opacity 0.2s ease-in-out;
     transition: transform 0.9s ease;
@@ -209,6 +209,16 @@
 .box-L p {
     padding-top: 0px;
     padding-left: 0px;
+}
+
+.box-R p {
+    padding-top: 0px;
+
+}
+
+.box-R .link-right p {
+    padding-top: 0px;
+
 }
 
 .box-L .link-left {
@@ -417,9 +427,9 @@
         width: 100%;
         height: 100%;
         padding-left: 0px;
-        background: ;
+
         padding-right: 24px;
-        padding-top: 32px;
+        padding-top: 14px;
     }
 
     .box-L {

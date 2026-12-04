@@ -28,16 +28,16 @@
    --font-size-title: 18px;
    --font-size-name: 32px;
    --font-size-lead: 40px;
-   --font-size-h3: clamp(1.25rem, 2vw, 2rem);
+   --font-size-h3: clamp(1.25rem, 4vw, 2.5rem);
    --font-size-h4: 10vw;
    --font-size-lg: 24px;
    --font-size-h9: 9vw;
    --font-size-h1: clamp(2rem, 5vw, 5rem);
-   --font-size-h2: clamp(2.5rem, 7vw, 6rem);
+   --font-size-h2: clamp(1.75rem, 4.5vw, 3.75rem);
    --font-size-display: 10.7vw;
-   --font-size-h1-mobile: clamp(2rem, 8vw, 3rem);
-   --font-size-h2-mobile: clamp(2.25rem, 10vw, 3.75rem);
-   --font-size-h3-mobile: clamp(1.25rem, 5vw, 1.875rem);
+   --font-size-h1-mobile: clamp(2rem, 5vw, 2.5rem);
+   --font-size-h2-mobile: clamp(1.75rem, 4.5vw, 2.25rem);
+   --font-size-h3-mobile: clamp(1.25rem, 4vw, 1.625rem);
    --font-size-lead-mobile: 26px;
 
    /* Line height / tracking / weight */
@@ -74,32 +74,40 @@
    --main-w-25: #84898D;
    --main-w-5: #656C77;
 
+   /* Original palette anchors */
+   --palette-hero-original: #066455;
+   --palette-deep-green-original: #022720;
+   --palette-gold-original: #D6AA3A;
+   --palette-indigo-original: #293872;
+   --palette-teal-original: #3F8C94;
+   --palette-focus-blue-original: #647CD4;
+
    /* Page / section colors */
-   --hero: #066455;
-   --work: #022720;
-   --about: #022720;
-   --lab: #022720;
-   --bg-footer: #022720;
+   --hero: var(--palette-hero-original);
+   --work: var(--palette-deep-green-original);
+   --about: var(--work);
+   --lab: var(--work);
+   --bg-footer: var(--work);
 
    /* Accent colors */
    --hero-text: #FFFFFF;
    --hero-accent: #FFFFFF;
-   --color-blue: #D6AA3A;
-   --bg-works: #D6AA3A;
-   --bg-works2: #293872;
+   --color-blue: var(--palette-gold-original);
+   --bg-works: var(--palette-gold-original);
+   --bg-works2: var(--palette-indigo-original);
    --text-work: #FFFFFFcc;
-   --gold: #D6AA3A;
-   --gold-color: #D6AA3A;
-   --lab-bg: #3F8C94;
+   --gold: var(--palette-gold-original);
+   --gold-color: var(--gold);
+   --lab-bg: var(--palette-teal-original);
    --lab-page-colors: #363D38;
 
    /* Header / nav */
    --links-color1: red;
-   --links-color2: #3F8C94;
+   --links-color2: var(--lab-bg);
    --links-color100: var(--main-100);
    --header-links: #355C36;
-   --header-active: #d6aa3a;
-   --links-svg: #647CD4;
+   --header-active: var(--gold-color);
+   --links-svg: var(--palette-focus-blue-original);
 
    /* Works section */
    --span4: #9A9EB2;
@@ -117,12 +125,12 @@
    --toggle-border: var(--main-100);
    --toggle-shadow: rgba(0, 0, 0, 0.1);
 
-   /* Spacing scale (matches .space24/.space50/.space100/.space200/.space300) */
-   --space-1: 24px;
-   --space-2: 50px;
-   --space-3: 100px;
-   --space-4: 200px;
-   --space-5: 300px;
+   /* Fluid spacing scale mapped to the .space* utilities */
+   --space-1: clamp(0.5rem, 1.67vw, 1.5rem);
+   --space-2: clamp(1rem, 2.78vw, 2.5rem);
+   --space-3: clamp(1.5rem, 5vw, 4.5rem);
+   --space-4: clamp(3rem, 8.89vw, 8rem);
+   --space-5: clamp(5rem, 13.89vw, 12.5rem);
 
    /* Layout */
    --content-max-width: 1400px;
@@ -137,13 +145,29 @@
    --ease-standard: ease;
    --dur-fast: 0.3s;
    --dur-med: 0.5s;
+   --cover-gutter: clamp(24px, 8vw, 64px);
 
    /* Z-index layers */
    --z-base: 1;
    --z-content: 2;
-   --z-nav: 100;
+   --z-nav: 500;
    --z-toggle: 1000;
 
    /* Cursor */
    --cursor: url("https://cdn.glitch.com/834fa98e-ba51-4bb5-b1ee-3b506c1833c8%2F0be45a09-7125-4325-95a5-3f32f1f48968_maozinha.png?v=1610492124794"), pointer;
+}
+
+@supports (color: oklch(from #000000 l calc(c * 1.08) h)) {
+   :root {
+      --hero: oklch(from var(--palette-hero-original) l calc(c * 1.08) h);
+      --work: oklch(from var(--palette-deep-green-original) l calc(c * 1.08) h);
+      --bg-works: oklch(from var(--palette-gold-original) l calc(c * 1.08) h);
+      --color-blue: var(--bg-works);
+      --gold: var(--bg-works);
+      --gold-color: var(--bg-works);
+      --bg-works2: oklch(from var(--palette-indigo-original) l calc(c * 1.08) h);
+      --lab-bg: oklch(from var(--palette-teal-original) l calc(c * 1.08) h);
+      --links-color2: var(--lab-bg);
+      --links-svg: oklch(from var(--palette-focus-blue-original) l calc(c * 1.08) h);
+   }
 }

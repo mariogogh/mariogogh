@@ -22,10 +22,50 @@
         color: var(--main-w-100);
         font-family: var(--hero-font);
 
-        font-size: var(--font-size-name);
+        font-size: var(--font-size-h3);
         line-height: var(--line-height-display);
 
         letter-spacing: var(--letter-spacing-tighter);
+    }
+
+    .hero-role {
+        font-family: var(--hero-font);
+        font-weight: var(--font-weight-medium);
+        font-size: var(--font-size-h1);
+        line-height: var(--line-height-display);
+        letter-spacing: var(--letter-spacing-tight);
+        text-wrap: balance;
+    }
+
+    .intro-statement {
+        max-width: 42ch;
+        text-wrap: balance;
+        color: var(--main-w-100);
+    }
+
+    .intro-statement .text-reveal__word {
+        display: inline-block;
+        opacity: 1;
+        transform: translateY(0.12em);
+        transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease;
+        transition-delay: calc(var(--word-order) * 60ms), 0ms;
+    }
+
+    .intro-statement .text-reveal__word.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .intro-statement.has-scroll-highlight > .text-reveal__word {
+        opacity: 0.55;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .intro-statement .text-reveal__word {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
     }
 
     p a {
@@ -41,14 +81,14 @@
 
 
     li {
-        color: var(--main-100);
+        color: var(--main-w-100);
         font-family: var(--body-font);
         font-style: normal;
         font-weight: normal;
         line-height: var(--line-height-relaxed);
         /* or 33px */
         letter-spacing: var(--letter-spacing-none);
-        padding-bottom: 32px;
+
     }
 
     .paragraph {
@@ -113,6 +153,7 @@
         font-size: var(--font-size-h1);
         line-height: var(--line-height-display);
         letter-spacing: var(--letter-spacing-tight);
+        text-wrap: balance;
     }
 
     span19 {
@@ -128,11 +169,11 @@
     h2 {
         color: var(--main-w-100);
         font-family: var(--hero-font);
-
+        font-weight: var(--font-weight-medium);
         font-size: var(--font-size-h2);
         line-height: var(--line-height-display);
         letter-spacing: var(--letter-spacing-tight);
-
+        text-wrap: balance;
     }
 
     h2Backup {
@@ -152,7 +193,8 @@
         line-height: 120.5%;
         /* or 79px */
         letter-spacing: var(--letter-spacing-tighter);
-        color: var(--main-100);
+        color: var(--main-w-100);
+        text-wrap: balance;
     }
 
     h4 {
@@ -185,12 +227,12 @@
     .about {
         color: var(--main-50);
         font-family: var(--body-font);
-        font-weight: var(--font-weight-extrabold);
+
         font-style: normal;
         font-size: var(--font-size-lg);
         line-height: 158%;
         /* or 22px */
-        letter-spacing: var(--letter-spacing-tighter);
+
     }
 
     .legenda {
@@ -250,6 +292,10 @@
             font-size: var(--font-size-h1-mobile);
         }
 
+        .hero-role {
+            font-size: var(--font-size-h1-mobile);
+        }
+
         h2 {
 
             font-size: var(--font-size-h2-mobile);
@@ -265,6 +311,10 @@
         }
 
         h3 {
+            font-size: var(--font-size-h3-mobile);
+        }
+
+        .name_project {
             font-size: var(--font-size-h3-mobile);
         }
 

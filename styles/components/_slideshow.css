@@ -71,23 +71,32 @@
     width: 100%;
     height: 100%;
     opacity: 0;
+    transform: scale(0.99);
     visibility: hidden;
-    transition: opacity 300ms ease, visibility 0s linear 300ms;
+    transition: opacity 300ms ease, transform 300ms ease, visibility 0s linear 300ms;
     overflow: hidden;
 
     flex-wrap: wrap;
     border-radius: 2px;
-    cursor: var(--cursor), link;
-    cursor:
-        /* Altura fixa para o slide */
-
-
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .slide.active {
     opacity: 1;
+    transform: scale(1);
     visibility: visible;
-    transition: opacity 300ms ease;
+    transition: opacity 300ms ease, transform 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide,
+    .slide.active {
+        transform: none;
+        transition: none;
+    }
 }
 
 /* Cuckoo variant: paired video slides use plain <div> wrappers (no .item),
@@ -116,11 +125,12 @@
 
     /* Mantém a proporção da imagem */
     object-fit: cover;
-    cursor: var(--cursor);
+    cursor: grab;
+    -webkit-user-drag: none;
 }
 
 .slide .video {
-    cursor: var(--cursor);
+    cursor: grab;
     width: 100%;
     height: 100%;
 
@@ -190,6 +200,7 @@
     align-items: center;
     justify-content: center;
     padding: 0;
+    border: 0;
     color: #ffffff;
     background: rgba(18, 18, 18, 0.45);
     -webkit-backdrop-filter: blur(8px);
@@ -198,7 +209,16 @@
     user-select: none;
     z-index: 10;
     border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
 
+.slideshow-controls-visible .slideshow-container .prev,
+.slideshow-controls-visible .slideshow-container .next,
+.slideshow-container .prev:focus-visible,
+.slideshow-container .next:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .prev svg,
@@ -252,7 +272,7 @@
     top: 50%;
     height: 4px;
     transform: translateY(-50%);
-    background-color: #ffffff3c;
+    background-color: var(--slideshow-progress, #ffffff3c);
     border-radius: 2px;
 }
 
