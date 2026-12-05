@@ -5,16 +5,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!avatar || !header || !intro) return;
 
     const stickers = [
-        "images/stickers/sticker_paul.png",
-        "images/stickers/sticker_keyboard_cat.png",
-        "images/stickers/sticker_david.png",
-        "images/stickers/sticker_cat.png",
-        "images/stickers/sticker_bowie.png",
-        "images/stickers/sticker_hello.png",
-        "images/stickers/sticker_cage.png",
-        "images/stickers/sticker_cat.png",
-        "images/stickers/sticker_bird.png",
-        "images/stickers/sticker_amazing.png"
+        "images/stickers/01_stickers_sk8.png",
+        "images/stickers/02_stickers_vailaefaz.png",
+        "images/stickers/03_stickers_nice02.png",
+        "images/stickers/04_stickers_pen.png",
+        "images/stickers/05_stickers_it_isfine.png",
+        "images/stickers/06_stickers_star.png",
+        "images/stickers/07_stickers_moka.png",
+        "images/stickers/08_stickers_gira.png",
+        "images/stickers/09_stickers_cawabanga.png",
+        "images/stickers/10_stickers_cogu.png",
+        "images/stickers/11_stickers_nice01.png",
+        "images/stickers/12_stickers_victory.png",
+        "images/stickers/13_stickers_rock_rock.png",
+
     ];
     const activeStickers = new Set();
     let nextSticker = 0;
