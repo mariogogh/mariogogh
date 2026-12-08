@@ -93,22 +93,22 @@ document.addEventListener("DOMContentLoaded", () => {
         img.src = stickerConfig.src;
         img.alt = "Sticker decorativo";
         img.className = "easter-egg-sticker-static";
-        
+
         // Set positioning
         if (stickerConfig.left) img.style.left = stickerConfig.left;
         if (stickerConfig.right) img.style.right = stickerConfig.right;
         if (stickerConfig.top) img.style.top = stickerConfig.top;
         if (stickerConfig.bottom) img.style.bottom = stickerConfig.bottom;
-        
+
         // Set rotation (no animation, just static transform)
         img.style.transform = `rotate(${stickerConfig.rotation || "0deg"})`;
-        
+
         return img;
     };
 
     const injectStickersToSection = (configKey) => {
         const config = sectionConfigs[configKey];
-        
+
         if (config.loaded) return;
         config.loaded = true;
 
@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const observeSection = (configKey) => {
         const config = sectionConfigs[configKey];
         const container = document.querySelector(config.selector);
-        
+
         if (!container) return;
 
         const observer = new IntersectionObserver((entries) => {
