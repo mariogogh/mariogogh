@@ -1,0 +1,116 @@
+.fixed-sticker {
+    position: absolute;
+    z-index: 100;
+    display: block;
+    width: clamp(80px, 12vw, 140px);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transform: rotate(var(--sticker-rotation, 0deg));
+    transition: transform 150ms ease-out, opacity 300ms ease-out;
+}
+
+.fixed-sticker.is-entering {
+    animation: fixed-sticker-fade-in 400ms cubic-bezier(0.4, 0, 0.7, 0.2) both;
+}
+
+.fixed-sticker img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.fixed-sticker:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.fixed-sticker.is-dragging {
+    z-index: 1001;
+    cursor: grabbing;
+    transition: none;
+}
+
+/* Peel effect: 3D perspective with lifted corner */
+.fixed-sticker.sticker--peel {
+    perspective: 1200px;
+}
+
+.fixed-sticker.sticker--peel::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    width: 20%;
+    height: 25%;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50% 0 50% 50%;
+    pointer-events: none;
+    transform: rotate(-45deg);
+    z-index: 2;
+}
+
+.fixed-sticker.sticker--peel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        0 8px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.fixed-sticker.sticker--peel:hover::before {
+    animation: peel-lift 1.6s ease-in-out infinite;
+}
+
+@keyframes peel-lift {
+    0%, 100% {
+        transform: rotate(-45deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-45deg) translateY(-3px);
+    }
+}
+
+@keyframes fixed-sticker-fade-in {
+    0% {
+        opacity: 0;
+        transform: rotate(var(--sticker-rotation, 0deg)) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(var(--sticker-rotation, 0deg)) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fixed-sticker {
+        transition-duration: 1ms;
+    }
+
+    .fixed-sticker.is-entering {
+        animation-duration: 1ms;
+    }
+
+    .fixed-sticker.sticker--peel:hover::before {
+        animation: none;
+    }
+}

@@ -35,6 +35,7 @@
 @import "./components/_svg.css" layer(components);
 @import "./components/_button.css" layer(components);
 @import "./components/_easter-egg.css" layer(components);
+@import "./components/_fixed-stickers.css" layer(components);
 @import "./components/_links.css" layer(components);
 @import "./components/_gallery.css" layer(components);
 @import "./components/_theme-toggle.css" layer(components);
