@@ -45,6 +45,7 @@
 @import "./components/_slideshow.css" layer(components);
 @import "./components/_loading.css" layer(components);
 @import "./components/_tabs.css" layer(components);
+@import "./components/_fixed-stickers.css" layer(components);
 
 /* pages — page-specific sections, in original cascade order */
 @import "./pages/_hero.css" layer(pages);
