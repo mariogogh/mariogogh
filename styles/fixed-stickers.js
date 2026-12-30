@@ -1,3 +1,5 @@
+document.documentElement.classList.add('stickers-enabled');
+
 document.addEventListener('DOMContentLoaded', () => {
     const stickers = document.querySelectorAll('.sticker-drag');
     let topZIndex = 10;
@@ -43,4 +45,16 @@ document.addEventListener('DOMContentLoaded', () => {
         sticker.addEventListener('pointerup', endDrag);
         sticker.addEventListener('pointercancel', endDrag);
     });
+
+    const revealStickers = () => {
+        requestAnimationFrame(() => {
+            stickers.forEach((sticker) => sticker.classList.add('is-visible'));
+        });
+    };
+
+    if (document.readyState === 'complete') {
+        revealStickers();
+    } else {
+        window.addEventListener('load', revealStickers, { once: true });
+    }
 });

@@ -146,7 +146,9 @@
 }
 
 .button:active,
-.tab-button:active {
+.tab-button:active,
+.about__links a:active,
+.float-menu__nav a:active {
     transform: scale(0.97);
 }
 
@@ -164,24 +166,8 @@
     transform: translateY(-50%) scale(0.97);
 }
 
-.progress-bar {
-    transition: background-color 300ms ease, transform 160ms ease-out;
-}
-
-.progress-bar::before {
-    transition: background-color 300ms ease;
-}
-
 .carousel-image {
     transition: opacity 100ms ease-in-out;
-}
-
-.progress-bar:active {
-    transform: scaleY(1.6);
-}
-
-.progress-bar.active::before {
-    background-color: var(--slideshow-progress-active, #ffffff);
 }
 
 .lab-page-colors .button:active {
@@ -218,6 +204,15 @@
     .back-to-top:hover,
     .back-to-top:focus-visible,
     .back-to-top:active {
+        transform: none;
+    }
+
+    .button:active,
+    .tab-button:active,
+    .about__links a:active,
+    .float-menu__nav a:active,
+    .prev:active,
+    .next:active {
         transform: none;
     }
 

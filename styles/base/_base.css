@@ -1,5 +1,13 @@
 /* Accessibility — skip link, focus indicators, reduced motion */
 
+html {
+    font-optical-sizing: auto;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
 /* ============================================================
    ACCESSIBILITY — skip link, focus indicators, reduced motion
    ============================================================ */

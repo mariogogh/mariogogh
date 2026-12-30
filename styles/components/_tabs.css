@@ -47,6 +47,10 @@
     display: block;
 }
 
+html:not(.tabs-enhanced) .tab-panel {
+    display: block;
+}
+
 @media (max-width: 768px) {
     .tabs {
         flex-direction: row;

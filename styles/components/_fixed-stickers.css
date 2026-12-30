@@ -1,23 +1,15 @@
-/* --- CONTÊINER DA ILUSTRAÇÃO --- */
-.hero-card {
-  position: relative;
-  width: 72.5%; /* Largura proporcional do card na referência */
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.hero-ilustracao {
-  width: 100%;
-  display: block;
-  border-radius: 16px;
-}
-
-/* Cobre exatamente a área da ilustração para servir de referência fiel */
 .fixed_sticker {
   position: absolute;
-  inset: 0;
   z-index: 99;
   pointer-events: none;
+}
+
+.hero-stickers {
+  bottom: -3px;
+  left: 50%;
+  width: min(calc(100% - var(--cover-gutter) - var(--cover-gutter)), var(--content-max-width));
+  aspect-ratio: 2286 / 1188;
+  transform: translateX(-50%);
 }
 
 /* --- CAMADA 1: ARRASTAR E POSIÇÃO EXATA --- */
@@ -43,7 +35,7 @@
 
 /* 1. 2027 acima da borda do card e FRESH BUILD dentro do card */
 .pos-2027 {
-  top: -9.5%;
+  top: -16.5%;
   left: -4.7%;
   width: 20.8%;
   z-index: 1;
@@ -51,7 +43,7 @@
 
 /* 2. ON AIR sobrepondo o canto de FRESH BUILD e saindo à esquerda */
 .pos-onair {
-  top: 16.5%;
+  top: 1.5%;
   left: -6.3%;
   width: 15.2%;
   z-index: 3;
@@ -59,32 +51,48 @@
 
 /* 3. Personagem Pen Tool por baixo do ON AIR, à esquerda de Saturno */
 .pos-pentool {
-  top: 20.2%;
-  left: 4%;
+  top: 8.2%;
+  left: 1%;
   width: 14.5%;
   z-index: 2;
 }
 
-/* --- CAMADA 2: ENTRADA POP-UP (1, 2, 3) COM DELAY DE 4s --- */
+/* --- CAMADA 2: ENTRADA POP-UP APÓS O CARREGAMENTO --- */
 .sticker-pop {
   width: 100%;
+}
+
+.stickers-enabled .sticker-pop {
   opacity: 0;
+}
+
+.stickers-enabled .sticker-drag.is-visible .sticker-pop {
   animation: stickerPopUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-.delay-1 { animation-delay: 4s; }
-.delay-2 { animation-delay: 4.25s; }
-.delay-3 { animation-delay: 4.5s; }
+.delay-1 {
+  animation-delay: 4s;
+}
+
+.delay-2 {
+  animation-delay: 4.25s;
+}
+
+.delay-3 {
+  animation-delay: 4.5s;
+}
 
 @keyframes stickerPopUp {
   0% {
     opacity: 0;
     transform: scale(0.2);
   }
+
   70% {
     opacity: 1;
     transform: scale(1.12);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -100,18 +108,38 @@
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
 }
 
-.rot-2027    { transform: rotate(13.181deg); }
-.rot-onair   { transform: rotate(-3.1deg); }
-.rot-pentool { transform: rotate(7.938deg); }
+.rot-2027 {
+  transform: rotate(13.181deg);
+}
+
+.rot-onair {
+  transform: rotate(-3.1deg);
+}
+
+.rot-pentool {
+  transform: rotate(7.938deg);
+}
 
 /* --- AJUSTE MOBILE --- */
 @media (max-width: 768px) {
-  .hero-card {
-    width: 84%;
-    margin-top: 28px;
-  }
 
   /* Evita corte na borda esquerda da tela do celular */
-  .pos-2027  { left: -3.5%; }
-  .pos-onair { left: -4.8%; }
+  .sticker-img {
+    scale: 1.25;
+  }
+
+  .pos-2027 {
+    left: -3.5%;
+  }
+
+  .pos-onair {
+    left: -4.8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickers-enabled .sticker-drag.is-visible .sticker-pop {
+    animation: none;
+    opacity: 1;
+  }
 }

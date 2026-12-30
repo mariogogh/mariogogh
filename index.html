@@ -126,6 +126,7 @@
     <script src="styles/text_reveal.js" defer></script>
     <script src="styles/theme_toggle.js" defer></script>
     <script src="styles/media_playback.js" defer></script>
+    <script src="styles/fixed-stickers.js" defer></script>
 
 
     <!-- STYLE-->
@@ -180,46 +181,28 @@
                 </div>
             </div>
             <!-- HERO TYPE -->
-            <!-- Sticker -->
-            <!-- Contêiner da ilustração principal (onde os stickers ficam ancorados) -->
-            <div class="hero-card">
 
-                <div class="hero-card">
-
-                    <div class="fixed_sticker" id="stickers-container">
-
-                        <!-- Sticker 1: 2027 Fresh Build (entra aos 4.0s) -->
-                        <div class="sticker-drag pos-2027">
-                            <div class="sticker-pop delay-1">
-                                <img class="sticker-img rot-2027" draggable="false"
-                                    src="images/stickers/27_stickers_2027.png" alt="Sticker 2027 Fresh Build">
-                            </div>
-                        </div>
-
-                        <!-- Sticker 2: ON AIR (entra aos 4.25s) -->
-                        <div class="sticker-drag pos-onair">
-                            <div class="sticker-pop delay-2">
-                                <img class="sticker-img rot-onair" draggable="false"
-                                    src="images/stickers/17_stickers_onair.png" alt="Sticker On Air">
-                            </div>
-                        </div>
-
-                        <!-- Sticker 3: Pen Tool (entra aos 4.5s) -->
-                        <div class="sticker-drag pos-pentool">
-                            <div class="sticker-pop delay-3">
-                                <img class="sticker-img rot-pentool" draggable="false"
-                                    src="images/stickers/15_stickers_pentool.png" alt="Sticker Pen Tool">
-                            </div>
-                        </div>
-
+            <div class="fixed_sticker hero-stickers" aria-hidden="true">
+                <div class="sticker-drag sticker-1 pos-2027">
+                    <div class="sticker-pop delay-1">
+                        <img class="sticker-img rot-2027" src="images/stickers/27_stickers_2027.png" alt=""
+                            draggable="false" decoding="async">
                     </div>
-
-
-
                 </div>
 
+                <div class="sticker-drag sticker-2 pos-onair">
+                    <div class="sticker-pop delay-2">
+                        <img class="sticker-img rot-onair" src="images/stickers/17_stickers_onair.png" alt=""
+                            draggable="false" decoding="async">
+                    </div>
+                </div>
 
-
+                <div class="sticker-drag sticker-3 pos-pentool">
+                    <div class="sticker-pop delay-3">
+                        <img class="sticker-img rot-pentool" src="images/stickers/15_stickers_pentool.png" alt=""
+                            draggable="false" decoding="async">
+                    </div>
+                </div>
             </div>
 
             <!-- IMAGEM -->
@@ -312,7 +295,7 @@
                     <div data-aos="fade-up" data-aos-offset="0" data-aos-delay="70" data-aos-duration="600"
                         data-aos-easing="ease-in-out">
                         <div class="section-space-after-space50">
-                            <img class="flag" height="10%" src="images/svg/brasil_flag.svg" alt="Brazil flag">
+                            <img class="flag" height="10%" src="images/svg/brasil_flag.svg" alt="Brazil flag" decoding="async" loading="lazy">
                         </div>
 
                         <h2 class="workslide-work intro-statement">
@@ -373,7 +356,7 @@
                     </header>
                     <div class="about__details section-space-after-space300">
                         <img class="about__portrait" loading="lazy" src="images/all/mariogogh_profile.jpg"
-                            alt="Portrait of Mário Gogh" width="1900" height="2762">
+                            alt="Portrait of Mário Gogh" width="1900" height="2762" decoding="async">
                         <ul class="about__links" aria-label="More about Mário">
                             <li>
                                 <a href="https://www.linkedin.com/in/mariogogh/" target="_blank"
@@ -409,14 +392,14 @@
                             </li>
                             <li>
                                 <a href="mailto:hello@mariogogh.com">
-                                    <span class="about__link-label">hello[at]mariogogh.com</span>
+                                    <span class="about__link-label">hello@mariogogh.com</span>
                                     <span class="about__link-arrow" aria-hidden="true">↗</span>
                                 </a>
                             </li>
                         </ul>
                     </div>
-                    <nav class="float-menu__nav" id="float-menu-links" aria-label="Page sections" aria-hidden="true"
-                        inert>
+                    <nav class="float-menu__nav" id="float-menu-links" aria-label="Page sections"
+                        aria-hidden="true" inert>
                         <a href="#about">About</a>
                         <a href="#works" data-view="all">Feed</a>
                         <a href="#works" data-view="cases">Works</a>
@@ -477,7 +460,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/mariogogh_reticula_studio.still.png">
                                             <img loading="lazy" src="images/lab/mariogogh_reticula_studio.gif"
-                                                alt="Figma Plugin - Reticula Studio" width="842" height="1190">
+                                                alt="Figma Plugin - Reticula Studio" width="842" height="1190" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -501,7 +484,7 @@
                                     <a href="https://www.instagram.com/itaudesignteam/" class="button" target="_blank">
 
                                         <img loading="lazy" src="images/lab/9_mariogogh_lab_itau.jpg"
-                                            alt="Itaú Visual Exploration" width="2880" height="2880">
+                                            alt="Itaú Visual Exploration" width="2880" height="2880" decoding="async">
                                     </a>
                                 </div>
 
@@ -513,7 +496,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/past_alarm_new25.still.png">
                                             <img src="images/lab/past_alarm_new25.gif" alt="Past Alarm Artwork"
-                                                width="1943" height="1943">
+                                                width="1943" height="1943" decoding="async" loading="lazy">
                                         </picture>
                                     </a>
                                 </div>
@@ -552,7 +535,7 @@
 
                                         <img loading="lazy"
                                             src="https://images.unsplash.com/photo-1785386550441-e680230a13dd?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                            alt="Disco de vinil tocando em toca-discos" width="687" height="1031">
+                                            alt="Disco de vinil tocando em toca-discos" width="687" height="1031" decoding="async">
                                     </a>
                                 </div>
 
@@ -572,7 +555,7 @@
                                     <a href="https://www.behance.net/gallery/228672915/Ethera-AI-Horoscope-app"
                                         class="button" target="_blank">
                                         <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/35cd5d228672915.686496bdad6b5.jpg"
-                                            alt="Ethera AI Horoscope App - Tela 1" width="2800" height="1852">
+                                            alt="Ethera AI horoscope app concept screen, image 1" width="2800" height="1852" loading="lazy" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -582,7 +565,7 @@
                                         class="button" target="_blank">
                                         <img loading="lazy"
                                             src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/7fd158228672915.686496bdac08f.jpg"
-                                            alt="Ethera AI Horoscope App - Tela 2" width="2800" height="1852">
+                                            alt="Ethera AI horoscope app concept screen, image 2" width="2800" height="1852" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -595,7 +578,7 @@
 
                                         <img loading="lazy"
                                             src="https://images.unsplash.com/photo-1785703531425-5633edbcccd6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                            alt="Pombo em estátua de bronze" width="687" height="1031">
+                                            alt="Pigeon perched on a bronze statue" width="687" height="1031" decoding="async">
                                     </a>
                                 </div>
 
@@ -617,7 +600,7 @@
                                         class="button" target="_blank">
 
                                         <img loading="lazy" src="images/lab/4_mariogogh_lab.jpg"
-                                            alt="Instagram Reels CCCP" width="1104" height="1712">
+                                            alt="Instagram Reels CCCP" width="1104" height="1712" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -630,7 +613,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/7_mariogogh_lab.still.png">
                                             <img loading="lazy" src="images/lab/7_mariogogh_lab.gif"
-                                                alt="Marketing Vleight Landing Page" width="1600" height="1200">
+                                                alt="Marketing Vleight Landing Page" width="1600" height="1200" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -643,7 +626,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/thumbs/image_ambev_02.still.png">
                                             <img loading="lazy" src="images/thumbs/image_ambev_02.gif"
-                                                alt="Likeminded Ambev" width="999" height="836">
+                                                alt="Likeminded Ambev" width="999" height="836" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -658,7 +641,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/thumbs/image_itau_02.still.png">
                                             <img loading="lazy" src="images/thumbs/image_itau_02.gif"
-                                                alt="Itaú Visual System" width="1002" height="839">
+                                                alt="Itaú Visual System" width="1002" height="839" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -668,7 +651,7 @@
                                     <a href="https://www.behance.net/gallery/146636983/Fjord-The-Design-Conversation?tracking_source=search_projects%7Cmariogogh"
                                         class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/8_mariogogh_lab.jpg"
-                                            alt="Poster Fjord - The Design Conversation" width="1104" height="856">
+                                            alt="Poster Fjord - The Design Conversation" width="1104" height="856" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -681,7 +664,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/thumbs/ethera_mariogogh_.still.png">
                                             <img loading="lazy" src="images/thumbs/ethera_mariogogh_.gif"
-                                                alt="Ethera AI Horoscope App Animation" width="1044" height="1492">
+                                                alt="Ethera AI Horoscope App Animation" width="1044" height="1492" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -696,7 +679,7 @@
 
                                         <img loading="lazy"
                                             src="https://images.unsplash.com/photo-1785288197983-7d5f4f9acafe?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                            alt="Água ondulada do oceano" width="1074" height="806">
+                                            alt="Rippling ocean water" width="1074" height="806" decoding="async">
                                     </a>
                                 </div>
 
@@ -706,7 +689,7 @@
                                         target="_blank">
 
                                         <img loading="lazy" src="images/lab/13_mariogogh_lab.jpg"
-                                            alt="Poster Equinox 22" width="1104" height="1336">
+                                            alt="Poster Equinox 22" width="1104" height="1336" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -718,7 +701,7 @@
 
                                         <img loading="lazy"
                                             src="https://images.unsplash.com/photo-1785290252661-8e0c6259fb10?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                            alt="Pessoa caminhando em praia de areia" width="735" height="980">
+                                            alt="Pessoa caminhando em praia de areia" width="735" height="980" decoding="async">
                                     </a>
                                 </div>
 
@@ -727,7 +710,7 @@
                                     <a href="https://pastalarm.bandcamp.com/album/a-tale-of-love-and-heroism"
                                         class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/past_alarm_insta.webp"
-                                            alt="Past Alarm Album Cover" width="1000" height="750"> </a>
+                                            alt="Past Alarm Album Cover" width="1000" height="750" decoding="async"> </a>
                                 </div>
                                 <!-- Imagens -->
 
@@ -736,7 +719,7 @@
                                 <div class="item-gallery">
                                     <a href="https://www.instagram.com/reel/DBj_Fwnvqg7" class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/poster_sp_2024.jpg"
-                                            alt="Poster São Paulo 2024" width="1000" height="1286">
+                                            alt="Poster artwork for São Paulo 2024" width="1000" height="1286" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -759,7 +742,7 @@
                                         target="_blank">
 
                                         <img loading="lazy" src="images/lab/p_urubu.webp" alt="Poster Urubu" width="800"
-                                            height="600">
+                                            height="600" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -774,7 +757,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/6_mariogogh_lab.still.png">
                                             <img loading="lazy" src="images/lab/6_mariogogh_lab.gif"
-                                                alt="Fjord Design For Culture Animation" width="648" height="821">
+                                                alt="Fjord Design For Culture Animation" width="648" height="821" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -789,7 +772,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/novatics_.still.png">
                                             <img loading="lazy" src="images/lab/novatics_.gif"
-                                                alt="Novatics Brand Concepts" width="1600" height="1200">
+                                                alt="Novatics Brand Concepts" width="1600" height="1200" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -799,7 +782,7 @@
                                     <a href="https://www.instagram.com/mariogogh.work" class="button" target="_blank">
 
                                         <img loading="lazy" src="images/thumbs/image_ambev_cover.jpg"
-                                            alt="Ambev Cover Image" width="2356" height="2740">
+                                            alt="Ambev Cover Image" width="2356" height="2740" decoding="async">
                                     </a>
                                 </div>
 
@@ -824,7 +807,7 @@
                                     <a href="https://www.behance.net/gallery/144547561/Fjord-Design-For-Culture?tracking_source=search_projects%7Cmariogogh"
                                         class="button" target="_blank">
                                         <img loading="lazy" src="images/Lab/5_mariogogh_lab.jpg"
-                                            alt="Fjord Design For Culture Poster" width="1104" height="1336">
+                                            alt="Fjord Design For Culture Poster" width="1104" height="1336" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -834,7 +817,7 @@
                                     <a href="https://www.behance.net/gallery/120552453/Caliente" class="button"
                                         target="_blank">
                                         <img src="images/Lab/12_mariogogh_lab.jpg" alt="Caliente Playlist Artwork"
-                                            width="1104" height="924">
+                                            width="1104" height="924" loading="lazy" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -855,7 +838,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/loyalty_game_prototype.still.png">
                                             <img src="https://cdn.dribbble.com/users/475562/screenshots/18509906/media/1b527588e763316659e4fda204f0d2ad.gif"
-                                                alt="Loyalty Game Prototype Animation" width="800" height="600">
+                                                alt="Loyalty Game Prototype Animation" width="800" height="600" loading="lazy" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -881,7 +864,7 @@
                                         class="button" target="_blank">
                                         <img loading="lazy"
                                             src="https://i.pinimg.com/736x/2a/cb/0f/2acb0fddda860b4691412d0dafdb1c86.jpg"
-                                            alt="Type 03 Design" width="480" height="599">
+                                            alt="Type 03 Design" width="480" height="599" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -892,7 +875,7 @@
                                 <div class="item-gallery">
                                     <a href="https://www.instagram.com/p/CmckXolryJL/" class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/9_mariogogh_lab.jpg" alt="Past Alarm Visual"
-                                            width="1104" height="1712">
+                                            width="1104" height="1712" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -901,7 +884,7 @@
                                 <div class="item-gallery">
                                     <a href="https://www.instagram.com/p/CmcaaQTORTU/" class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/10_mariogogh_lab.jpg"
-                                            alt="Past Alarm Visual 2" width="1104" height="1278">
+                                            alt="Past Alarm Visual 2" width="1104" height="1278" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
@@ -933,7 +916,7 @@
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
                                             <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                                 data-aos-duration="600" data-aos-easing="ease-in-out">
-                                                <h3 class="name_project">
+                                                <h3 class="name_project" id="case-itau">
                                                     Itaú Unibanco
                                                     <svg class="name-project-icon" width="22" height="22"
                                                         viewBox="0 0 11 11" fill="none" aria-hidden="true"
@@ -980,7 +963,7 @@
                                         <!-- Slide 01-->
                                         <div class="slide active ">
                                             <img loading="lazy" src="images/itau/00_cover_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 1">
+                                                alt="Itaú Unibanco case study visual, frame 1" decoding="async">
                                         </div>
                                         <!-- Slide 02-->
                                         <div class="slide ">
@@ -989,11 +972,11 @@
                                                 <!-- Imagem-->
                                                 <div class="item">
                                                     <img loading="lazy" src="images/itau/01_mariogogh_itau_2026.jpg"
-                                                        alt="Itau case study — image 3">
+                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
                                                 </div>
                                                 <div class="item">
                                                     <img loading="lazy" src="images/itau/02_mariogogh_itau_2026.jpg"
-                                                        alt="Itau case study — image 3">
+                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
 
                                                 </div>
 
@@ -1015,11 +998,11 @@
                                                 <!-- Imagem-->
                                                 <div class="item">
                                                     <img loading="lazy" src="images/itau/04_mariogogh_itau_2026.jpg"
-                                                        alt="Itau case study — image 3">
+                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
                                                 </div>
                                                 <div class="item">
                                                     <img loading="lazy" src="images/itau/05_mariogogh_itau_2026.jpg"
-                                                        alt="Itau case study — image 3">
+                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
 
                                                 </div>
 
@@ -1030,18 +1013,18 @@
                                         <!-- Slide 06-->
                                         <div class="slide ">
                                             <img loading="lazy" src="images/itau/06_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 2">
+                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
                                         </div>
 
                                         <!-- Slide 07-->
                                         <div class="slide ">
                                             <img loading="lazy" src="images/itau/07_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 2">
+                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
                                         </div>
                                         <!-- Slide 08-->
                                         <div class="slide ">
                                             <img loading="lazy" src="images/itau/08_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 2">
+                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
                                         </div>
 
                                         <!-- Slide 09-->
@@ -1051,11 +1034,11 @@
                                                 <!-- Imagem-->
                                                 <div class="item">
                                                     <img loading="lazy" src="images/itau/09_mariogogh_itau_2026.jpg"
-                                                        alt="Itau case study — image 3">
+                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
                                                 </div>
                                                 <div class="item">
                                                     <img loading="lazy" src="images/itau/10_mariogogh_itau_2026.jpg"
-                                                        alt="Itau case study — image 3">
+                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
                                                 </div>
                                             </div>
                                         </div>
@@ -1064,24 +1047,24 @@
                                         <!-- Slide 011-->
                                         <div class="slide ">
                                             <img loading="lazy" src="images/itau/11_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 2">
+                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
                                         </div>
 
                                         <!-- Slide 012-->
                                         <div class="slide ">
                                             <img loading="lazy" src="images/itau/12_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 2">
+                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
                                         </div>
 
                                         <!-- Slide 013-->
                                         <div class="slide ">
                                             <img loading="lazy" src="images/itau/13_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 2">
+                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
                                         </div>
                                         <!-- Slide 014-->
                                         <div class="slide ">
                                             <img loading="lazy" src="images/itau/14_mariogogh_itau_2026.jpg"
-                                                alt="Itau case study — image 2">
+                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
                                         </div>
 
 
@@ -1097,35 +1080,6 @@
                                                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                                             </svg></button>
 
-                                        <div class="progress-bars">
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 1"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 2"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 3"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 4"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 5"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 6"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 7"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 8"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 9"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 10"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 11"></button>
-                                            <button type="button" class="progress-bar"
-                                                aria-label="Go to slide 12"></button>
-
-
-
-                                        </div>
                                     </div>
                                     <!-- ABOUT-->
                                     <div class=" content-full-screen ">
@@ -1214,7 +1168,7 @@
                                         data-aos-duration="600" data-aos-easing="ease-in-out">
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <h3 class="name_project">
+                                            <h3 class="name_project" id="case-likeminded">
                                                 Likeminded
                                                 <svg class="name-project-icon" width="22" height="22"
                                                     viewBox="0 0 11 11" fill="none" aria-hidden="true"
@@ -1255,12 +1209,12 @@
                                     <!-- Slide 01-->
                                     <div class="slide active ">
                                         <img loading="lazy" src="images/likeminded/mariogogh_likeminded_01.jpg"
-                                            alt="Likeminded case study — image 2">
+                                            alt="Likeminded case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 02-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/likeminded/mariogogh_likeminded_02.jpg"
-                                            alt="Likeminded case study — image 2">
+                                            alt="Likeminded case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 03-->
                                     <div class="slide">
@@ -1271,12 +1225,12 @@
                                     <!-- Slide 04-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/likeminded/mariogogh_likeminded_04.jpg"
-                                            alt="Likeminded case study — image 2">
+                                            alt="Likeminded case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 05-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/likeminded/mariogogh_likeminded_05.jpg"
-                                            alt="Likeminded case study — image 2">
+                                            alt="Likeminded case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 06-->
                                     <div class="slide">
@@ -1290,7 +1244,7 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/likeminded/mariogogh_likeminded_07.still.png">
                                             <img loading="lazy" src="images/likeminded/mariogogh_likeminded_07.gif"
-                                                alt="Likeminded case study — image 2">
+                                                alt="Likeminded case study — image 2" decoding="async">
                                         </picture>
                                     </div>
                                     <!-- Slide 08-->
@@ -1302,7 +1256,7 @@
                                     <!-- Slide 09-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/likeminded/mariogogh_likeminded_09.jpg"
-                                            alt="Likeminded case study — image 2">
+                                            alt="Likeminded case study — image 2" decoding="async">
                                     </div>
 
 
@@ -1314,12 +1268,12 @@
                                             <div class="item">
                                                 <img loading="lazy"
                                                     src="images/likeminded/mariogogh_likeminded_10 - 1.jpg"
-                                                    alt="Likeminded case study — image 3">
+                                                    alt="Likeminded case study — image 3" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy"
                                                     src="images/likeminded/mariogogh_likeminded_10 - 2.jpg"
-                                                    alt="Likeminded case study — image 3">
+                                                    alt="Likeminded case study — image 3" decoding="async">
 
                                             </div>
 
@@ -1345,7 +1299,7 @@
                                     <!-- Slide 13 -->
                                     <div class="slide">
                                         <img loading="lazy" src="images/likeminded/mariogogh_likeminded_13.jpg"
-                                            alt="Likeminded case study — image 1">
+                                            alt="Likeminded case study — image 1" decoding="async">
                                     </div>
 
 
@@ -1358,7 +1312,7 @@
                                     <!-- Slide 15 -->
                                     <div class="slide">
                                         <img loading="lazy" src="images/likeminded/mariogogh_likeminded_15.jpg"
-                                            alt="Likeminded case study — image 1">
+                                            alt="Likeminded case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 16 -->
                                     <div class="slide">
@@ -1379,27 +1333,6 @@
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg></button>
 
-                                    <div class="progress-bars">
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 1"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 2"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 3"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 4"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 5"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 6"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 7"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 8"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 9"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 10"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 11"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 12"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 13"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 14"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 15"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 16"></button>
-
-
-
-                                    </div>
                                 </div>
                                 <!-- ABOUT-->
                                 <div class=" content-full-screen ">
@@ -1575,7 +1508,7 @@
                                         data-aos-duration="600" data-aos-easing="ease-in-out">
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <h3 class="name_project">
+                                            <h3 class="name_project" id="case-squareone">
                                                 SquareOne
                                                 <svg class="name-project-icon" width="22" height="22"
                                                     viewBox="0 0 11 11" fill="none" aria-hidden="true"
@@ -1619,7 +1552,7 @@
                                     <!-- Slide 01 cover-->
                                     <div class="slide active ">
                                         <img loading="lazy" src="images/squareone/mariogogh_square_01_cover.jpg"
-                                            alt="SquareOne case study — image 1">
+                                            alt="SquareOne case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 02-->
                                     <div class="slide">
@@ -1634,7 +1567,7 @@
                                         <div class="slide_grid">
                                             <div class="item">
                                                 <img loading="lazy" src="images/squareone/mariogogh_square_one_3-1.jpg"
-                                                    alt="SquareOne case study — image 2">
+                                                    alt="SquareOne case study — image 2" decoding="async">
                                             </div>
 
                                             <div> <video aria-label="SquareOne case study — video" class="video"
@@ -1645,7 +1578,7 @@
                                     <!-- Slide 04-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/squareone/mariogogh_squareone_4.jpg"
-                                            alt="SquareOne case study — image 1">
+                                            alt="SquareOne case study — image 1" decoding="async">
                                     </div>
 
                                     <!-- Slide 05-->
@@ -1669,12 +1602,12 @@
                                         <div class="slide_grid">
                                             <div class="item">
                                                 <img loading="lazy" src="images/squareone/mariogogh_squareone_7_1.jpg"
-                                                    alt="SquareOne case study — image 2">
+                                                    alt="SquareOne case study — image 2" decoding="async">
                                             </div>
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/squareone/mariogogh_squareone_7_2.jpg"
-                                                    alt="SquareOne case study — image 2">
+                                                    alt="SquareOne case study — image 2" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -1682,28 +1615,28 @@
                                     <!-- Slide 08-->
                                     <div class="slide">
                                         <img loading="lazy" src="images/squareone/mariogogh_squareone_8.jpg"
-                                            alt="SquareOne case study — image 1">
+                                            alt="SquareOne case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 09-->
                                     <div class="slide">
                                         <img loading="lazy" src="images/squareone/mariogogh_squareone_9.jpg"
-                                            alt="SquareOne case study — image 1">
+                                            alt="SquareOne case study — image 1" decoding="async">
                                     </div>
 
                                     <!-- Slide 10-->
                                     <div class="slide">
                                         <img loading="lazy" src="images/squareone/mariogogh_squareone_10_.jpg"
-                                            alt="SquareOne case study — image 1">
+                                            alt="SquareOne case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 11-->
                                     <div class="slide">
                                         <img loading="lazy" src="images/squareone/mariogogh_squareone_11_.jpg"
-                                            alt="SquareOne case study — image 1">
+                                            alt="SquareOne case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 12-->
                                     <div class="slide">
                                         <img loading="lazy" src="images/squareone/mariogogh_squareone_12.jpg"
-                                            alt="SquareOne case study — image 1">
+                                            alt="SquareOne case study — image 1" decoding="async">
                                     </div>
 
                                     <button type="button" class="prev" aria-label="Previous slide"><svg
@@ -1716,22 +1649,6 @@
                                             <path d="M5.5 3.5 10 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5"
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg></button>
-                                    <div class="progress-bars">
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 1"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 2"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 3"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 4"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 5"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 6"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 7"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 8"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 9"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 10"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 11"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 12"></button>
-
-
-                                    </div>
                                 </div>
                                 <!-- ABOUT-->
                                 <div class=" content-full-screen ">
@@ -1885,7 +1802,7 @@
                                         data-aos-duration="600" data-aos-easing="ease-in-out">
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <h3 class="name_project">
+                                            <h3 class="name_project" id="case-creditas">
                                                 Creditas <svg class="name-project-icon" width="22" height="22"
                                                     viewBox="0 0 11 11" fill="none" aria-hidden="true"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -1932,22 +1849,22 @@
                                     <!-- Slide 0-->
                                     <div class="slide active ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_0.jpg"
-                                            alt="Creditas case study — image 1">
+                                            alt="Creditas case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 01-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_1.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 02-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_2.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 03-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_3.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 03.1-->
                                     <div class="slide ">
@@ -1973,7 +1890,7 @@
                                             </div>
                                             <div class="item">
                                                 <img src="images/creditas/mariogogh_creditas_4.jpg"
-                                                    alt="Creditas case study — image 2">
+                                                    alt="Creditas case study — image 2" loading="lazy" decoding="async">
 
                                             </div>
                                         </div>
@@ -1985,7 +1902,7 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/creditas/mariogogh_creditas_5.jpg"
-                                                    alt="Creditas case study — image 1">
+                                                    alt="Creditas case study — image 1" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <div>
@@ -2000,37 +1917,37 @@
                                     <!-- Slide 06-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_6.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 07-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_7.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 08-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_8.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 09-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_9.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 10-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_10.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 11-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/creditas/mariogogh_creditas_11.jpg"
-                                            alt="Creditas case study — image 2">
+                                            alt="Creditas case study — image 2" decoding="async">
                                     </div>
 
                                     <button type="button" class="prev" aria-label="Previous slide"><svg
@@ -2043,21 +1960,6 @@
                                             <path d="M5.5 3.5 10 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5"
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg></button>
-                                    <div class="progress-bars">
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 1"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 2"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 3"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 4"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 5"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 6"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 7"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 8"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 9"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 10"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 11"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 12"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 13"></button>
-                                    </div>
                                 </div>
                                 <!-- ABOUT-->
                                 <div class=" content-full-screen ">
@@ -2188,7 +2090,7 @@
                                         data-aos-duration="600" data-aos-easing="ease-in-out">
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <h3 class="name_project">
+                                            <h3 class="name_project" id="case-ame">
                                                 Ame
                                                 <svg class="name-project-icon" width="22" height="22"
                                                     viewBox="0 0 11 11" fill="none" aria-hidden="true"
@@ -2247,27 +2149,27 @@
                                     <!-- Slide 01-->
                                     <div class="slide active ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_01_cover.jpg"
-                                            alt="Ame case study — image 1">
+                                            alt="Ame case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 02-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_02.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 03-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_03.jpg"
-                                            alt="Ame case study — image 1">
+                                            alt="Ame case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 04-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_04.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 05-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_05.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 06-->
                                     <div class="slide">
@@ -2296,11 +2198,11 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/ame/mariogogh_ame_07-1.jpg"
-                                                    alt="Ame case study — image 2">
+                                                    alt="Ame case study — image 2" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img src="images/ame/mariogogh_ame_07-2.jpg"
-                                                    alt="Ame case study — image 2">
+                                                    alt="Ame case study — image 2" loading="lazy" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -2310,18 +2212,18 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/ame/mariogogh_ame_08-1.jpg"
-                                                    alt="Ame case study — image 2">
+                                                    alt="Ame case study — image 2" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/ame/mariogogh_ame_08-2.jpg"
-                                                    alt="Ame case study — image 2">
+                                                    alt="Ame case study — image 2" decoding="async">
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Slide 09-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_09.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 10-->
@@ -2351,11 +2253,11 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/ame/mariogogh_ame_11-1.jpg"
-                                                    alt="Ame case study — image 2">
+                                                    alt="Ame case study — image 2" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/ame/mariogogh_ame_11-2.jpg"
-                                                    alt="Ame case study — image 2">
+                                                    alt="Ame case study — image 2" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -2363,22 +2265,22 @@
                                     <!-- Slide 12-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_12.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 13-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_13.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 14-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_14.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 15-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/ame/mariogogh_ame_15.jpg"
-                                            alt="Ame case study — image 2">
+                                            alt="Ame case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 16-->
@@ -2400,27 +2302,6 @@
                                             <path d="M5.5 3.5 10 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5"
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg></button>
-                                    <div class="progress-bars">
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 1"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 2"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 3"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 4"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 5"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 6"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 7"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 8"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 9"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 10"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 11"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 12"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 13"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 14"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 15"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 16"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 17"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 18"></button>
-
-                                    </div>
                                 </div>
                                 <!-- ABOUT-->
                                 <div class=" content-full-screen ">
@@ -2561,7 +2442,7 @@
                                         data-aos-duration="600" data-aos-easing="ease-in-out">
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <h3 class="name_project">
+                                            <h3 class="name_project" id="case-prism">
                                                 Prism.AI <svg class="name-project-icon" width="22" height="22"
                                                     viewBox="0 0 11 11" fill="none" aria-hidden="true"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -2609,12 +2490,12 @@
                                     <!-- Slide 01-->
                                     <div class="slide active ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_01_cover.jpg"
-                                            alt="Prism case study — image 1">
+                                            alt="Prism case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 02-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_02.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 03 1&2-->
                                     <div class="slide">
@@ -2622,24 +2503,24 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_03-01.jpg"
-                                                    alt="Prism case study — image 3">
+                                                    alt="Prism case study — image 3" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_03-02.jpg"
-                                                    alt="Prism case study — image 3">
+                                                    alt="Prism case study — image 3" decoding="async">
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Slide 04-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_04.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 05-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_05.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 06 1&2-->
                                     <div class="slide">
@@ -2647,33 +2528,33 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_06-01.jpg"
-                                                    alt="Prism case study — image 3">
+                                                    alt="Prism case study — image 3" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_06-02.jpg"
-                                                    alt="Prism case study — image 3">
+                                                    alt="Prism case study — image 3" decoding="async">
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Slide 07-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_07.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 08-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_08.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 09-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_09.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 10-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_10.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 11 1&2-->
@@ -2682,11 +2563,11 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_11-1.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_11-2.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -2696,11 +2577,11 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_12-1.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_12-2.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -2710,43 +2591,43 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_13-1.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_13-2.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Slide 14-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_14.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 14 01 -->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_14-01.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 14 02 -->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_14-02.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 15 -->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_15.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 16 -->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_16.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 1601 -->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_16-1.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 12 1&2-->
@@ -2754,23 +2635,23 @@
                                         <div class="slide_grid">
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_17-1.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/prism/mariogogh_prism_17-2.jpg"
-                                                    alt="Prism case study — image 2">
+                                                    alt="Prism case study — image 2" decoding="async">
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Slide 18-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_18.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 19-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/prism/mariogogh_prism_19.jpg"
-                                            alt="Prism case study — image 2">
+                                            alt="Prism case study — image 2" decoding="async">
                                     </div>
 
 
@@ -2784,30 +2665,6 @@
                                             <path d="M5.5 3.5 10 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5"
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg></button>
-                                    <div class="progress-bars">
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 1"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 2"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 3"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 4"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 5"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 6"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 7"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 8"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 9"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 10"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 11"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 12"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 13"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 14"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 15"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 16"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 17"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 18"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 19"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 20"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 21"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 22"></button>
-                                    </div>
                                 </div>
                                 <!-- ABOUT-->
                                 <div class=" content-full-screen ">
@@ -2935,7 +2792,7 @@
                                         data-aos-duration="600" data-aos-easing="ease-in-out">
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <h3 class="name_project">
+                                            <h3 class="name_project" id="case-cuckoo">
                                                 Cuckoo
                                                 <svg class="name-project-icon" width="22" height="22"
                                                     viewBox="0 0 11 11" fill="none" aria-hidden="true"
@@ -2979,38 +2836,38 @@
                                     <!-- Slide 01-->
                                     <div class="slide active ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_01.jpg"
-                                            alt="Cuckoo case study — image 1">
+                                            alt="Cuckoo case study — image 1" decoding="async">
                                     </div>
                                     <!-- Slide 02-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_02.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
 
                                     <!-- Slide 03-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_03.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 04-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_04.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 05-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_05.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 06-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_06.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 07-->
                                     <div class="slide">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_07.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 09 1&2-->
                                     <div class="slide">
@@ -3025,11 +2882,11 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_08-1.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_08-2.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -3065,38 +2922,38 @@
                                     <!-- Slide 11-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_011.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_011-1.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_011-2.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_011-3.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_011-4.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_011-5.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
                                     <!-- Slide 12 1&2-->
                                     <div class="slide ">
                                         <div class="slide_grid">
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_012-1.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_012-2.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -3105,11 +2962,11 @@
                                         <div class="slide_grid">
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_013-1.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_013-2.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                         </div>
                                     </div>
@@ -3119,18 +2976,18 @@
 
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_014-1.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                             <div class="item">
                                                 <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_014-2.jpg"
-                                                    alt="Cuckoo case study — image 3">
+                                                    alt="Cuckoo case study — image 3" decoding="async">
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Slide 15-->
                                     <div class="slide ">
                                         <img loading="lazy" src="images/cuckoo/mariogogh_cuckoo_015.jpg"
-                                            alt="Cuckoo case study — image 2">
+                                            alt="Cuckoo case study — image 2" decoding="async">
                                     </div>
 
 
@@ -3144,29 +3001,6 @@
                                             <path d="M5.5 3.5 10 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5"
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg></button>
-                                    <div class="progress-bars">
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 1"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 2"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 3"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 4"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 5"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 6"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 7"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 8"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 9"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 10"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 11"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 12"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 13"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 14"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 15"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 16"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 17"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 18"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 19"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 20"></button>
-                                        <button type="button" class="progress-bar" aria-label="Go to slide 21"></button>
-                                    </div>
                                 </div>
                                 <!-- ABOUT-->
                                 <div class=" content-full-screen ">
@@ -3325,13 +3159,16 @@
                             btn.classList.remove("active");
                             btn.setAttribute("aria-selected", "false");
                         });
-                        tabPanels.forEach(panel => panel.classList.remove("active"));
-
-                        // Add active class to the clicked button and corresponding panel
                         button.classList.add("active");
                         button.setAttribute("aria-selected", "true");
                         const target = button.getAttribute("data-target");
-                        document.querySelector(`.${target}`).classList.add("active");
+                        const activePanel = document.getElementById(`panel-${target}`);
+                        tabPanels.forEach(panel => {
+                            const isActive = panel === activePanel;
+                            panel.classList.toggle("active", isActive);
+                            panel.setAttribute("aria-hidden", String(!isActive));
+                            panel.inert = !isActive;
+                        });
 
                         // Show/hide the All and Cases divs based on the selected tab
                         if (target === "all") {
@@ -3360,6 +3197,12 @@
                 // Initialize visibility
                 allDiv.style.display = "block";
                 casesDiv.style.display = "none";
+                tabPanels.forEach(panel => {
+                    const isActive = panel.id === "panel-all";
+                    panel.setAttribute("aria-hidden", String(!isActive));
+                    panel.inert = !isActive;
+                });
+                document.documentElement.classList.add("tabs-enhanced");
             });
         </script>
 
@@ -3749,9 +3592,19 @@
             </footer>
             <!-- FOOTER -->
         </div>
+        <dialog class="portfolio-sheet" id="portfolio-sheet" aria-labelledby="portfolio-sheet-title">
+            <div class="portfolio-sheet__surface">
+                <span class="portfolio-sheet__handle portfolio-sheet__drag-handle"
+                    aria-hidden="true"></span>
+                <button class="portfolio-sheet__close" type="button" aria-label="Close preview">Close</button>
+                <div class="portfolio-sheet__content"></div>
+            </div>
+        </dialog>
     </main>
     <script>
         const slideshowControlsTimeout = 2000;
+        const carouselLifecycle = new AbortController();
+        const reduceCarouselMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let slideshowControlsTimer;
 
         window.addEventListener('pointermove', (event) => {
@@ -3761,91 +3614,192 @@
             slideshowControlsTimer = setTimeout(() => {
                 document.documentElement.classList.remove('slideshow-controls-visible');
             }, slideshowControlsTimeout);
-        }, { passive: true });
+        }, { passive: true, signal: carouselLifecycle.signal });
 
         window.addEventListener('pointerdown', (event) => {
             if (event.pointerType === 'mouse') return;
             clearTimeout(slideshowControlsTimer);
             document.documentElement.classList.remove('slideshow-controls-visible');
-        }, { passive: true });
+        }, { passive: true, signal: carouselLifecycle.signal });
 
         document.querySelectorAll('.slideshow-container').forEach((container) => {
-            let slideIndex = 1;
             const slides = container.querySelectorAll('.slide');
-            const bars = container.querySelectorAll('.progress-bar');
+            const previousButton = container.querySelector('.prev');
+            const nextButton = container.querySelector('.next');
+            if (!slides.length || !previousButton || !nextButton) return;
+
+            let slideIndex = Math.max(0, Array.from(slides).findIndex(slide => slide.classList.contains('active')));
             let drag = null;
             let suppressClick = false;
+            let edgeAnimation = null;
 
-            function showSlides(n) {
-                if (n > slides.length) slideIndex = 1;
-                if (n < 1) slideIndex = slides.length;
+            const readout = document.createElement('div');
+            readout.className = 'carousel-readout';
+            readout.setAttribute('role', 'status');
+            readout.setAttribute('aria-live', 'polite');
+            readout.setAttribute('aria-label', 'Current slide');
+            const count = document.createElement('span');
+            count.className = 'carousel-readout__count';
+            const progressTrack = document.createElement('span');
+            progressTrack.className = 'carousel-readout__track';
+            progressTrack.setAttribute('aria-hidden', 'true');
+            const progressFill = document.createElement('span');
+            progressFill.className = 'carousel-readout__fill';
+            progressTrack.append(progressFill);
+            readout.append(count, progressTrack);
+            container.append(readout);
+
+            function showSlides(n, direction = 0) {
+                const previousIndex = slideIndex;
+                if (n > slides.length - 1) slideIndex = 0;
+                else if (n < 0) slideIndex = slides.length - 1;
+                else slideIndex = n;
 
                 slides.forEach(slide => {
-                    slide.classList.remove('active');
-                    slide.querySelectorAll('video').forEach(v => v.pause());
+                    const isActive = slide === slides[slideIndex];
+                    slide.classList.toggle('active', isActive);
+                    slide.setAttribute('aria-hidden', String(!isActive));
+                    slide.inert = !isActive;
+                    if (isActive) {
+                        slide.removeAttribute('tabindex');
+                    } else {
+                        slide.setAttribute('tabindex', '-1');
+                        slide.querySelectorAll('video').forEach(video => video.pause());
+                    }
                 });
 
-                bars.forEach(bar => bar.classList.remove('active'));
-
-                const current = slides[slideIndex - 1];
-                current.classList.add('active');
-                bars[slideIndex - 1].classList.add('active');
+                count.textContent = `${String(slideIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+                progressFill.style.transform = `scaleX(${(slideIndex + 1) / slides.length})`;
+                container.classList.add('carousel-enhanced');
+                if (direction && previousIndex !== slideIndex
+                    && slides[slideIndex].classList.contains('active')
+                    && !reduceCarouselMotion.matches) {
+                    const activeSlide = slides[slideIndex];
+                    activeSlide.classList.remove('carousel-slide-enter-next', 'carousel-slide-enter-prev');
+                    activeSlide.classList.add(direction > 0
+                        ? 'carousel-slide-enter-next'
+                        : 'carousel-slide-enter-prev');
+                    const media = activeSlide.querySelector('img, .video');
+                    media?.addEventListener('animationend', () => {
+                        activeSlide.classList.remove('carousel-slide-enter-next', 'carousel-slide-enter-prev');
+                    }, { once: true, signal: carouselLifecycle.signal });
+                }
                 window.dispatchEvent(new Event("site:mediachange"));
             }
 
             function changeSlide(n) {
-                showSlides(slideIndex += n);
+                const nextIndex = slideIndex + n;
+                showSlides(nextIndex, Math.sign(n));
             }
 
-            function currentSlide(n) {
-                showSlides(slideIndex = n);
-            }
-
-            container.querySelector('.prev').addEventListener('click', () => changeSlide(-1));
-            container.querySelector('.next').addEventListener('click', () => changeSlide(1));
-            bars.forEach((bar, index) => {
-                bar.addEventListener('click', () => currentSlide(index + 1));
+            previousButton.addEventListener('click', () => changeSlide(-1), {
+                signal: carouselLifecycle.signal
+            });
+            nextButton.addEventListener('click', () => changeSlide(1), {
+                signal: carouselLifecycle.signal
             });
 
             slides.forEach(slide => {
-                slide.addEventListener('dragstart', (event) => event.preventDefault());
+                slide.addEventListener('dragstart', event => event.preventDefault(), {
+                    signal: carouselLifecycle.signal
+                });
                 slide.addEventListener('pointerdown', (event) => {
                     if (!event.isPrimary || event.button !== 0) return;
                     suppressClick = false;
-                    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+                    drag = {
+                        id: event.pointerId,
+                        x: event.clientX,
+                        y: event.clientY,
+                        lastX: event.clientX,
+                        lastTime: event.timeStamp,
+                        velocity: 0,
+                        moved: false,
+                        pointerType: event.pointerType
+                    };
                     slide.setPointerCapture(event.pointerId);
-                });
+                }, { passive: true, signal: carouselLifecycle.signal });
+                slide.addEventListener('pointermove', event => {
+                    if (!drag || drag.id !== event.pointerId) return;
+
+                    const deltaX = event.clientX - drag.x;
+                    const deltaY = event.clientY - drag.y;
+                    if (Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        drag.moved = true;
+                    }
+
+                    const elapsed = Math.max(1, event.timeStamp - drag.lastTime);
+                    drag.velocity = (event.clientX - drag.lastX) / elapsed;
+                    drag.lastX = event.clientX;
+                    drag.lastTime = event.timeStamp;
+                    if (!drag.moved || reduceCarouselMotion.matches) return;
+
+                    const atFirstSlide = slideIndex === 0 && deltaX > 0;
+                    const atLastSlide = slideIndex === slides.length - 1 && deltaX < 0;
+                    const dragOffset = atFirstSlide || atLastSlide
+                        ? Math.max(-36, Math.min(36, deltaX * 0.18))
+                        : Math.max(-72, Math.min(72, deltaX * 0.22));
+
+                    slide.classList.add('is-pointer-dragging');
+                    slide.style.setProperty('--carousel-drag-offset', `${dragOffset}px`);
+                }, { passive: true, signal: carouselLifecycle.signal });
                 slide.addEventListener('pointerup', (event) => {
                     if (!drag || drag.id !== event.pointerId) return;
                     const deltaX = event.clientX - drag.x;
                     const deltaY = event.clientY - drag.y;
+                    const gesture = drag;
                     drag = null;
-                    suppressClick = Math.hypot(deltaX, deltaY) > 10;
+                    suppressClick = gesture.moved || Math.hypot(deltaX, deltaY) > 10;
+                    const draggedMedia = slide.querySelector('img, .video');
+                    const fromTransform = draggedMedia ? getComputedStyle(draggedMedia).transform : 'none';
+                    slide.classList.remove('is-pointer-dragging');
+                    slide.style.removeProperty('--carousel-drag-offset');
+
                     if (Math.abs(deltaX) >= 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-                        changeSlide(deltaX < 0 ? 1 : -1);
+                        let step = Math.round(-(deltaX + gesture.velocity * 220) / (container.clientWidth || 1));
+                        if (!step) step = deltaX < 0 ? 1 : -1;
+                        step = Math.max(-3, Math.min(3, step));
+                        const destination = Math.max(0, Math.min(slides.length - 1, slideIndex + step));
+                        showSlides(destination, Math.sign(step));
                     }
-                });
-                slide.addEventListener('pointercancel', () => {
+                    if (gesture.moved && draggedMedia && fromTransform !== 'none'
+                        && !reduceCarouselMotion.matches) {
+                        edgeAnimation?.cancel();
+                        edgeAnimation = draggedMedia.animate([
+                            { transform: fromTransform },
+                            { transform: 'translate3d(0, 0, 0)' }
+                        ], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+                    }
+                    window.setTimeout(() => { suppressClick = false; }, 0);
+                }, { passive: true, signal: carouselLifecycle.signal });
+                slide.addEventListener('pointercancel', event => {
+                    if (!drag || drag.id !== event.pointerId) return;
                     drag = null;
-                });
-                slide.addEventListener('click', () => {
+                    slide.classList.remove('is-pointer-dragging');
+                    slide.style.removeProperty('--carousel-drag-offset');
+                }, { passive: true, signal: carouselLifecycle.signal });
+                slide.addEventListener('click', (event) => {
                     if (suppressClick) {
+                        event.preventDefault();
                         suppressClick = false;
                         return;
                     }
                     changeSlide(1);
-                });
+                }, { signal: carouselLifecycle.signal });
             });
 
-            // Arrow-key navigation while focus is inside this carousel
-            document.addEventListener('keydown', (e) => {
+            container.addEventListener('keydown', (e) => {
                 if (!container.contains(document.activeElement)) return;
                 if (e.key === 'ArrowLeft') changeSlide(-1);
                 if (e.key === 'ArrowRight') changeSlide(1);
-            });
+            }, { signal: carouselLifecycle.signal });
 
             showSlides(slideIndex);
         });
+
+        window.addEventListener('pagehide', () => {
+            carouselLifecycle.abort();
+            clearTimeout(slideshowControlsTimer);
+        }, { once: true });
     </script>
 
     <!-- Vercel Speed Insights -->

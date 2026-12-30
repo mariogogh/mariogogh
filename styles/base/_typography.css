@@ -4,7 +4,7 @@
         font-style: normal;
         font-weight: normal;
         font-size: var(--font-size-body);
-        line-height: var(--line-height-body);
+        line-height: 1.55;
         /* or 33px */
         letter-spacing: var(--letter-spacing-none);
     }
@@ -357,3 +357,28 @@
             letter-spacing: var(--letter-spacing-none);
         }
     }
+
+p {
+    line-height: 1.55;
+    letter-spacing: 0;
+    text-wrap: pretty;
+}
+
+h1,
+h2,
+.name_project,
+.about__title {
+    letter-spacing: -0.03em;
+}
+
+.eyebrown {
+    letter-spacing: 0.06em;
+}
+
+.carousel-readout,
+.project-year,
+.metric,
+.cases,
+.site-footer {
+    font-variant-numeric: tabular-nums;
+}
