@@ -37,6 +37,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "images/stickers/29_stickers_work_remote.png",
     ];
 
+    const canHover = window.matchMedia("(hover: hover)");
+    let headerHideTimer;
+
     const activeStickers = new Set();
     let nextSticker = 0;
 
@@ -53,14 +56,35 @@ document.addEventListener("DOMContentLoaded", () => {
         window.setTimeout(() => removeSticker(sticker), 750);
     };
 
-    const updateHeaderVisibility = () => {
-        const visible = intro.getBoundingClientRect().top <= window.innerHeight;
+    const isPastHero = () => intro.getBoundingClientRect().top <= window.innerHeight;
+
+    const setHeaderVisible = visible => {
         if (!visible && header.contains(document.activeElement)) {
             document.activeElement.blur();
         }
         header.classList.toggle("is-visible", visible);
         header.inert = !visible;
         header.setAttribute("aria-hidden", String(!visible));
+    };
+
+    const hideHeader = () => {
+        clearTimeout(headerHideTimer);
+        setHeaderVisible(false);
+    };
+
+    const scheduleHeaderHide = () => {
+        clearTimeout(headerHideTimer);
+        headerHideTimer = window.setTimeout(() => {
+            // Mantém a navbar enquanto o avatar estiver em uso
+            const inUse = (canHover.matches && header.matches(":hover"))
+                || header.querySelector(":focus-visible");
+            if (!inUse) hideHeader();
+        }, navHideDelay); // definido em about.js
+    };
+
+    const showHeaderWhileScrolling = () => {
+        setHeaderVisible(isPastHero());
+        scheduleHeaderHide();
     };
 
     const addSticker = () => {
@@ -158,9 +182,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     avatar.addEventListener("click", addSticker);
     window.addEventListener("scroll", () => {
-        updateHeaderVisibility();
+        showHeaderWhileScrolling();
         activeStickers.forEach(dropSticker);
     }, { passive: true });
-    window.addEventListener("resize", updateHeaderVisibility, { passive: true });
-    updateHeaderVisibility();
+    // Resize (ex.: barra do navegador no celular) não deve reexibir a navbar
+    window.addEventListener("resize", () => {
+        if (!isPastHero()) hideHeader();
+    }, { passive: true });
+    header.addEventListener("pointerleave", scheduleHeaderHide);
+    header.addEventListener("focusout", scheduleHeaderHide);
+
+    onSlideshowInteraction(hideHeader);
+
+    showHeaderWhileScrolling();
 });

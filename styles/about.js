@@ -1,3 +1,18 @@
+// Tempo (ms) após parar a rolagem até ocultar o menu flutuante e o avatar
+const navHideDelay = 1200;
+
+function onSlideshowInteraction(callback) {
+    document.querySelectorAll(".slideshow-container").forEach(slideshow => {
+        slideshow.addEventListener("pointermove", event => {
+            if (event.pointerType === "mouse") callback();
+        }, { passive: true });
+        // Toque/swipe: a rolagem vertical gera pointercancel, não pointerup
+        slideshow.addEventListener("pointerup", callback, { passive: true });
+        slideshow.addEventListener("focusin", callback);
+        slideshow.addEventListener("keydown", callback);
+    });
+}
+
 const aboutSection = document.querySelector("#about");
 const nav = aboutSection.querySelector(".float-menu__nav");
 const aboutLink = nav.querySelector('a[href="#about"]');
@@ -16,6 +31,8 @@ const sectionObserver = new IntersectionObserver(updateActiveNavigation, {
 });
 
 let navVisible = false;
+let navIdle = false;
+let navHideTimer;
 let scrollFrame = 0;
 let selectedView = document.querySelector(".tab-button.active")?.dataset.target || "all";
 
@@ -53,12 +70,35 @@ function updateActiveNavigation() {
 }
 
 function renderNavVisibility() {
-    if (!navVisible && nav.contains(document.activeElement)) {
+    const visible = navVisible && !navIdle;
+    if (!visible && nav.contains(document.activeElement)) {
         document.activeElement.blur();
     }
-    nav.classList.toggle("is-visible", navVisible);
-    nav.inert = !navVisible;
-    nav.setAttribute("aria-hidden", String(!navVisible));
+    nav.classList.toggle("is-visible", visible);
+    nav.inert = !visible;
+    nav.setAttribute("aria-hidden", String(!visible));
+}
+
+function hideNav() {
+    clearTimeout(navHideTimer);
+    navIdle = true;
+    renderNavVisibility();
+}
+
+function scheduleNavHide() {
+    clearTimeout(navHideTimer);
+    navHideTimer = window.setTimeout(() => {
+        // Mantém o menu enquanto estiver em uso
+        const inUse = (window.matchMedia("(hover: hover)").matches && nav.matches(":hover"))
+            || nav.querySelector(":focus-visible");
+        if (!inUse) hideNav();
+    }, navHideDelay);
+}
+
+function showNav() {
+    navIdle = false;
+    renderNavVisibility();
+    scheduleNavHide();
 }
 
 function updateBackToTop() {
@@ -77,6 +117,7 @@ sections.forEach(section => sectionObserver.observe(section));
 updateActiveNavigation();
 
 const handleScroll = () => {
+    showNav();
     if (scrollFrame) return;
     scrollFrame = window.requestAnimationFrame(() => {
         updateActiveNavigation();
@@ -93,6 +134,15 @@ window.addEventListener("resize", () => {
     updateActiveNavigation();
     updateBackToTop();
 }, { passive: true, signal: lifecycle.signal });
+
+nav.addEventListener("pointerleave", scheduleNavHide, { signal: lifecycle.signal });
+nav.addEventListener("focusout", scheduleNavHide, { signal: lifecycle.signal });
+// Usuários de teclado precisam alcançar o menu mesmo com a página parada
+window.addEventListener("keydown", event => {
+    if (event.key === "Tab") showNav();
+}, { signal: lifecycle.signal });
+onSlideshowInteraction(hideNav);
+scheduleNavHide();
 
 let resizeObserver;
 if ("ResizeObserver" in window) {
@@ -166,5 +216,6 @@ window.addEventListener("pagehide", () => {
     lifecycle.abort();
     sectionObserver.disconnect();
     resizeObserver?.disconnect();
+    clearTimeout(navHideTimer);
     if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
 }, { once: true });
