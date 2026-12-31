@@ -155,12 +155,12 @@
 
     .grid-lab {}
 }
-/* Visual Feed: match YouTube embeds to the 10px radius used on .item-gallery images */
+/* Visual Feed embeds share the gallery radius. */
 .yt-frame-container {
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: var(--radius-feed);
 }
 
 .yt-frame-container iframe {
-    border-radius: 10px;
+    border-radius: var(--radius-feed);
 }

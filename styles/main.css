@@ -43,6 +43,7 @@
 @import "./components/_masonry.css" layer(components);
 @import "./components/_moreworks.css" layer(components);
 @import "./components/_slideshow.css" layer(components);
+@import "./components/_case-studies.css" layer(components);
 @import "./components/_loading.css" layer(components);
 @import "./components/_tabs.css" layer(components);
 @import "./components/_fixed-stickers.css" layer(components);
@@ -96,6 +97,10 @@
    padding-block-start: calc(var(--space-5) + var(--space-5));
 }
 
+.archive_works .content-full-screen {
+   padding: clamp(16px, 2.3vw, 32px) 0;
+}
+
 .tabs.section-space-after-space300 {
    padding-block-end: 190px;
    margin-block-end: calc(20px + var(--space-5));
@@ -104,6 +109,23 @@
 .slideshow-container.section-space-after-space50 {
    padding-block-end: 0;
    margin-block-end: var(--space-2);
+}
+
+#panel-cases .carousele {
+   padding-block-end: 0;
+}
+
+#panel-cases .carousele {
+   margin-block-end: var(--space-3);
+}
+
+#panel-cases .carousele[data-case="case-cuckoo"],
+#panel-cases .slideshow-container.section-space-after-space50 {
+   margin-block-end: 0;
+}
+
+#panel-cases .case-detail__tag {
+   color: #fff;
 }
 
 /* Preserve full-bleed section backgrounds while centering their content. */

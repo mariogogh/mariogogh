@@ -141,11 +141,9 @@
 }
 
 .bg-div-all {
-
+    background: var(--main-100);
     z-index: 331;
     position: sticky;
-
-
 }
 
 .bg-div-all a {}

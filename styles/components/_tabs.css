@@ -27,12 +27,15 @@
     cursor: pointer;
     background-color: var(--main-100);
     color: var(--main-w-100);
+}
+
+.tab-button,
+.archive-title {
     font-family: var(--hero-font);
     font-weight: var(--font-weight-medium);
     font-size: var(--font-size-h1);
     line-height: var(--line-height-display);
     letter-spacing: var(--letter-spacing-tight);
-
 }
 
 .tab-button.active {
@@ -73,9 +76,10 @@ html:not(.tabs-enhanced) .tab-panel {
     }
 }
 
-@media (max-width: 480px) {
-    .tab-button {
-        font-size: 6vw;
+@media (max-width: 600px) {
+    .tab-button,
+    .archive-title {
+        font-size: var(--font-size-section-mobile);
     }
 
     .tabs-container {

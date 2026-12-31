@@ -121,12 +121,15 @@
     <!-- Fonts: loaded via @import in styles/global.css (grn6fkm) and styles/root.css (ret3spf) -->
     <script src="styles/lazy-load.js" defer></script>
     <script src="styles/visual_feed.js" defer></script>
+    <script src="styles/stickers.js" defer></script>
+    <script src="styles/navigation_state.js" defer></script>
     <script src="styles/easter_egg.js" defer></script>
     <script src="styles/about.js" defer></script>
     <script src="styles/text_reveal.js" defer></script>
     <script src="styles/theme_toggle.js" defer></script>
     <script src="styles/media_playback.js" defer></script>
     <script src="styles/fixed-stickers.js" defer></script>
+    <script src="styles/footer.js" defer></script>
 
 
     <!-- STYLE-->
@@ -295,7 +298,8 @@
                     <div data-aos="fade-up" data-aos-offset="0" data-aos-delay="70" data-aos-duration="600"
                         data-aos-easing="ease-in-out">
                         <div class="section-space-after-space50">
-                            <img class="flag" height="10%" src="images/svg/brasil_flag.svg" alt="Brazil flag" decoding="async" loading="lazy">
+                            <img class="flag" height="10%" src="images/svg/brasil_flag.svg" alt="Brazil flag"
+                                decoding="async" loading="lazy">
                         </div>
 
                         <h2 class="workslide-work intro-statement">
@@ -398,11 +402,11 @@
                             </li>
                         </ul>
                     </div>
-                    <nav class="float-menu__nav" id="float-menu-links" aria-label="Page sections"
-                        aria-hidden="true" inert>
+                    <nav class="float-menu__nav" id="float-menu-links" aria-label="Page sections" aria-hidden="true"
+                        inert>
                         <a href="#about">About</a>
-                        <a href="#works" data-view="all">Feed</a>
-                        <a href="#works" data-view="cases">Works</a>
+                        <a href="#feed-filters" data-view="all">Feed</a>
+                        <a href="#case-itau" data-view="cases">Works</a>
                         <a href="#contact">Contact</a>
                     </nav>
                 </div>
@@ -431,12 +435,12 @@
             <h2 class="sr-only">Selected work</h2>
             <div id="works" class="tabs-container" tabindex="-1">
                 <div class="tabs section-space-after-space300" role="tablist" aria-label="Portfolio views">
-                    <button class="tab-button active" data-target="all" role="tab" aria-selected="true"
+                    <button class="tab-button active" data-target="all" role="tab" aria-selected="true" tabindex="0"
                         aria-controls="panel-all" id="tab-all" data-aos="fade-up" data-aos-offset="100"
                         data-aos-delay="100" data-aos-duration="400" data-aos-easing="ease-in-out">
                         Visual feed
                     </button>
-                    <button class="tab-button" data-target="cases" role="tab" aria-selected="false"
+                    <button class="tab-button" data-target="cases" role="tab" aria-selected="false" tabindex="-1"
                         aria-controls="panel-cases" id="tab-cases" data-aos="fade-up" data-aos-offset="100"
                         data-aos-delay="200" data-aos-duration="500" data-aos-easing="ease-in-out">
                         Selected work
@@ -448,11 +452,31 @@
                     <div class="tab-panel all active" role="tabpanel" id="panel-all" aria-labelledby="tab-all">
                         <div class="All">
                             <!-- Existing All Content  -->
+                            <div class="feed-filters" id="feed-filters" role="group" aria-label="Filter visual feed"
+                                tabindex="-1">
+                                <button type="button" class="feed-filter" data-feed-filter="all"
+                                    aria-pressed="true">All</button>
+                                <button type="button" class="feed-filter" data-feed-filter="illustration"
+                                    aria-pressed="false">Illustration</button>
+                                <button type="button" class="feed-filter" data-feed-filter="graphic-design"
+                                    aria-pressed="false">Graphic Design</button>
+                                <button type="button" class="feed-filter" data-feed-filter="interface"
+                                    aria-pressed="false">Interface</button>
+                                <button type="button" class="feed-filter" data-feed-filter="made-with-ai"
+                                    aria-pressed="false">Made with AI</button>
+                                <button type="button" class="feed-filter" data-feed-filter="photography"
+                                    aria-pressed="false">Photography</button>
+                                <button type="button" class="feed-filter" data-feed-filter="music"
+                                    aria-pressed="false">Music</button>
+                            </div>
+                            <p class="sr-only feed-filter-status" role="status"></p>
                             <div class="gallery">
 
 
                                 <!-- Figma Plugin - Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-figma" data-feed-id="reticula-studio"
+                                    data-feed-category="interface graphic-design" data-feed-title="Reticula Studio"
+                                    data-feed-description="A Figma plugin for visual exploration and creative workflows.">
                                     <a href="https://www.figma.com/community/plugin/1691256084310473568" class="button"
                                         target="_blank">
 
@@ -460,7 +484,8 @@
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/mariogogh_reticula_studio.still.png">
                                             <img loading="lazy" src="images/lab/mariogogh_reticula_studio.gif"
-                                                alt="Figma Plugin - Reticula Studio" width="842" height="1190" decoding="async">
+                                                alt="Figma Plugin - Reticula Studio" width="842" height="1190"
+                                                decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -468,9 +493,12 @@
 
 
                                 <!--Poster - Lula-->
-                                <div class="item-gallery video">
+                                <div class="item-gallery video feed-platform-instagram feed-caption--light"
+                                    data-feed-id="poster-lula" data-feed-category="illustration graphic-design"
+                                    data-feed-title="Poster Lula 2026"
+                                    data-feed-description="Animated poster exploration inspired by Lula.">
                                     <a href="https://www.instagram.com/p/De27VfylFSs/?utm_source=ig_web_copy_link&dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-                                        class="button" target="_blank" aria-label="View Poster Lula on Instagram">
+                                        class="button" target="_blank" aria-label="Poster Lula 2026 on Instagram">
                                         <video class="lab-gallery-video" loop muted="muted" playsinline preload="none">
                                             <source src="images/lab/poster_lula_26.mp4" type="video/mp4">
                                         </video>
@@ -480,7 +508,10 @@
 
 
                                 <!-- Itaú - Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="itau-exploration"
+                                    data-feed-category="illustration interface"
+                                    data-feed-title="Itaú Visual Exploration"
+                                    data-feed-description="Visual explorations developed for the Itaú design team.">
                                     <a href="https://www.instagram.com/itaudesignteam/" class="button" target="_blank">
 
                                         <img loading="lazy" src="images/lab/9_mariogogh_lab_itau.jpg"
@@ -489,7 +520,9 @@
                                 </div>
 
                                 <!-- Past Alarm-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="past-alarm-artwork"
+                                    data-feed-category="illustration graphic-design" data-feed-title="Past Alarm"
+                                    data-feed-description="Artwork and motion exploration for Past Alarm.">
                                     <a href="https://www.instagram.com/p/DRdsg5YEcfX/?img_index=1" class="button"
                                         target="_blank">
                                         <picture class="motion-poster">
@@ -503,7 +536,11 @@
                                 <!-- Imagens -->
 
                                 <!-- Videos Past Alarm New -->
-                                <div class="yt-wrapper item-gallery  video">
+                                <div class="yt-wrapper item-gallery video feed-platform-youtube"
+                                    data-feed-id="ethera-film"
+                                    data-feed-category="interface graphic-design made-with-ai"
+                                    data-feed-title="Ethera — Concept Film"
+                                    data-feed-description="A moving look at the Ethera concept and its visual world.">
                                     <div class="yt-frame-container">
                                         <iframe loading="lazy"
                                             src="https://www.youtube.com/embed/xEPOVFodGoY?autoplay=0&mute=1&loop=1&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&playlist=xEPOVFodGoY"
@@ -516,7 +553,10 @@
                                 <!-- Videos Past Alarm New -->
 
                                 <!-- Videos Ethera -->
-                                <div class="yt-wrapper item-gallery  video">
+                                <div class="yt-wrapper item-gallery video feed-platform-youtube"
+                                    data-feed-id="ethera-design" data-feed-category="interface made-with-ai"
+                                    data-feed-title="Ethera — Concept Design"
+                                    data-feed-description="Interface and interaction explorations for Ethera.">
                                     <div class="yt-frame-container">
                                         <iframe loading="lazy"
                                             src="https://www.youtube.com/embed/dly-jAYyzF0?autoplay=0&mute=1&loop=1&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&playlist=dly-jAYyzF0"
@@ -529,20 +569,26 @@
 
 
                                 <!-- Unsplash Disco Vinil- Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-unsplash" data-feed-id="vinyl"
+                                    data-feed-category="photography music" data-feed-title="Vinyl"
+                                    data-feed-description="A vinyl record spinning on a turntable.">
                                     <a href="https://unsplash.com/pt-br/fotografias/um-disco-de-vinil-dos-strokes-tocando-em-um-toca-discos-j20exhaaY3I"
                                         class="button" target="_blank">
 
                                         <img loading="lazy"
                                             src="https://images.unsplash.com/photo-1785386550441-e680230a13dd?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                            alt="Disco de vinil tocando em toca-discos" width="687" height="1031" decoding="async">
+                                            alt="Disco de vinil tocando em toca-discos" width="687" height="1031"
+                                            decoding="async">
                                     </a>
                                 </div>
 
 
                                 <!-- Spotify -->
-                                <div class="item-gallery">
-                                    <iframe style="border-radius:12px" title="Spotify album embed"
+                                <div class="item-gallery feed-platform-spotify" data-feed-id="spotify-album"
+                                    data-feed-category="music" data-feed-title="Odyssey"
+                                    data-feed-description="Music selected from Spotify."
+                                    data-feed-href="https://open.spotify.com/album/4oXx1MIRdvGy1Brw36bkxY">
+                                    <iframe loading="lazy" title="Spotify album embed"
                                         src="https://open.spotify.com/embed/album/4oXx1MIRdvGy1Brw36bkxY?utm_source=generator"
                                         width="100%" height="100px" frameborder="0"
                                         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
@@ -551,39 +597,52 @@
                                 <!-- Spotify -->
 
                                 <!-- Ehtera 01-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="ethera-screen-one"
+                                    data-feed-category="interface made-with-ai" data-feed-title="Ethera"
+                                    data-feed-description="An interface concept for Ethera, an AI horoscope app.">
                                     <a href="https://www.behance.net/gallery/228672915/Ethera-AI-Horoscope-app"
                                         class="button" target="_blank">
                                         <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/35cd5d228672915.686496bdad6b5.jpg"
-                                            alt="Ethera AI horoscope app concept screen, image 1" width="2800" height="1852" loading="lazy" decoding="async">
+                                            alt="Ethera AI horoscope app concept screen, image 1" width="2800"
+                                            height="1852" loading="lazy" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
                                 <!-- Ehtera 02-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="ethera-screen-two"
+                                    data-feed-category="interface made-with-ai" data-feed-title="Ethera"
+                                    data-feed-description="A second interface exploration for the Ethera AI horoscope app.">
                                     <a href="https://www.behance.net/gallery/228672915/Ethera-AI-Horoscope-app"
                                         class="button" target="_blank">
                                         <img loading="lazy"
                                             src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/7fd158228672915.686496bdac08f.jpg"
-                                            alt="Ethera AI horoscope app concept screen, image 2" width="2800" height="1852" decoding="async">
+                                            alt="Ethera AI horoscope app concept screen, image 2" width="2800"
+                                            height="1852" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
 
 
                                 <!-- Unsplash- Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-unsplash" data-feed-id="pigeon"
+                                    data-feed-category="photography" data-feed-title="Pigeon"
+                                    data-feed-description="A pigeon perched on a bronze statue against the sky.">
                                     <a href="https://unsplash.com/pt-br/fotografias/pombo-pousa-em-uma-estatua-de-bronze-desgastada-contra-o-ceu-azul-PqW7Y6Yi6eQ"
                                         class="button" target="_blank">
 
                                         <img loading="lazy"
                                             src="https://images.unsplash.com/photo-1785703531425-5633edbcccd6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                            alt="Pigeon perched on a bronze statue" width="687" height="1031" decoding="async">
+                                            alt="Pigeon perched on a bronze statue" width="687" height="1031"
+                                            decoding="async">
                                     </a>
                                 </div>
 
                                 <!-- Videos YouTube: Agora / Iam / Nunc - ( Music Visualizer ) -->
-                                <div class="yt-wrapper item-gallery  video">
+                                <div class="yt-wrapper item-gallery video feed-platform-youtube"
+                                    data-feed-id="music-visualizer"
+                                    data-feed-category="graphic-design illustration music"
+                                    data-feed-title="Agora / Iam / Nunc"
+                                    data-feed-description="An audiovisual exploration of rhythm, color, and motion.">
                                     <div class="yt-frame-container">
                                         <iframe loading="lazy"
                                             src="https://www.youtube.com/embed/0Y0_sNrvPsA?autoplay=0&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&playlist=0Y0_sNrvPsA"
@@ -595,7 +654,9 @@
                                 <!-- Videos YouTube: Agora / Iam / Nunc - ( Music Visualizer ) -->
 
                                 <!-- Imagens Instagram Reels - CCCP-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="cccp"
+                                    data-feed-category="graphic-design illustration" data-feed-title="CCCP"
+                                    data-feed-description="Poster and motion exploration for CCCP.">
                                     <a href="https://www.instagram.com/reel/CcSoYklFwCA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
                                         class="button" target="_blank">
 
@@ -606,21 +667,27 @@
                                 <!-- Imagens -->
 
                                 <!-- Imagens marketing Vleight-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-dribbble" data-feed-id="vleight"
+                                    data-feed-category="interface graphic-design" data-feed-title="Vleight"
+                                    data-feed-description="A marketing landing page concept for Vleight.">
                                     <a href="https://dribbble.com/shots/20498927-Marketing-Vergleich-Landing-Page"
                                         class="button" target="_blank">
                                         <picture class="motion-poster">
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/7_mariogogh_lab.still.png">
                                             <img loading="lazy" src="images/lab/7_mariogogh_lab.gif"
-                                                alt="Marketing Vleight Landing Page" width="1600" height="1200" decoding="async">
+                                                alt="Marketing Vleight Landing Page" width="1600" height="1200"
+                                                decoding="async">
                                         </picture>
                                     </a>
                                 </div>
                                 <!-- Imagens -->
 
                                 <!-- Imagens likeminded-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="likeminded-ambev"
+                                    data-feed-category="graphic-design illustration"
+                                    data-feed-title="Likeminded &amp; Ambev"
+                                    data-feed-description="Visual exploration for Likeminded and Ambev.">
                                     <a href="https://www.instagram.com/mariogogh.work/" class="button" target="_blank">
                                         <picture class="motion-poster">
                                             <source media="(prefers-reduced-motion: reduce)"
@@ -634,7 +701,10 @@
 
 
                                 <!-- Itaú - Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="itau-system"
+                                    data-feed-category="graphic-design illustration interface"
+                                    data-feed-title="Itaú Visual System"
+                                    data-feed-description="A visual system exploration for Itaú.">
                                     <a href="https://www.instagram.com/itaudesignteam/" class="button" target="_blank">
 
                                         <picture class="motion-poster">
@@ -647,24 +717,31 @@
                                 </div>
 
                                 <!-- Imagens Poster Fjord-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="fjord-conversation"
+                                    data-feed-category="graphic-design illustration"
+                                    data-feed-title="Fjord — The Design Conversation"
+                                    data-feed-description="Poster design for Fjord’s The Design Conversation.">
                                     <a href="https://www.behance.net/gallery/146636983/Fjord-The-Design-Conversation?tracking_source=search_projects%7Cmariogogh"
                                         class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/8_mariogogh_lab.jpg"
-                                            alt="Poster Fjord - The Design Conversation" width="1104" height="856" decoding="async">
+                                            alt="Poster Fjord - The Design Conversation" width="1104" height="856"
+                                            decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
 
                                 <!-- Ehtera 03-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="ethera-animation"
+                                    data-feed-category="interface illustration made-with-ai" data-feed-title="Ethera"
+                                    data-feed-description="Animated artwork and interface exploration for Ethera.">
                                     <a href="https://www.behance.net/gallery/228672915/Ethera-AI-Horoscope-app"
                                         class="button" target="_blank">
                                         <picture class="motion-poster">
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/thumbs/ethera_mariogogh_.still.png">
                                             <img loading="lazy" src="images/thumbs/ethera_mariogogh_.gif"
-                                                alt="Ethera AI Horoscope App Animation" width="1044" height="1492" decoding="async">
+                                                alt="Ethera AI Horoscope App Animation" width="1044" height="1492"
+                                                decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -673,7 +750,9 @@
 
 
                                 <!-- Unsplash- Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-unsplash" data-feed-id="ocean"
+                                    data-feed-category="photography" data-feed-title="Ocean"
+                                    data-feed-description="Rippling ocean water under an open sky.">
                                     <a href="https://unsplash.com/pt-br/fotografias/agua-ondulada-do-oceano-sob-um-ceu-azul-claro-qvPQMLquB3M"
                                         class="button" target="_blank">
 
@@ -684,7 +763,9 @@
                                 </div>
 
                                 <!-- Imagens Poster EQUINOX-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="equinox"
+                                    data-feed-category="graphic-design illustration" data-feed-title="Equinox 22"
+                                    data-feed-description="Poster artwork for Equinox 22.">
                                     <a href="https://www.behance.net/gallery/149184201/EQUINOX22" class="button"
                                         target="_blank">
 
@@ -695,39 +776,52 @@
                                 <!-- Imagens -->
 
                                 <!-- Unsplash- Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-unsplash" data-feed-id="beach"
+                                    data-feed-category="photography" data-feed-title="Beach"
+                                    data-feed-description="A person walking along a beach as the waves break.">
                                     <a href="https://unsplash.com/pt-br/fotografias/pessoa-caminhando-em-uma-praia-de-areia-com-ondas-do-oceano-quebrando--CwMZHk7iN8"
                                         class="button" target="_blank">
 
                                         <img loading="lazy"
                                             src="https://images.unsplash.com/photo-1785290252661-8e0c6259fb10?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                            alt="Pessoa caminhando em praia de areia" width="735" height="980" decoding="async">
+                                            alt="Pessoa caminhando em praia de areia" width="735" height="980"
+                                            decoding="async">
                                     </a>
                                 </div>
 
                                 <!-- Imagens Past Alarm-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-bandcamp" data-feed-id="past-alarm-album"
+                                    data-feed-category="graphic-design illustration music"
+                                    data-feed-title="A Tale of Love and Heroism"
+                                    data-feed-description="Album artwork for Past Alarm’s A Tale of Love and Heroism.">
                                     <a href="https://pastalarm.bandcamp.com/album/a-tale-of-love-and-heroism"
                                         class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/past_alarm_insta.webp"
-                                            alt="Past Alarm Album Cover" width="1000" height="750" decoding="async"> </a>
+                                            alt="Past Alarm Album Cover" width="1000" height="750" decoding="async">
+                                    </a>
                                 </div>
                                 <!-- Imagens -->
 
 
                                 <!-- Imagens Poster SP-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="sao-paulo"
+                                    data-feed-category="graphic-design illustration" data-feed-title="São Paulo 2024"
+                                    data-feed-description="Poster artwork for São Paulo, 2024.">
                                     <a href="https://www.instagram.com/reel/DBj_Fwnvqg7" class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/poster_sp_2024.jpg"
-                                            alt="Poster artwork for São Paulo 2024" width="1000" height="1286" decoding="async">
+                                            alt="Poster artwork for São Paulo 2024" width="1000" height="1286"
+                                            decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
 
 
                                 <!-- Spotify -->
-                                <div class="item-gallery">
-                                    <iframe loading="lazy" style="border-radius:12px" title="Spotify artist embed"
+                                <div class="item-gallery feed-platform-spotify" data-feed-id="spotify-artist"
+                                    data-feed-category="music" data-feed-title="Past Alarm"
+                                    data-feed-description="Music selected from Spotify."
+                                    data-feed-href="https://open.spotify.com/artist/4XyRvWUebMMTK6UIFUXqmS">
+                                    <iframe loading="lazy" title="Spotify artist embed"
                                         src="https://open.spotify.com/embed/artist/4XyRvWUebMMTK6UIFUXqmS?utm_source=generator&theme=0"
                                         width="100%" frameBorder="0" allowfullscreen=""
                                         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -737,7 +831,9 @@
 
 
                                 <!-- Imagens Poster URUBU-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="urubu"
+                                    data-feed-category="illustration graphic-design" data-feed-title="Urubu"
+                                    data-feed-description="An illustrated poster exploration for Urubu.">
                                     <a href="https://www.instagram.com/p/C1NglOnOSb5/?img_index=1" class="button"
                                         target="_blank">
 
@@ -750,14 +846,18 @@
 
 
                                 <!-- Imagens Poster -Culture 2-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="fjord-culture-animation"
+                                    data-feed-category="graphic-design illustration"
+                                    data-feed-title="Fjord — Design for Culture"
+                                    data-feed-description="Animated artwork for Fjord’s Design For Culture.">
                                     <a href="https://www.behance.net/gallery/144547561/Fjord-Design-For-Culture?tracking_source=search_projects%7Cmariogogh"
                                         class="button" target="_blank">
                                         <picture class="motion-poster">
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/6_mariogogh_lab.still.png">
                                             <img loading="lazy" src="images/lab/6_mariogogh_lab.gif"
-                                                alt="Fjord Design For Culture Animation" width="648" height="821" decoding="async">
+                                                alt="Fjord Design For Culture Animation" width="648" height="821"
+                                                decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -765,20 +865,25 @@
 
 
                                 <!-- Imagens Poster Novatics-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-dribbble" data-feed-id="novatics"
+                                    data-feed-category="graphic-design" data-feed-title="Novatics"
+                                    data-feed-description="Brand concepts and visual identity explorations for Novatics.">
                                     <a href="https://dribbble.com/shots/17170420-Brand-concepts-for-Novatics"
                                         class="button" target="_blank">
                                         <picture class="motion-poster">
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/novatics_.still.png">
                                             <img loading="lazy" src="images/lab/novatics_.gif"
-                                                alt="Novatics Brand Concepts" width="1600" height="1200" decoding="async">
+                                                alt="Novatics Brand Concepts" width="1600" height="1200"
+                                                decoding="async">
                                         </picture>
                                     </a>
                                 </div>
 
                                 <!-- Itaú - Image-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="ambev-cover"
+                                    data-feed-category="illustration graphic-design" data-feed-title="Ambev"
+                                    data-feed-description="Cover artwork created for Ambev.">
                                     <a href="https://www.instagram.com/mariogogh.work" class="button" target="_blank">
 
                                         <img loading="lazy" src="images/thumbs/image_ambev_cover.jpg"
@@ -789,11 +894,13 @@
                                 <!-- Imagens -->
 
                                 <!-- Videos YouTube: odissae -->
-                                <div class="yt-wrapper item-gallery  video">
+                                <div class="yt-wrapper item-gallery video feed-platform-youtube" data-feed-id="odissae"
+                                    data-feed-category="graphic-design illustration" data-feed-title="Odissae"
+                                    data-feed-description="An audiovisual exploration for Odissae.">
                                     <div class="yt-frame-container">
                                         <iframe loading="lazy"
-                                            src="https://www.youtube.com/embed/f8QcaJCeM30&ab?autoplay=0&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&playlist=f8QcaJCeM30&ab"
-                                            title="YouTube video player" frameborder="0"
+                                            src="https://www.youtube.com/embed/f8QcaJCeM30?autoplay=0&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&playlist=f8QcaJCeM30"
+                                            title="Odissae" frameborder="0"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                                     </div>
@@ -803,42 +910,54 @@
 
 
                                 <!-- Imagens Poster -Culture-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="fjord-culture-poster"
+                                    data-feed-category="graphic-design illustration"
+                                    data-feed-title="Fjord — Design for Culture"
+                                    data-feed-description="Poster artwork for Fjord’s Design For Culture.">
                                     <a href="https://www.behance.net/gallery/144547561/Fjord-Design-For-Culture?tracking_source=search_projects%7Cmariogogh"
                                         class="button" target="_blank">
-                                        <img loading="lazy" src="images/Lab/5_mariogogh_lab.jpg"
-                                            alt="Fjord Design For Culture Poster" width="1104" height="1336" decoding="async">
+                                        <img loading="lazy" src="images/lab/5_mariogogh_lab.jpg"
+                                            alt="Fjord Design For Culture Poster" width="1104" height="1336"
+                                            decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
 
                                 <!-- Imagens Playlist Gallery-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-behance" data-feed-id="caliente"
+                                    data-feed-category="graphic-design illustration music" data-feed-title="Caliente"
+                                    data-feed-description="Artwork for the Caliente playlist.">
                                     <a href="https://www.behance.net/gallery/120552453/Caliente" class="button"
                                         target="_blank">
-                                        <img src="images/Lab/12_mariogogh_lab.jpg" alt="Caliente Playlist Artwork"
+                                        <img src="images/lab/12_mariogogh_lab.jpg" alt="Caliente Playlist Artwork"
                                             width="1104" height="924" loading="lazy" decoding="async">
                                     </a>
                                 </div>
                                 <!-- Imagens -->
 
                                 <!-- Soundcloud -->
-                                <div class="item-gallery">
-                                    <iframe width="100%" height="300%" scrolling="no" frameborder="no" allow="autoplay"
-                                        title="SoundCloud player"
+                                <div class="item-gallery feed-platform-soundcloud" data-feed-id="soundcloud"
+                                    data-feed-category="music" data-feed-title="Flaming June"
+                                    data-feed-description="A track shared from SoundCloud."
+                                    data-feed-href="https://soundcloud.com/pastalarm/flaming-june">
+                                    <iframe loading="lazy" width="100%" height="300%" scrolling="no" frameborder="no"
+                                        allow="autoplay" title="SoundCloud player"
                                         src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1297163032&color=%23484c5a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
                                 </div>
                                 <!-- Soundcloud -->
 
                                 <!-- Imagens Game Prototype-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-dribbble" data-feed-id="loyalty-game"
+                                    data-feed-category="interface illustration" data-feed-title="Loyalty Game"
+                                    data-feed-description="An animated prototype for a loyalty game experience.">
                                     <a href="https://dribbble.com/shots/18509906-Loyalty-Game-Prototype" class="button"
                                         target="_blank">
                                         <picture class="motion-poster">
                                             <source media="(prefers-reduced-motion: reduce)"
                                                 srcset="images/lab/loyalty_game_prototype.still.png">
                                             <img src="https://cdn.dribbble.com/users/475562/screenshots/18509906/media/1b527588e763316659e4fda204f0d2ad.gif"
-                                                alt="Loyalty Game Prototype Animation" width="800" height="600" loading="lazy" decoding="async">
+                                                alt="Loyalty Game Prototype Animation" width="800" height="600"
+                                                loading="lazy" decoding="async">
                                         </picture>
                                     </a>
                                 </div>
@@ -846,7 +965,9 @@
 
 
                                 <!-- 36 days of type -->
-                                <div class="yt-wrapper item-gallery  video">
+                                <div class="yt-wrapper item-gallery video feed-platform-youtube" data-feed-id="36-days"
+                                    data-feed-category="graphic-design illustration" data-feed-title="36 Days of Type"
+                                    data-feed-description="An animated typographic exploration for 36 Days of Type.">
                                     <div class="yt-frame-container">
                                         <iframe loading="lazy"
                                             src="https://www.youtube.com/embed/zVnmPlNiugI?autoplay=0&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&playlist=zVnmPlNiugI"
@@ -859,7 +980,9 @@
                                 <!-- 36 days of type -->
 
                                 <!-- Imagens Type 03-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="type-03"
+                                    data-feed-category="graphic-design illustration" data-feed-title="Type 03"
+                                    data-feed-description="A typographic design exploration from the Type series.">
                                     <a href="https://www.instagram.com/p/Creq00HLEBe/?utm_source=ig_web_copy_link"
                                         class="button" target="_blank">
                                         <img loading="lazy"
@@ -872,7 +995,9 @@
 
 
                                 <!-- Imagens Past Alarm-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="past-alarm-visual"
+                                    data-feed-category="illustration graphic-design music" data-feed-title="Past Alarm"
+                                    data-feed-description="Visual artwork for Past Alarm.">
                                     <a href="https://www.instagram.com/p/CmckXolryJL/" class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/9_mariogogh_lab.jpg" alt="Past Alarm Visual"
                                             width="1104" height="1712" decoding="async">
@@ -881,7 +1006,9 @@
                                 <!-- Imagens -->
 
                                 <!-- Imagens Past Alarm-->
-                                <div class="item-gallery">
+                                <div class="item-gallery feed-platform-instagram" data-feed-id="past-alarm-visual-two"
+                                    data-feed-category="illustration graphic-design music" data-feed-title="Past Alarm"
+                                    data-feed-description="A second visual artwork exploration for Past Alarm.">
                                     <a href="https://www.instagram.com/p/CmcaaQTORTU/" class="button" target="_blank">
                                         <img loading="lazy" src="images/lab/10_mariogogh_lab.jpg"
                                             alt="Past Alarm Visual 2" width="1104" height="1278" decoding="async">
@@ -895,262 +1022,257 @@
                     <div class="tab-panel cases section-space-after-space100" role="tabpanel" id="panel-cases"
                         aria-labelledby="tab-cases">
 
-                        <div class="cases section-space-after-space100 section-space-before-space100">
-
-                            <!-- Itaú-->
-                            <div class="section-space-after-space100">
-                                <div class="carousele" data-aos="fade-up" data-aos-offset="100" data-aos-delay="80"
+                        <!-- Itaú-->
+                        <div class="section-space-before-space100">
+                            <div class="carousele" data-aos="fade-up" data-aos-offset="100" data-aos-delay="80"
+                                data-aos-duration="900" data-aos-easing="ease-in-out">
+                                <!-- ABOUT-->
+                                <div class="content-full-screen section-space-after-space50" data-aos="fade-up"
+                                    data-aos-anchor="#example-anchor" data-aos-offset="250" data-aos-delay="200"
                                     data-aos-duration="900" data-aos-easing="ease-in-out">
-                                    <!-- ABOUT-->
-                                    <div class="content-full-screen section-space-after-space50" data-aos="fade-up"
-                                        data-aos-anchor="#example-anchor" data-aos-offset="250" data-aos-delay="200"
-                                        data-aos-duration="900" data-aos-easing="ease-in-out">
 
-                                        <div class="content-in-line" data-aos="zoom-in">
-                                            <svg class="svg-line-bar " fill="none " xmlns="http://www.w3.org/2000/svg "
-                                                aria-hidden="true">
-                                                <rect width="100% " height="2 " fill-opacity="0.71 " />
-                                            </svg>
-                                        </div>
-                                        <div class=" section-hero-elements " data-aos="fade-up" data-aos-delay="70"
+                                    <div class="content-in-line" data-aos="zoom-in">
+                                        <svg class="svg-line-bar " fill="none " xmlns="http://www.w3.org/2000/svg "
+                                            aria-hidden="true">
+                                            <rect width="100% " height="2 " fill-opacity="0.71 " />
+                                        </svg>
+                                    </div>
+                                    <div class=" section-hero-elements " data-aos="fade-up" data-aos-delay="70"
+                                        data-aos-duration="600" data-aos-easing="ease-in-out">
+                                        <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
-                                                data-aos-duration="600" data-aos-easing="ease-in-out">
-                                                <h3 class="name_project" id="case-itau">
-                                                    Itaú Unibanco
-                                                    <svg class="name-project-icon" width="22" height="22"
-                                                        viewBox="0 0 11 11" fill="none" aria-hidden="true"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M10.7798 1.99437V11.0001H1.78836L1.77415 9.82818H8.76279L0.0269928 1.08528L0.879265 0.240112L9.60796 8.97591L9.59375 1.99437H10.7798Z"
-                                                            fill="white" />
-                                                    </svg>
+                                            <h3 class="name_project" id="case-itau" tabindex="-1">
+                                                Itaú Unibanco
+                                                <svg class="name-project-icon" width="22" height="22"
+                                                    viewBox="0 0 11 11" fill="none" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M10.7798 1.99437V11.0001H1.78836L1.77415 9.82818H8.76279L0.0269928 1.08528L0.879265 0.240112L9.60796 8.97591L9.59375 1.99437H10.7798Z"
+                                                        fill="white" />
+                                                </svg>
 
-                                                </h3>
-                                            </div>
-
-
-                                            <div class=" box-R-2collumn  " data-aos="fade-up" data-aos-delay="70"
-                                                data-aos-duration="600" data-aos-easing="ease-in-out">
-
-                                                <p> Visual explorations
-                                                    <br> <br>
-                                                    Visual and conceptual explorations developed for Itaú Unibanco, one
-                                                    of
-                                                    the
-                                                    largest banks in Latin America. Between 2023 and 2026, I contributed
-                                                    to
-                                                    the
-                                                    creation of visual systems and concepts that navigate between
-                                                    complexity
-                                                    and
-                                                    simplicity,
-                                                    supporting areas such as customer service, messaging, profile, and
-                                                    artificial intelligence — internally referred to as Itaú
-                                                    Intelligence.
-                                                    In 2023, I led the bank’s first AI case.
-                                                </p>
-                                            </div>
-
-
-                                        </div>
-                                    </div>
-
-                                    <!-- Base do Carouseell-->
-                                    <div class="slideshow-container section-space-after-space50" data-aos="fade-up"
-                                        data-aos-offset="100" data-aos-delay="80" data-aos-duration="600"
-                                        data-aos-easing="ease-in-out">
-                                        <!-- Slide 01-->
-                                        <div class="slide active ">
-                                            <img loading="lazy" src="images/itau/00_cover_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 1" decoding="async">
-                                        </div>
-                                        <!-- Slide 02-->
-                                        <div class="slide ">
-
-                                            <div class="slide_grid">
-                                                <!-- Imagem-->
-                                                <div class="item">
-                                                    <img loading="lazy" src="images/itau/01_mariogogh_itau_2026.jpg"
-                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
-                                                </div>
-                                                <div class="item">
-                                                    <img loading="lazy" src="images/itau/02_mariogogh_itau_2026.jpg"
-                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
-
-                                                </div>
-
-
-                                            </div>
-
-                                        </div>
-                                        <!-- Slide 03-->
-                                        <div class="slide">
-                                            <div> <video aria-label="Itau case study — video" class="video"
-                                                    src="images/itau/03_mariogogh_itauemps.mp4" loop="" preload="none"
-                                                    playsinline="" muted="" data-video="0"></video>
-                                            </div>
-                                        </div>
-                                        <!-- Slide 04&05-->
-                                        <div class="slide ">
-
-                                            <div class="slide_grid">
-                                                <!-- Imagem-->
-                                                <div class="item">
-                                                    <img loading="lazy" src="images/itau/04_mariogogh_itau_2026.jpg"
-                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
-                                                </div>
-                                                <div class="item">
-                                                    <img loading="lazy" src="images/itau/05_mariogogh_itau_2026.jpg"
-                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
-
-                                                </div>
-
-
-                                            </div>
-
-                                        </div>
-                                        <!-- Slide 06-->
-                                        <div class="slide ">
-                                            <img loading="lazy" src="images/itau/06_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
-                                        </div>
-
-                                        <!-- Slide 07-->
-                                        <div class="slide ">
-                                            <img loading="lazy" src="images/itau/07_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
-                                        </div>
-                                        <!-- Slide 08-->
-                                        <div class="slide ">
-                                            <img loading="lazy" src="images/itau/08_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
-                                        </div>
-
-                                        <!-- Slide 09-->
-                                        <div class="slide ">
-
-                                            <div class="slide_grid">
-                                                <!-- Imagem-->
-                                                <div class="item">
-                                                    <img loading="lazy" src="images/itau/09_mariogogh_itau_2026.jpg"
-                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
-                                                </div>
-                                                <div class="item">
-                                                    <img loading="lazy" src="images/itau/10_mariogogh_itau_2026.jpg"
-                                                        alt="Itaú Unibanco case study visual, frame 3" decoding="async">
-                                                </div>
-                                            </div>
+                                            </h3>
                                         </div>
 
 
-                                        <!-- Slide 011-->
-                                        <div class="slide ">
-                                            <img loading="lazy" src="images/itau/11_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
-                                        </div>
-
-                                        <!-- Slide 012-->
-                                        <div class="slide ">
-                                            <img loading="lazy" src="images/itau/12_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
-                                        </div>
-
-                                        <!-- Slide 013-->
-                                        <div class="slide ">
-                                            <img loading="lazy" src="images/itau/13_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
-                                        </div>
-                                        <!-- Slide 014-->
-                                        <div class="slide ">
-                                            <img loading="lazy" src="images/itau/14_mariogogh_itau_2026.jpg"
-                                                alt="Itaú Unibanco case study visual, frame 2" decoding="async">
-                                        </div>
-
-
-
-                                        <button type="button" class="prev" aria-label="Previous slide"><svg
-                                                viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                                <path d="M10.5 3.5 6 8l4.5 4.5" stroke="currentColor" stroke-width="1.5"
-                                                    stroke-linecap="round" stroke-linejoin="round" />
-                                            </svg></button>
-                                        <button type="button" class="next" aria-label="Next slide"><svg
-                                                viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                                <path d="M5.5 3.5 10 8l-4.5 4.5" stroke="currentColor"
-                                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                            </svg></button>
-
-                                    </div>
-                                    <!-- ABOUT-->
-                                    <div class=" content-full-screen ">
-                                        <div class=" section-hero-elements " data-aos="fade-up" data-aos-delay="70"
+                                        <div class=" box-R-2collumn  " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
-                                            <div class="box-R-2collumn section-space-after-space50" data-aos="fade-up"
-                                                data-aos-delay="70" data-aos-duration="600"
-                                                data-aos-easing="ease-in-out">
-                                                <p class=" eyebrown ">
-                                                    WHAT I DID
-                                                </p>
-                                                <p>
-                                                    Visual Design
-                                                    <br>Concept & Vision Design
-                                                    <br>Graphic Design
-                                                </p>
+
+                                            <p class="case-summary__label">Visual explorations</p>
+                                            <p>
+                                                Visual and conceptual explorations developed for Itaú Unibanco, one
+                                                of
+                                                the
+                                                largest banks in Latin America. Between 2023 and 2026, I contributed
+                                                to
+                                                the
+                                                creation of visual systems and concepts that navigate between
+                                                complexity
+                                                and
+                                                simplicity,
+                                                supporting areas such as customer service, messaging, profile, and
+                                                artificial intelligence — internally referred to as Itaú
+                                                Intelligence.
+                                                In 2023, I led the bank’s first AI case.
+                                            </p>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                <!-- Base do Carouseell-->
+                                <div class="slideshow-container section-space-after-space50" data-aos="fade-up"
+                                    data-aos-offset="100" data-aos-delay="80" data-aos-duration="600"
+                                    data-aos-easing="ease-in-out">
+                                    <!-- Slide 01-->
+                                    <div class="slide active ">
+                                        <img loading="lazy" src="images/itau/00_cover_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 1" decoding="async">
+                                    </div>
+                                    <!-- Slide 02-->
+                                    <div class="slide ">
+
+                                        <div class="slide_grid">
+                                            <!-- Imagem-->
+                                            <div class="item">
+                                                <img loading="lazy" src="images/itau/01_mariogogh_itau_2026.jpg"
+                                                    alt="Itaú Unibanco case study visual, frame 3" decoding="async">
                                             </div>
-                                            <div class=" box-R-2collumn featured " data-aos="fade-up"
-                                                data-aos-delay="70" data-aos-duration="600"
-                                                data-aos-easing="ease-in-out">
-                                            </div>
-                                            <div class="box-R-2collumn section-space-after-space50" data-aos="fade-up"
-                                                data-aos-delay="70" data-aos-duration="600"
-                                                data-aos-easing="ease-in-out">
-                                                <p class=" eyebrown ">
-                                                    FEATURED ON
-                                                </p>
-
-
-
-
-
-
-                                                <p> <a href="https://www.youtube.com/watch?v=bb0f8-erBh8&t=20425s"
-                                                        class="button  " target="_blank ">
-                                                        Itaú Design Week 2025
-                                                        <svg width="8 " height="8 " viewBox="0 0 9 9 " fill="none "
-                                                            xmlns="http://www.w3.org/2000/svg ">
-                                                            <path
-                                                                d="M0.916449 9L7.73107 2.18253L7.71932 7.43937H9V0H1.56266L1.55091 1.26728H6.81462L0 8.08475L0.916449 9Z "
-                                                                fill="var(--main-w-100)"></path>
-                                                        </svg>
-                                                    </a></p>
-                                            </div>
-                                            <div class="box-R-2collumn section-space-after-space50" data-aos="fade-up"
-                                                data-aos-delay="70" data-aos-duration="600"
-                                                data-aos-easing="ease-in-out">
-                                                <p class=" eyebrown ">
-                                                    YEAR
-                                                </p>
-                                                <p>
-                                                    2023 — 2026
-                                                </p>
+                                            <div class="item">
+                                                <img loading="lazy" src="images/itau/02_mariogogh_itau_2026.jpg"
+                                                    alt="Itaú Unibanco case study visual, frame 3" decoding="async">
 
                                             </div>
 
+
+                                        </div>
+
+                                    </div>
+                                    <!-- Slide 03-->
+                                    <div class="slide">
+                                        <div> <video aria-label="Itau case study — video" class="video"
+                                                src="images/itau/03_mariogogh_itauemps.mp4" loop="" preload="none"
+                                                playsinline="" muted="" data-video="0"></video>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 04&05-->
+                                    <div class="slide ">
+
+                                        <div class="slide_grid">
+                                            <!-- Imagem-->
+                                            <div class="item">
+                                                <img loading="lazy" src="images/itau/04_mariogogh_itau_2026.jpg"
+                                                    alt="Itaú Unibanco case study visual, frame 3" decoding="async">
+                                            </div>
+                                            <div class="item">
+                                                <img loading="lazy" src="images/itau/05_mariogogh_itau_2026.jpg"
+                                                    alt="Itaú Unibanco case study visual, frame 3" decoding="async">
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                    <!-- Slide 06-->
+                                    <div class="slide ">
+                                        <img loading="lazy" src="images/itau/06_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 2" decoding="async">
+                                    </div>
+
+                                    <!-- Slide 07-->
+                                    <div class="slide ">
+                                        <img loading="lazy" src="images/itau/07_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 2" decoding="async">
+                                    </div>
+                                    <!-- Slide 08-->
+                                    <div class="slide ">
+                                        <img loading="lazy" src="images/itau/08_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 2" decoding="async">
+                                    </div>
+
+                                    <!-- Slide 09-->
+                                    <div class="slide ">
+
+                                        <div class="slide_grid">
+                                            <!-- Imagem-->
+                                            <div class="item">
+                                                <img loading="lazy" src="images/itau/09_mariogogh_itau_2026.jpg"
+                                                    alt="Itaú Unibanco case study visual, frame 3" decoding="async">
+                                            </div>
+                                            <div class="item">
+                                                <img loading="lazy" src="images/itau/10_mariogogh_itau_2026.jpg"
+                                                    alt="Itaú Unibanco case study visual, frame 3" decoding="async">
+                                            </div>
                                         </div>
                                     </div>
 
 
+                                    <!-- Slide 011-->
+                                    <div class="slide ">
+                                        <img loading="lazy" src="images/itau/11_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 2" decoding="async">
+                                    </div>
 
-                                    <!-- Fim Projeto 01-->
+                                    <!-- Slide 012-->
+                                    <div class="slide ">
+                                        <img loading="lazy" src="images/itau/12_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 2" decoding="async">
+                                    </div>
+
+                                    <!-- Slide 013-->
+                                    <div class="slide ">
+                                        <img loading="lazy" src="images/itau/13_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 2" decoding="async">
+                                    </div>
+                                    <!-- Slide 014-->
+                                    <div class="slide ">
+                                        <img loading="lazy" src="images/itau/14_mariogogh_itau_2026.jpg"
+                                            alt="Itaú Unibanco case study visual, frame 2" decoding="async">
+                                    </div>
 
 
 
+                                    <button type="button" class="prev" aria-label="Previous slide"><svg
+                                            viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M10.5 3.5 6 8l4.5 4.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></button>
+                                    <button type="button" class="next" aria-label="Next slide"><svg viewBox="0 0 16 16"
+                                            fill="none" aria-hidden="true">
+                                            <path d="M5.5 3.5 10 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></button>
 
                                 </div>
-                            </div>
-                            <!-- CAROUSELL-->
+                                <!-- ABOUT-->
+                                <div class=" content-full-screen ">
+                                    <div class=" section-hero-elements " data-aos="fade-up" data-aos-delay="70"
+                                        data-aos-duration="600" data-aos-easing="ease-in-out">
+                                        <div class="box-R-2collumn section-space-after-space50" data-aos="fade-up"
+                                            data-aos-delay="70" data-aos-duration="600" data-aos-easing="ease-in-out">
+                                            <p class=" eyebrown ">
+                                                WHAT I DID
+                                            </p>
+                                            <p>
+                                                Visual Design
+                                                <br>Concept & Vision Design
+                                                <br>Graphic Design
+                                            </p>
+                                        </div>
+                                        <div class=" box-R-2collumn featured " data-aos="fade-up" data-aos-delay="70"
+                                            data-aos-duration="600" data-aos-easing="ease-in-out">
+                                        </div>
+                                        <div class="box-R-2collumn section-space-after-space50" data-aos="fade-up"
+                                            data-aos-delay="70" data-aos-duration="600" data-aos-easing="ease-in-out">
+                                            <p class=" eyebrown ">
+                                                FEATURED ON
+                                            </p>
 
-                            <!-- Likeminded-->
+
+
+
+
+
+                                            <p> <a href="https://www.youtube.com/watch?v=bb0f8-erBh8&t=20425s"
+                                                    class="button  " target="_blank ">
+                                                    Itaú Design Week 2025
+                                                    <svg width="8 " height="8 " viewBox="0 0 9 9 " fill="none "
+                                                        xmlns="http://www.w3.org/2000/svg ">
+                                                        <path
+                                                            d="M0.916449 9L7.73107 2.18253L7.71932 7.43937H9V0H1.56266L1.55091 1.26728H6.81462L0 8.08475L0.916449 9Z "
+                                                            fill="var(--main-w-100)"></path>
+                                                    </svg>
+                                                </a></p>
+                                        </div>
+                                        <div class="box-R-2collumn section-space-after-space50" data-aos="fade-up"
+                                            data-aos-delay="70" data-aos-duration="600" data-aos-easing="ease-in-out">
+                                            <p class=" eyebrown ">
+                                                YEAR
+                                            </p>
+                                            <p>
+                                                2023 — 2026
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Fim Projeto 01-->
+
+
+
+
+                            </div>
+                        </div>
+                        <!-- CAROUSELL-->
+
+                        <!-- Likeminded-->
+                        <div>
                             <div class="carousele" data-aos="fade-up" data-aos-offset="100" data-aos-delay="80"
                                 data-aos-duration="900" data-aos-easing="ease-in-out">
                                 <!-- ABOUT-->
@@ -1185,8 +1307,8 @@
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
 
-                                            <p> Access to Mental Health Support for All
-                                                <br> <br>
+                                            <p class="case-summary__label">Access to Mental Health Support for All</p>
+                                            <p>
                                                 Likeminded is a digital platform that provides employees with fast,
                                                 easy,
                                                 and secure access to various high-quality mental health care formats,
@@ -1529,9 +1651,8 @@
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
 
+                                            <p class="case-summary__label">For Makers, by Doers</p>
                                             <p>
-                                                For Makers, by Doers
-                                                <br> <br>
                                                 SquareOne supports B2B entrepreneurs at the seed and early stages with
                                                 financial backing, industry expertise, and hands-on assistance. With 75+
                                                 years of combined experience, SquareOne fosters innovation and growth,
@@ -1822,9 +1943,8 @@
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
 
+                                            <p class="case-summary__label">Illustration Library</p>
                                             <p>
-                                                Illustration Library
-                                                <br> <br>
                                                 Creditas, a leading Brazilian fintech, redesigned its app to make it
                                                 more
                                                 intuitive and visually appealing. As part of this effort, a library of
@@ -2111,10 +2231,8 @@
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
 
+                                            <p class="case-summary__label">A new way to be present in people's lives</p>
                                             <p>
-
-                                                A new way to be present in people's lives
-                                                <br> <br>
                                                 Ame is a platform that simplifies payments and offers discounts and
                                                 cashback
                                                 in local stores and digital marketplaces. Seeking to enhance its market
@@ -2462,9 +2580,8 @@
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
 
+                                            <p class="case-summary__label">Turning any video into a data source</p>
                                             <p>
-                                                Turning any video into a data source
-                                                <br> <br>
                                                 Prism.Ai is an early-stage Silicon Valley startup with offices in San
                                                 Francisco and
                                                 an international development team in Kyiv, Ukraine. Their mission is to
@@ -2813,10 +2930,8 @@
                                         <div class=" box-R-2collumn " data-aos="fade-up" data-aos-delay="70"
                                             data-aos-duration="600" data-aos-easing="ease-in-out">
 
+                                            <p class="case-summary__label">A timer for remote teams</p>
                                             <p>
-
-                                                A timer for remote teams
-                                                <br> <br>
                                                 Cuckoo is a shareable timer to remote teams, based on the Pomodoro
                                                 technique
                                                 for better use of time in meetings.
@@ -3158,13 +3273,16 @@
                         tabButtons.forEach(btn => {
                             btn.classList.remove("active");
                             btn.setAttribute("aria-selected", "false");
+                            btn.tabIndex = -1;
                         });
                         button.classList.add("active");
                         button.setAttribute("aria-selected", "true");
+                        button.tabIndex = 0;
                         const target = button.getAttribute("data-target");
                         const activePanel = document.getElementById(`panel-${target}`);
                         tabPanels.forEach(panel => {
                             const isActive = panel === activePanel;
+                            if (!isActive && panel.contains(document.activeElement)) document.activeElement.blur();
                             panel.classList.toggle("active", isActive);
                             panel.setAttribute("aria-hidden", String(!isActive));
                             panel.inert = !isActive;
@@ -3185,16 +3303,21 @@
 
                 // Arrow-key navigation between tabs
                 document.querySelector(".tabs")?.addEventListener("keydown", (e) => {
-                    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
                     const tabs = Array.from(tabButtons);
                     const i = tabs.indexOf(document.activeElement);
                     if (i === -1) return;
-                    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+                    e.preventDefault();
+                    const next = e.key === "Home" ? tabs[0] : e.key === "End" ? tabs[tabs.length - 1]
+                        : tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
                     next.focus();
                     next.click();
                 });
 
                 // Initialize visibility
+                tabButtons.forEach(button => {
+                    button.tabIndex = button.classList.contains("active") ? 0 : -1;
+                });
                 allDiv.style.display = "block";
                 casesDiv.style.display = "none";
                 tabPanels.forEach(panel => {
@@ -3212,14 +3335,14 @@
         <!-- ARCHIVE-->
         <div class="PROJECTS GlobalPadding theme-surface">
             <!-- Next Projects-->
-            <div class="archive_works section-space-after-space200 section-space-before-space300-space300">
+            <div class="archive_works section-space-before-space300-space300">
 
 
                 <div data-aos="fade-up" data-aos-offset="500" data-aos-delay="100" data-aos-duration="600"
                     data-aos-easing="ease-in-out" class="section-space-after-space300">
                     <div class="content-titulo ">
 
-                        <h2>
+                        <h2 class="archive-title">
                             Archive
                         </h2>
                     </div>
@@ -3561,48 +3684,42 @@
 
 
             </div>
-            <!-- FOOTER (inlined from footer.html — was previously loaded via iframe) -->
-            <footer id="contact" class="site-footer" tabindex="-1">
-                <div class="padding-footer section-space-before-space300 section-space-before-space100"
-                    data-aos="fade-up" data-aos-delay="300" data-aos-duration="800" data-aos-easing="ease-in-out">
-
-                    <div class="section-hero-elements  section-space-before-space300 section-space-before-space300 data-scroll data-scroll-speed="
-                        2">
-                        <div class=" box-A" data-scroll data-scroll-speed="1">
-                            <h2 class="type_white footer-display footer-email-title" data-scroll data-aos="fade-up"
-                                data-aos-delay="900" data-aos-duration="900">
-                                <a href="mailto:hello@mariogogh.com">hello@mariogogh.com</a>
-                            </h2>
-                        </div>
-
-                    </div>
-
-                    <div class="content-in-line " data-aos="zoom-in">
-                        <svg class="svg-line-bar " fill="none " xmlns="http://www.w3.org/2000/svg " aria-hidden="true">
-                            <rect width="100% " height="2 " fill-opacity="0.71 " />
-                        </svg>
-                    </div>
-                    <div class="section-footer">
-                        <div class="box1">
-                            <p>@2026 All Rights Reserved. <br> Design & Code By Mário Gogh.</p>
-                        </div>
-                    </div>
-
-                </div>
-            </footer>
-            <!-- FOOTER -->
         </div>
-        <dialog class="portfolio-sheet" id="portfolio-sheet" aria-labelledby="portfolio-sheet-title">
-            <div class="portfolio-sheet__surface">
-                <span class="portfolio-sheet__handle portfolio-sheet__drag-handle"
-                    aria-hidden="true"></span>
-                <button class="portfolio-sheet__close" type="button" aria-label="Close preview">Close</button>
-                <div class="portfolio-sheet__content"></div>
+        <footer id="contact" class="site-footer" tabindex="-1">
+            <div class="footer-stickers" role="group" aria-label="Draggable stickers"></div>
+            <div class="padding-footer">
+                <div class="section-hero-elements footer-email">
+                    <div class="box-A">
+                        <h2 class="type_white footer-display footer-email-title">
+                            <a href="mailto:hello@mariogogh.com" data-copy-email>hello@mariogogh.com</a>
+                        </h2>
+                        <span class="sr-only footer-email-status" role="status"></span>
+                    </div>
+                </div>
+
+                <div class="content-in-line">
+                    <svg class="svg-line-bar" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="100%" height="2" fill-opacity="0.71" />
+                    </svg>
+                </div>
+                <div class="section-footer">
+                    <div class="box1">
+                        <p>@2026 All Rights Reserved. <br> Design &amp; Code By Mário Gogh.</p>
+                    </div>
+                </div>
             </div>
-        </dialog>
+            <div class="footer-email-feedback" aria-hidden="true">
+                <img class="footer-email-feedback__copy" src="images/svg/footer-copy.svg" alt="" width="64" height="64"
+                    decoding="async">
+                <img class="footer-email-feedback__copied" src="images/svg/footer-copied.svg" alt="" width="64"
+                    height="64" decoding="async">
+                <span class="footer-email-feedback__label">Copy email</span>
+            </div>
+        </footer>
     </main>
+    <script src="styles/case_studies.js"></script>
     <script>
-        const slideshowControlsTimeout = 2000;
+        const slideshowControlsTimeout = 4000;
         const carouselLifecycle = new AbortController();
         const reduceCarouselMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let slideshowControlsTimer;
@@ -3623,7 +3740,10 @@
         }, { passive: true, signal: carouselLifecycle.signal });
 
         document.querySelectorAll('.slideshow-container').forEach((container) => {
-            const slides = container.querySelectorAll('.slide');
+            const allSlides = Array.from(container.querySelectorAll('.slide'));
+            const mobileSlides = window.matchMedia('(max-width: 768px)');
+            const isAvailable = slide => !mobileSlides.matches || !slide.hasAttribute('data-case-mobile-hidden');
+            let slides = allSlides.filter(isAvailable);
             const previousButton = container.querySelector('.prev');
             const nextButton = container.querySelector('.next');
             if (!slides.length || !previousButton || !nextButton) return;
@@ -3649,17 +3769,27 @@
             readout.append(count, progressTrack);
             container.append(readout);
 
-            function showSlides(n, direction = 0) {
-                const previousIndex = slideIndex;
-                if (n > slides.length - 1) slideIndex = 0;
-                else if (n < 0) slideIndex = slides.length - 1;
-                else slideIndex = n;
+            const clearStackPreview = () => {
+                allSlides.forEach(slide => slide.classList.remove('is-stack-preview'));
+            };
 
-                slides.forEach(slide => {
+            function showSlides(n, direction = 0) {
+                clearStackPreview();
+                const previousIndex = slideIndex;
+                slideIndex = Math.max(0, Math.min(slides.length - 1, n));
+                previousButton.disabled = slideIndex === 0;
+                previousButton.setAttribute('aria-disabled', String(previousButton.disabled));
+                const nextCase = container.querySelector('.case-next');
+                nextButton.setAttribute('aria-label', slideIndex === slides.length - 1 && nextCase
+                    ? `Next case: ${nextCase.textContent.trim().replace(/^Next case: |^Back to first case: /, '').replace(/ →$/, '')}`
+                    : 'Next slide');
+
+                allSlides.forEach(slide => {
                     const isActive = slide === slides[slideIndex];
                     slide.classList.toggle('active', isActive);
-                    slide.setAttribute('aria-hidden', String(!isActive));
-                    slide.inert = !isActive;
+                    slide.hidden = !isAvailable(slide);
+                    slide.setAttribute('aria-hidden', String(!isActive || slide.hidden));
+                    slide.inert = !isActive || slide.hidden;
                     if (isActive) {
                         slide.removeAttribute('tabindex');
                     } else {
@@ -3689,8 +3819,49 @@
 
             function changeSlide(n) {
                 const nextIndex = slideIndex + n;
+                if (nextIndex < 0) return;
+                if (nextIndex >= slides.length) {
+                    container.querySelector('.case-next')?.click();
+                    return;
+                }
+                const outgoing = slides[slideIndex];
+                const destination = nextIndex;
+                const target = slides[destination];
+                if (target && target !== outgoing && !reduceCarouselMotion.matches) {
+                    target.classList.add('is-stack-preview');
+                }
+                if (outgoing && destination !== slideIndex && !reduceCarouselMotion.matches
+                    && typeof outgoing.animate === 'function') {
+                    outgoing.classList.add('is-click-exiting');
+                    const exit = outgoing.animate([
+                        { transform: 'translate3d(0, 0, 0)', opacity: 1, boxShadow: '0 6px 14px rgba(0,0,0,.14)' },
+                        { transform: `translate3d(${n > 0 ? -20 : 20}px, 0, 0) scale(.992)`, opacity: 0, boxShadow: '0 0 0 rgba(0,0,0,0)' }
+                    ], { duration: 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+                    exit.onfinish = () => outgoing.classList.remove('is-click-exiting');
+                }
                 showSlides(nextIndex, Math.sign(n));
+                const incoming = slides[slideIndex];
+                if (incoming && incoming !== outgoing && !reduceCarouselMotion.matches
+                    && typeof incoming.animate === 'function') {
+                    incoming.classList.add('is-stack-preview');
+                    incoming.animate([
+                        { transform: `translate3d(${n > 0 ? 12 : -12}px, 0, 0) scale(.992)`, opacity: 1 },
+                        { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+                    ], { duration: 360, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+                    window.setTimeout(() => incoming.classList.remove('is-stack-preview'), 360);
+                }
             }
+
+            const refreshSlides = () => {
+                const current = slides[slideIndex];
+                const oldIndex = allSlides.indexOf(current);
+                slides = allSlides.filter(isAvailable);
+                const next = slides.indexOf(current);
+                const following = slides.findIndex(slide => allSlides.indexOf(slide) > oldIndex);
+                slideIndex = next >= 0 ? next : following >= 0 ? following : slides.length - 1;
+                showSlides(slideIndex);
+            };
+            mobileSlides.addEventListener('change', refreshSlides, { signal: carouselLifecycle.signal });
 
             previousButton.addEventListener('click', () => changeSlide(-1), {
                 signal: carouselLifecycle.signal
@@ -3699,12 +3870,13 @@
                 signal: carouselLifecycle.signal
             });
 
-            slides.forEach(slide => {
+            allSlides.forEach(slide => {
                 slide.addEventListener('dragstart', event => event.preventDefault(), {
                     signal: carouselLifecycle.signal
                 });
                 slide.addEventListener('pointerdown', (event) => {
                     if (!event.isPrimary || event.button !== 0) return;
+                    if (event.target.closest('a, button, input, select, textarea')) return;
                     suppressClick = false;
                     drag = {
                         id: event.pointerId,
@@ -3731,13 +3903,20 @@
                     drag.velocity = (event.clientX - drag.lastX) / elapsed;
                     drag.lastX = event.clientX;
                     drag.lastTime = event.timeStamp;
-                    if (!drag.moved || reduceCarouselMotion.matches) return;
+                    if (!drag.moved) return;
 
                     const atFirstSlide = slideIndex === 0 && deltaX > 0;
                     const atLastSlide = slideIndex === slides.length - 1 && deltaX < 0;
-                    const dragOffset = atFirstSlide || atLastSlide
-                        ? Math.max(-36, Math.min(36, deltaX * 0.18))
-                        : Math.max(-72, Math.min(72, deltaX * 0.22));
+                    clearStackPreview();
+                    if (atFirstSlide) return;
+                    const previewIndex = slideIndex + (deltaX < 0 ? 1 : -1);
+                    if (previewIndex >= 0 && previewIndex < slides.length) {
+                        slides[previewIndex].classList.add('is-stack-preview');
+                    }
+                    if (reduceCarouselMotion.matches) return;
+                    const dragOffset = atLastSlide
+                        ? Math.max(-18, Math.min(18, deltaX * 0.12))
+                        : Math.max(-60, Math.min(60, deltaX * 0.22));
 
                     slide.classList.add('is-pointer-dragging');
                     slide.style.setProperty('--carousel-drag-offset', `${dragOffset}px`);
@@ -3748,6 +3927,7 @@
                     const deltaY = event.clientY - drag.y;
                     const gesture = drag;
                     drag = null;
+                    clearStackPreview();
                     suppressClick = gesture.moved || Math.hypot(deltaX, deltaY) > 10;
                     const draggedMedia = slide.querySelector('img, .video');
                     const fromTransform = draggedMedia ? getComputedStyle(draggedMedia).transform : 'none';
@@ -3755,6 +3935,11 @@
                     slide.style.removeProperty('--carousel-drag-offset');
 
                     if (Math.abs(deltaX) >= 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        if (slideIndex === slides.length - 1 && deltaX < 0) {
+                            container.querySelector('.case-next')?.click();
+                            window.setTimeout(() => { suppressClick = false; }, 0);
+                            return;
+                        }
                         let step = Math.round(-(deltaX + gesture.velocity * 220) / (container.clientWidth || 1));
                         if (!step) step = deltaX < 0 ? 1 : -1;
                         step = Math.max(-3, Math.min(3, step));
@@ -3774,16 +3959,20 @@
                 slide.addEventListener('pointercancel', event => {
                     if (!drag || drag.id !== event.pointerId) return;
                     drag = null;
+                    clearStackPreview();
                     slide.classList.remove('is-pointer-dragging');
                     slide.style.removeProperty('--carousel-drag-offset');
                 }, { passive: true, signal: carouselLifecycle.signal });
                 slide.addEventListener('click', (event) => {
+                    if (event.target.closest('a, button, input, select, textarea')) return;
                     if (suppressClick) {
                         event.preventDefault();
                         suppressClick = false;
                         return;
                     }
-                    changeSlide(1);
+                    const bounds = container.getBoundingClientRect();
+                    const direction = event.detail === 0 || event.clientX >= bounds.left + bounds.width / 2 ? 1 : -1;
+                    changeSlide(direction);
                 }, { signal: carouselLifecycle.signal });
             });
 

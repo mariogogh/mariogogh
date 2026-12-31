@@ -11,7 +11,7 @@
 ## Structure (current)
 
 - `index.html` — full page: skip link → `<header>` (navbar, logo only) → `<main id="main-content">` (hero, intro, tabs, 7 project carousels, Archive grid, footer) → scripts
-- `<footer class="site-footer">` — inlined from `footer.html`; `.site-footer` is `position:relative; min-height:100vh` and `.section-footer` is `absolute; bottom:0` (replaces the old iframe's fixed positioning)
+- `<footer class="site-footer">` — inlined and outside `.GlobalPadding`/`.theme-surface`; it is sticky to the viewport bottom at `min-height:100svh`, with the hero color in either theme. The Archive section has an opaque, higher stacking layer so scrolling reveals the footer.
 - `footer.html` — kept on disk, no longer referenced by index.html
 - `styles/global.css` — CSS-only `@import` list (JS `@import`s removed — they never executed)
 - `depreciated/`, `projects/` — legacy pages, out of scope, untouched
@@ -21,7 +21,7 @@
 - One `<h1>`: "Mário Gogh". Hero role + intro lede are `<p class="display-h1">` (class replicates h1 metrics — see `tipografia.css`)
 - `<h2 class="sr-only">Selected work</h2>` + `<h2>Archive</h2>`; project names are `<h3 class="name_project">` (carousels) and `<h3 class="display-h1">` (archive)
 - Footer email is `<h2 class="footer-display">` (replicates legacy `<h100>`)
-- Skip link `.skip-link` → `#main-content`; `#navbar:focus-within` reveals off-canvas navbar for keyboard users
+- Skip link `.skip-link` → `#main-content`; the floating navbar reappears for keyboard navigation when Tab is pressed in its active sections
 
 ## Design tokens (`styles/root.css`)
 
@@ -34,10 +34,17 @@ Single `:root` block: fonts, neutral/brand colors, spacing scale (`--space-1…5
 
 ## Interactive components
 
-- **Tabs** (`.tab-button`): `role="tablist/tab/tabpanel"`, `aria-selected`, `aria-controls`, arrow-key navigation
+- **Tabs** (`.tab-button`): `role="tablist/tab/tabpanel"`, `aria-selected`, `aria-controls`, roving `tabindex` (only the active tab is in the Tab order), arrow-key navigation, and Home/End
 - **Carousels** (`.slideshow-container`): prev/next are `<button>` with `aria-label`; 113 progress bars are `<button aria-label="Go to slide N">`; bars keep 4px visual via `::before` inside a 44px hit area; `.prev/.next` min 44px on ≤768px
 - Slides still use `onclick` on `.slide` divs (mouse convenience); keyboard path = prev/next buttons
 - `.image-preview` hover-follow disabled on `≤768px`/`(hover:none)`
+- **Footer**: email hover/focus shows the `Copy email` placeholder and follows the pointer; click copies the address and briefly shows `Copied!`. The two replaceable SVG placeholders are `images/svg/footer-copy.svg` and `images/svg/footer-copied.svg`. While the revealed footer is idle, all catalog stickers appear in random order without sound, are draggable above the content, and reuse the avatar stickers' staggered falling exit when scrolling resumes. Add/remove sticker paths in `styles/stickers.js` to update both the avatar and footer.
+- **Mobile typography**: About, Archive, and the portfolio tabs share `--font-size-section-mobile` (24–32px); project names retain the smaller mobile heading scale. Footer stickers use the same 96–180px responsive width as avatar stickers, with randomized positions.
+- **Avatar vs. floating navbar**: the avatar is hidden in the hero and shown from the moment the intro enters the viewport; it stays visible while the page is idle or a carousel is used. The floating navbar tracks About, the selected Feed/Works view (including Archive), and Contact from their natural document positions; it independently hides after 1.2 seconds without scrolling or when a carousel is used. Both hide when the footer reaches the navigation line and return immediately on upward scrolling. `styles/navigation_state.js` supplies the shared footer/scroll-direction state and natural scroll target so sticky geometry cannot mark Contact early or break its anchor.
+- **Work navigation**: the floating Feed/Works links and the portfolio tabs scroll to `#feed-filters` (24px from the viewport top) or the first case, `#case-itau` (84px desktop / 72px mobile). Direct hashes select the corresponding tab before scrolling.
+- **Visual Feed**: four masonry columns on desktop and one on mobile; filters are All, Illustration, Graphic Design, Interface, Made with AI, Photography, and Music. Edit per-item `data-feed-category` (space-separated), `data-feed-title` (caption), `data-feed-description`, and optional `data-feed-href` (original link override) in `index.html`. Each linked item opens its original destination directly on all devices; embedded players keep playback controls and get a separate original link below. Captions use 12px regular text and 24px filled platform icons at 90% opacity: set `feed-caption--light` for white text and a dark bottom gradient, `feed-caption--dark` for near-black text and a white gradient, or add `feed-caption--none` to disable the gradient; no class defaults to white. Choose the icon with `feed-platform-instagram`, `feed-platform-behance`, `feed-platform-youtube`, `feed-platform-threads`, `feed-platform-linkedin`, `feed-platform-unsplash`, `feed-platform-spotify`, `feed-platform-soundcloud`, `feed-platform-dribbble`, `feed-platform-figma`, `feed-platform-bandcamp`, or `feed-platform-external`. Shared Phosphor and Simple Icons live in `styles/visual_feed.js` (licenses in `styles/visual_feed_icons.LICENSE`); gallery images and embeds use `--radius-feed` (12px).
+- **Selected work cases**: the 12-column case grid collapses to 8/4 columns on tablet/mobile. `styles/case_studies.js` inserts project detail, results, and credits slides without replacing original case media; it moves existing credit content into the last slide and keeps verified Ame/Prism outcomes while leaving unverified metrics as placeholders. Mobile skips detail/credits and the top “The work” column. Case eyebrows, including the summary and “The work” labels, share the 12px caption token; body copy uses 80% opacity, and project details use two six-column text regions on desktop. Cover-derived palettes and cursor assets are editable there and in `images/svg/case-hand-*.svg`; the open hand points inward on each hovered side, while pressing and dragging follow the side or movement. Desktop interaction keeps the carousel at its original size without blur; dragging or clicking reveals the adjacent slide underneath. Click/keyboard transitions move horizontally without rotating the slide; drag retains its separate tilt. The first slide disables Back, and forward Next actions on the last slide advance to the next case. Controls hide on click/drag and return after 2 seconds of inactivity; progress remains visible throughout.
+- **Workspace skills**: the supplied design skills are installed under `.github/skills/`; `work-co-design` includes its references and the supplied complete edition as `complete.md`.
 
 ## A11y status
 
@@ -56,8 +63,11 @@ Single `:root` block: fonts, neutral/brand colors, spacing scale (`--space-1…5
 
 - **Tabs**: `.tab-panel.active` plays `tab-panel-in` (opacity + translateY 8px, 240ms ease-out)
 - **Carousels**: single surviving init script (was 8 duplicated copies — 6 removed, 266 dead inline `onclick` attrs stripped + 7 dead `.loading`-class click scripts removed); slides crossfade via `opacity/visibility` 300ms (no display toggling); only the active slide's videos play; arrow keys work when focus is inside the carousel
+- **Carousel readout**: the slide count stays in the accessibility tree but is visually hidden; the progress line remains visible and uses theme-aware track and fill colors.
 - **Press feedback**: `.button`/`.tab-button`/`.prev`/`.next`/`.progress-bar` get `scale(0.97)`/`scaleY(1.6)` on `:active` (160ms ease-out)
 - **Hero images**: `hero-fade-in` 500ms ease-out on `.hero_img_A/AB`
+- **Hero stickers**: sit on the right of the hero artwork; they appear in sequence at 2s / 2.25s / 2.5s after loading or returning to the hero top, and fall in randomized order when scrolling starts. The interactive Easter Egg stickers fall independently when scrolling resumes, in randomized order with 160ms spacing (base spread capped at 800ms); direct drag/keyboard dismissal stays immediate.
+- **Avatar sticker sound**: each avatar click (mouse, touch, or keyboard) plays a short, dry synthesized click via Web Audio; no asset or autoplay is used, and the visual interaction still works when audio is unavailable.
 - All motion collapses under `prefers-reduced-motion` (global rule)
 
 ## Dead code (files left on disk per "remove dead imports only")
@@ -75,11 +85,11 @@ Single `:root` block: fonts, neutral/brand colors, spacing scale (`--space-1…5
 
 ## Media standardization & typography tokens (latest pass)
 
-- **Slide frame**: `.slideshow-container` uses `aspect-ratio: 3200/1864` (matches reference imagery); `.slide` is `position:absolute; inset:0` and only `.slide.active` displays. All media (`img`, `.video`, `.slide_grid .item`) is `width/height:100%` + `object-fit:cover` at every breakpoint — image↔video switches produce zero layout shift.
+- **Slide frame**: `.slideshow-container` uses `aspect-ratio: 3200/1864` (matches reference imagery); `.slide` is `position:absolute; inset:0` and only `.slide.active` displays. All media (`img`, `.video`, `.slide_grid .item`) is `width/height:100%` at every breakpoint — image↔video switches produce zero layout shift. Static case images use `contain`; videos and GIFs (including reduced-motion posters) use `cover` and 16px corners. Case wrappers must not use paint containment (`content-visibility: auto`): it clips dragged cards and the progress bar below the frame.
 - **Carousel controls**: `.prev`/`.next` are 44px circles — `rgba(18,18,18,.45)` + `backdrop-filter: blur(8px)` + `1px solid rgba(255,255,255,.2)`, thin-stroke (1.5) SVG chevrons via `currentColor`.
 - **Type tokens**: full scale in `:root` (`--font-size-*`, `--line-height-*`, `--letter-spacing-*`, `--font-weight-*`); `tipografia.css` consumes them.
 - **Font test**: `--font-active` switches all three font tokens. Active = `"InterDisplay","Inter var","Inter","DM Sans",sans-serif` (loaded via `rsms.me/inter/inter.css`, `font-optical-sizing:auto`). Revert = set `--font-active: var(--font-stack-dm-sans)`.
-- **Gallery hover**: `.item-gallery` media zooms `scale(105%)`/embeds `scale(1.03)` over 300ms `cubic-bezier(0.23,1,0.32,1)`, hover-capable pointers only, transitions on base elements so un-hover animates back.
+- **Gallery hover**: `.item-gallery` media zooms `scale(1.03)`/embeds `scale(1.02)` after 120ms over 480ms `cubic-bezier(0.22,1,0.36,1)`; leaving restores the media over 360ms without delay. Hover-capable pointers only; reduced motion disables the movement.
 - **Cache-busting**: `index.html` links `global.css?v=4` and every local `@import` in `global.css` carry `?v=N` cache-busters (python http.server heuristic caching was serving stale CSS). Bump `v` on the `global.css` link and any changed `@import` after edits.
 
 ## Copy/a11y/affordance pass (latest)
@@ -87,7 +97,7 @@ Single `:root` block: fonts, neutral/brand colors, spacing scale (`--space-1…5
 - Copy fixes: "present in", "21h of interviews and tests", "better use of time in meetings", "Mário Gogh" accent normalization (6 spots + footer), "Strategy direction" (was "Estrategy"), missing colons/spaces/commas across TEAM credit blocks.
 - Archive items: each `.work-list` empty `box-L-2collumn` now holds an `.eyebrown` discipline tag (AI · App concept / Brand identity / Web design · UX writing / Product design · Illustration / Web · iOS app / Visual identity) — derived from Behance slugs + legacy project pages; **flagged for author sign-off** (Officeless/Ethera/Novatics disciplines inferred).
 - Alts: 112 generic "Slide N" → "<Project> case study — image N"; 27 slide videos got `aria-label`; hero artwork alt → "Selected artwork by Mário Gogh"; Instagram video-link got `aria-label="View Poster Lula on Instagram"`.
-- Scroll-to-top: avatar + circle button are `<a href="#top">` (52px/64px targets, `display:block` hit area, global `:focus-visible` ring, reduced-motion → instant jump via `scroll-behavior:auto !important`).
+- Scroll-to-top: the 64px circle button scrolls to the top (global `:focus-visible` ring, reduced-motion → instant jump). The separate avatar button reveals surprise stickers.
 
 ## CSS architecture (7-1 + cascade layers)
 

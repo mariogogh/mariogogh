@@ -1,0 +1,320 @@
+.portfolio-sheet.feed-viewer {
+    --viewer-bg: #131313;
+    --viewer-text: #ffffff;
+    --viewer-muted: #a2a6a3;
+    --viewer-border: rgba(255, 255, 255, 0.15);
+    --viewer-accent: color-mix(in srgb, var(--hero) 70%, white);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--viewer-text);
+}
+
+[data-theme="light"] .portfolio-sheet.feed-viewer {
+    --viewer-bg: #f6f6f6;
+    --viewer-text: #131313;
+    --viewer-muted: #595959;
+    --viewer-border: rgba(19, 19, 19, 0.15);
+    --viewer-accent: var(--hero);
+}
+
+.portfolio-sheet.feed-viewer[open] {
+    display: block;
+}
+
+.portfolio-sheet.feed-viewer::backdrop {
+    background: var(--viewer-bg);
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+}
+
+.portfolio-sheet.feed-viewer.is-open::backdrop {
+    opacity: 1;
+}
+
+.feed-viewer__surface {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: var(--viewer-bg);
+    opacity: 0;
+    transform: scale(0.985);
+    transition: opacity 240ms ease-out, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feed-viewer.is-open .feed-viewer__surface {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.feed-viewer__close {
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    right: 24px;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--viewer-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.feed-viewer__close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.feed-viewer__stage {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    place-items: center;
+    padding: clamp(32px, 6vw, 88px) clamp(64px, 7vw, 112px);
+}
+
+.feed-viewer__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.feed-viewer__media img,
+.feed-viewer__media video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+    object-fit: contain;
+    border: 0;
+    border-radius: var(--radius-img);
+    overflow: hidden;
+}
+
+.feed-viewer__media iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    margin: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--radius-img);
+}
+
+.feed-viewer__previous,
+.feed-viewer__next {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(18, 18, 18, 0.45);
+    color: #ffffff;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 160ms ease-out, transform 160ms ease-out;
+}
+
+.feed-viewer__previous {
+    left: 20px;
+}
+
+.feed-viewer__next {
+    right: 20px;
+}
+
+.feed-viewer__previous svg,
+.feed-viewer__next svg {
+    width: 18px;
+    height: 18px;
+}
+
+.feed-viewer__previous:disabled,
+.feed-viewer__next:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .feed-viewer__previous:not(:disabled):hover,
+    .feed-viewer__next:not(:disabled):hover {
+        background: rgba(18, 18, 18, 0.65);
+    }
+}
+
+.feed-viewer__previous:not(:disabled):active,
+.feed-viewer__next:not(:disabled):active {
+    transform: translateY(-50%) scale(0.97);
+}
+
+.feed-viewer__info {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 100px clamp(16px, 2.5vw, 32px) 32px;
+    overflow: hidden;
+    border-left: 1px solid var(--viewer-border);
+}
+
+.feed-viewer__eyebrow,
+.feed-viewer__copyright {
+    color: var(--viewer-muted);
+    font-size: var(--font-size-caption);
+}
+
+.feed-viewer__info h2 {
+    margin: 0;
+    color: var(--viewer-text);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.feed-viewer__description {
+    color: var(--viewer-text);
+    line-height: 1.5;
+}
+
+.feed-viewer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--viewer-text);
+    font-size: var(--font-size-small);
+    text-decoration: none;
+}
+
+.feed-viewer__link::after {
+    content: none;
+}
+
+.feed-viewer__link-label {
+    position: relative;
+    text-decoration: none;
+}
+
+.feed-viewer__link-label::after {
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    left: 0;
+    height: 1px;
+    background: var(--viewer-accent);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms ease-out;
+}
+
+.feed-viewer__link:hover .feed-viewer__link-label::after,
+.feed-viewer__link:focus-visible .feed-viewer__link-label::after {
+    transform: scaleX(1);
+}
+
+.feed-viewer__platform {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.feed-viewer__platform svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.feed-viewer__link-arrow {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.feed-viewer__link[hidden] {
+    display: none;
+}
+
+.feed-viewer__copyright {
+    margin-top: auto;
+    line-height: 1.5;
+}
+
+body.feed-viewer-open {
+    overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+    .feed-viewer__stage {
+        padding-inline: 70px;
+    }
+
+    .feed-viewer__previous {
+        left: 12px;
+    }
+
+    .feed-viewer__next {
+        right: 12px;
+    }
+}
+
+@media (min-width: 769px) and (max-height: 650px) {
+    .feed-viewer__info {
+        gap: 12px;
+        padding-top: 72px;
+    }
+
+    .feed-viewer__copyright {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-sheet.feed-viewer,
+    .feed-viewer__info {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-sheet.feed-viewer::backdrop,
+    .feed-viewer__surface,
+    .feed-viewer__previous,
+    .feed-viewer__next {
+        transition: none;
+    }
+}

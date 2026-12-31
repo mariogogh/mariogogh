@@ -20,7 +20,7 @@
 
 .about__title {
     font-family: var(--hero-font);
-
+    font-size: clamp(var(--font-size-h3), var(--font-size-h1), 2.5rem);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-display);
     letter-spacing: var(--letter-spacing-tighter);
@@ -246,7 +246,7 @@
     transform: translate(-50%, 0);
     opacity: 1;
     visibility: visible;
-    pointer-events: none;
+    pointer-events: auto;
     transition-delay: 0s;
 }
 
@@ -325,6 +325,13 @@
     .about__intro {
         gap: 30px;
         padding-top: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .about__title {
+        font-size: var(--font-size-section-mobile);
+        font-weight: var(--font-weight-medium);
     }
 }
 

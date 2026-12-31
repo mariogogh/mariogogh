@@ -1,8 +1,9 @@
-// Tempo (ms) após parar a rolagem até ocultar o menu flutuante e o avatar
+// Tempo (ms) após parar a rolagem até ocultar o menu flutuante
 const navHideDelay = 1200;
 
 function onSlideshowInteraction(callback) {
     document.querySelectorAll(".slideshow-container").forEach(slideshow => {
+        if (slideshow.closest("#panel-cases")) return;
         slideshow.addEventListener("pointermove", event => {
             if (event.pointerType === "mouse") callback();
         }, { passive: true });
@@ -19,12 +20,13 @@ const aboutLink = nav.querySelector('a[href="#about"]');
 const links = Array.from(nav.querySelectorAll("a[href]"));
 const workSection = document.querySelector("#works");
 const contactSection = document.querySelector("#contact");
+const archiveSection = document.querySelector(".archive_works");
 const tabs = document.querySelector(".tabs");
 const backToTop = document.querySelector(".back-to-top");
 const backToTopContainer = backToTop.closest(".svg-right-fixed");
 const mobileViewport = window.matchMedia("(max-width: 767px)");
 const lifecycle = new AbortController();
-const sections = [aboutSection, workSection, contactSection].filter(Boolean);
+const sections = [aboutSection, workSection, archiveSection].filter(Boolean);
 const sectionObserver = new IntersectionObserver(updateActiveNavigation, {
     rootMargin: "-40% 0px -45% 0px",
     threshold: 0
@@ -34,6 +36,8 @@ let navVisible = false;
 let navIdle = false;
 let navHideTimer;
 let scrollFrame = 0;
+let workScrollFrame = 0;
+let suppressTabScroll = false;
 let selectedView = document.querySelector(".tab-button.active")?.dataset.target || "all";
 
 function setActiveNavLink(link) {
@@ -48,14 +52,15 @@ function setActiveNavLink(link) {
 }
 
 function updateActiveNavigation() {
-    const activationLine = window.innerHeight * 0.42;
-    const currentSection = sections
-        .map(section => ({ section, bounds: section.getBoundingClientRect() }))
-        .filter(({ bounds }) => bounds.top <= activationLine && bounds.bottom >= activationLine)
-        .sort((a, b) => a.bounds.bottom - a.bounds.top - (b.bounds.bottom - b.bounds.top))[0]
-        ?.section;
+    const state = window.portfolioNavigation.getState();
+    const aboutTop = aboutSection.getBoundingClientRect().top;
+    const workTop = workSection.getBoundingClientRect().top;
+    const currentSection = aboutTop > state.activationLine ? null
+        : state.footerReached ? contactSection
+        : workTop <= state.activationLine ? workSection
+        : aboutSection;
 
-    const shouldShowNav = currentSection === workSection || currentSection === contactSection;
+    const shouldShowNav = Boolean(currentSection) && !state.footerHidden;
     if (navVisible !== shouldShowNav) {
         navVisible = shouldShowNav;
         renderNavVisibility();
@@ -96,9 +101,63 @@ function scheduleNavHide() {
 }
 
 function showNav() {
+    if (window.portfolioNavigation.getState().footerHidden) {
+        hideNav();
+        return;
+    }
     navIdle = false;
     renderNavVisibility();
     scheduleNavHide();
+}
+
+function scrollToContact(behavior = "smooth") {
+    const { footerScrollTop } = window.portfolioNavigation.getState();
+    if (!Number.isFinite(footerScrollTop)) return;
+    window.scrollTo({ top: footerScrollTop, behavior });
+}
+
+function followContactHash() {
+    if (window.location.hash !== "#contact") return;
+    window.requestAnimationFrame(() => scrollToContact("instant"));
+}
+
+function activateWorkTab(view) {
+    const tab = document.querySelector(`.tab-button[data-target="${view}"]`);
+    if (!tab || tab.classList.contains("active")) return;
+    suppressTabScroll = true;
+    try {
+        tab.click();
+    } finally {
+        suppressTabScroll = false;
+    }
+}
+
+function scheduleWorkScroll(view, behavior = "smooth", targetId) {
+    if (workScrollFrame) window.cancelAnimationFrame(workScrollFrame);
+    workScrollFrame = window.requestAnimationFrame(() => {
+        workScrollFrame = 0;
+        const target = document.getElementById(targetId || (view === "cases" ? "case-itau" : "feed-filters"));
+        if (!target) return;
+        let top = 0;
+        for (let node = target; node; node = node.offsetParent) top += node.offsetTop;
+        const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({
+            top: Math.max(0, top - margin),
+            behavior: reducedMotion ? "instant" : behavior
+        });
+    });
+}
+
+function followWorkHash(behavior = "instant") {
+    const caseId = window.location.hash.startsWith("#case-") ? window.location.hash.slice(1) : null;
+    const view = caseId ? "cases"
+        : window.location.hash === "#feed-filters" ? "all" : null;
+    if (!view) return;
+    activateWorkTab(view);
+    selectedView = view;
+    setActiveNavLink(links[view === "cases" ? 2 : 1]);
+    scheduleWorkScroll(view, behavior, caseId);
 }
 
 function updateBackToTop() {
@@ -134,6 +193,17 @@ window.addEventListener("resize", () => {
     updateActiveNavigation();
     updateBackToTop();
 }, { passive: true, signal: lifecycle.signal });
+window.addEventListener("hashchange", followContactHash, { signal: lifecycle.signal });
+window.addEventListener("hashchange", () => followWorkHash("smooth"), { signal: lifecycle.signal });
+if (window.location.hash.startsWith("#case-") || window.location.hash === "#feed-filters") {
+    window.addEventListener("DOMContentLoaded", () => followWorkHash(), { once: true, signal: lifecycle.signal });
+}
+if (window.location.hash === "#contact") {
+    followContactHash();
+    window.addEventListener("load", () => {
+        if (window.portfolioNavigation.getState().direction >= 0) followContactHash();
+    }, { once: true, signal: lifecycle.signal });
+}
 
 nav.addEventListener("pointerleave", scheduleNavHide, { signal: lifecycle.signal });
 nav.addEventListener("focusout", scheduleNavHide, { signal: lifecycle.signal });
@@ -154,16 +224,27 @@ updateBackToTop();
 nav.addEventListener("click", event => {
     const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
     if (!link || !nav.contains(link)) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     if (link.dataset.view) {
         selectedView = link.dataset.view;
-        const tab = document.querySelector(`.tab-button[data-target="${selectedView}"]`);
-        tab?.click();
+        activateWorkTab(selectedView);
     }
     setActiveNavLink(link);
 
-    const target = document.querySelector(link.getAttribute("href"));
+    const href = link.getAttribute("href");
+    const target = document.querySelector(href);
     target?.focus({ preventScroll: true });
+    if (link.dataset.view) {
+        event.preventDefault();
+        if (window.location.hash !== href) window.history.pushState(null, "", href);
+        scheduleWorkScroll(selectedView);
+    } else if (target === contactSection) {
+        event.preventDefault();
+        if (window.location.hash !== href) window.history.pushState(null, "", href);
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        scrollToContact(reducedMotion ? "instant" : "smooth");
+    }
 }, { signal: lifecycle.signal });
 
 nav.addEventListener("keydown", event => {
@@ -198,9 +279,11 @@ tabs?.addEventListener("click", event => {
     if (!button) return;
 
     selectedView = button.dataset.target || "all";
-    if (document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.42)
-        ?.closest("#works")) {
-        setActiveNavLink(links[selectedView === "cases" ? 2 : 1]);
+    setActiveNavLink(links[selectedView === "cases" ? 2 : 1]);
+    if (!suppressTabScroll) {
+        const hash = selectedView === "cases" ? "#case-itau" : "#feed-filters";
+        if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
+        scheduleWorkScroll(selectedView);
     }
 }, { signal: lifecycle.signal });
 
@@ -218,4 +301,5 @@ window.addEventListener("pagehide", () => {
     resizeObserver?.disconnect();
     clearTimeout(navHideTimer);
     if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+    if (workScrollFrame) window.cancelAnimationFrame(workScrollFrame);
 }, { once: true });

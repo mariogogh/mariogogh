@@ -38,6 +38,7 @@
    --font-size-h1-mobile: clamp(2rem, 5vw, 2.5rem);
    --font-size-h2-mobile: clamp(1.75rem, 4.5vw, 2.25rem);
    --font-size-h3-mobile: clamp(1.25rem, 4vw, 1.625rem);
+   --font-size-section-mobile: clamp(1.5rem, 6vw, 2rem);
    --font-size-lead-mobile: 26px;
 
    /* Line height / tracking / weight */
@@ -114,6 +115,8 @@
    --span3: #355C36;
    --span1: #191919;
    --svg: #989898;
+   --slideshow-progress: rgba(255, 255, 255, 0.24);
+   --slideshow-progress-active: var(--main-w-100);
 
    /* Type utilities */
    --Type-color-black: rgba(0, 0, 0, 0.7);
@@ -139,6 +142,7 @@
 
    /* Radius / shadow / motion */
    --radius-img: 16px;
+   --radius-feed: 12px;
    --radius-pill: 999px;
    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);

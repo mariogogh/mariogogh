@@ -3,6 +3,10 @@
     background-color: #f6f6f6;
 }
 
+[data-theme="light"] .bg-div-all {
+    background-color: #f6f6f6;
+}
+
 [data-theme="light"] .theme-surface {
     --main-100: #f6f6f6;
     --main-90: #e5e5e5;
@@ -23,4 +27,12 @@
 
 [data-theme="light"] .theme-surface .name-project-icon path {
     fill: var(--main-w-100);
+}
+
+.theme-surface {
+    --feed-accent: color-mix(in srgb, var(--hero) 70%, white);
+}
+
+[data-theme="light"] .theme-surface {
+    --feed-accent: var(--hero);
 }

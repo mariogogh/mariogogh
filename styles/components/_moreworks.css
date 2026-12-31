@@ -1,8 +1,11 @@
 .archive_works {
-    padding: 0px;
+    padding-block-end: clamp(200px, 28vw, 400px);
 }
 
-
+main > .GlobalPadding.theme-surface {
+    position: relative;
+    z-index: 1;
+}
 
 .more_works {
     position: relative;
@@ -13,7 +16,7 @@
 
     align-content: flex-start;
     display: grid;
-    padding-bottom: 50px;
+    padding-bottom: 0;
     margin: 0 auto;
     z-index: 1;
     cursor: var(--cursor);
@@ -27,11 +30,6 @@
 }
 
 
-
-.work-list .box-L {
-    width: 100%;
-
-}
 
 .more_works a {
     cursor: var(--cursor);
@@ -60,17 +58,6 @@
 }
 
 
-.more_works .box-R-2collumn {
-    padding-left: 104px;
-    display: flex;
-    padding-left: 20%;
-    width: 25%;
-
-
-
-}
-
-
 .more_works .box-L-2collumn {
     padding-left: 3px;
     padding-top: 45px;
@@ -82,7 +69,8 @@
     width: 100%;
     align-items: center;
     display: flex;
-    align-content: flex-start cursor: pointer;
+    align-content: flex-start;
+    cursor: pointer;
 }
 
 .svg-color {
@@ -151,7 +139,7 @@
     .more_works {
         display: flex;
         flex-direction: column;
-        padding: 20px;
+        padding: 0;
     }
 
     .more_works .section-hero-elements {
@@ -160,19 +148,8 @@
         padding: 0px;
     }
 
-    .more_works .box-R-2collumn {
-        padding-left: 10%;
-        padding-right: 0px;
-        padding-top: 16px;
-
-    }
-
-
-
-
     .more_works .content-full-screen {
-        padding: 18px;
-
+        padding-inline: 0;
     }
 
     .work-list .svg-line-bar {
@@ -345,11 +322,12 @@ body.sheet-open main {
     }
 }
 
-#panel-cases .cases > div {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 1200px;
-}
-
 #panel-cases .name_project[id] {
     scroll-margin-top: 84px;
+}
+
+@media (max-width: 768px) {
+    #panel-cases .name_project[id] {
+        scroll-margin-top: 72px;
+    }
 }

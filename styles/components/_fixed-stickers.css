@@ -36,23 +36,23 @@
 /* 1. 2027 acima da borda do card e FRESH BUILD dentro do card */
 .pos-2027 {
   top: -16.5%;
-  left: -4.7%;
+  right: -4.7%;
   width: 20.8%;
   z-index: 1;
 }
 
-/* 2. ON AIR sobrepondo o canto de FRESH BUILD e saindo à esquerda */
+/* 2. ON AIR sobrepondo o canto de FRESH BUILD e saindo à direita */
 .pos-onair {
   top: 1.5%;
-  left: -6.3%;
+  right: -6.3%;
   width: 15.2%;
   z-index: 3;
 }
 
-/* 3. Personagem Pen Tool por baixo do ON AIR, à esquerda de Saturno */
+/* 3. Personagem Pen Tool por baixo do ON AIR, à direita de Saturno */
 .pos-pentool {
   top: 8.2%;
-  left: 1%;
+  right: 1%;
   width: 14.5%;
   z-index: 2;
 }
@@ -64,28 +64,60 @@
 
 .stickers-enabled .sticker-pop {
   opacity: 0;
+  visibility: hidden;
+}
+
+.stickers-enabled .sticker-drag {
+  pointer-events: none;
 }
 
 .stickers-enabled .sticker-drag.is-visible .sticker-pop {
-  animation: stickerPopUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  animation: stickerPopUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--sticker-delay, 0s) backwards;
+}
+
+.stickers-enabled .sticker-drag.is-falling .sticker-pop {
+  pointer-events: none;
+  visibility: visible;
+  animation: heroStickerFall 700ms cubic-bezier(0.4, 0, 0.7, 0.2) forwards;
 }
 
 .delay-1 {
-  animation-delay: 4s;
+  --sticker-delay: 0s;
 }
 
 .delay-2 {
-  animation-delay: 4.25s;
+  --sticker-delay: 0.25s;
 }
 
 .delay-3 {
-  animation-delay: 4.5s;
+  --sticker-delay: 0.5s;
 }
 
 @keyframes stickerPopUp {
   0% {
     opacity: 0;
+    visibility: hidden;
     transform: scale(0.2);
+  }
+
+  @keyframes heroStickerFall {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--fall-x, 0), calc(100vh + 200px), 0)
+        rotate(var(--fall-rotation, 18deg)) scale(0.8);
+    }
+  }
+
+  1% {
+    visibility: visible;
   }
 
   70% {
@@ -123,17 +155,17 @@
 /* --- AJUSTE MOBILE --- */
 @media (max-width: 768px) {
 
-  /* Evita corte na borda esquerda da tela do celular */
+  /* Evita corte na borda direita da tela do celular */
   .sticker-img {
     scale: 1.25;
   }
 
   .pos-2027 {
-    left: -3.5%;
+    right: -3.5%;
   }
 
   .pos-onair {
-    left: -4.8%;
+    right: -4.8%;
   }
 }
 
@@ -141,5 +173,12 @@
   .stickers-enabled .sticker-drag.is-visible .sticker-pop {
     animation: none;
     opacity: 1;
+    visibility: visible;
+  }
+
+  .stickers-enabled .sticker-drag.is-falling .sticker-pop {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
   }
 }

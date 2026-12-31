@@ -119,6 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (fallbackTimeout) { clearTimeout(fallbackTimeout); fallbackTimeout = null; }
         setTimeout(() => {
             if (loadingScreen.parentNode) loadingScreen.remove();
+            window.dispatchEvent(new Event("portfolio:loading-complete"));
         }, 500);
     }
 

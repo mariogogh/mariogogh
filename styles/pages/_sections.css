@@ -285,7 +285,42 @@
 
 }
 
+.archive_works .content-titulo {
+    height: auto;
+}
+
+.archive_works .section-hero-elements {
+    align-items: center;
+}
+
+.archive_works .box-L {
+    flex: 1;
+    width: auto;
+    height: auto;
+    padding: 0;
+}
+
+.archive_works .box-R-2collumn {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto;
+    height: auto;
+    padding: 0;
+}
+
+.archive_works .box-R-2collumn svg {
+    width: clamp(40px, 5vw, 64px);
+    height: auto;
+    float: none;
+}
+
 @media (max-width: 600px) {
+    .intro-statement {
+        padding-left: 0;
+    }
+
     #panel-cases {
         text-align: left;
     }
