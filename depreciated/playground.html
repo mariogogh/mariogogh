@@ -26,9 +26,6 @@
     <!-- ALL SCRIPTS -->
     <!-- ALL SCRIPTS -->
 
-    <!-- Coockies -->
-
-
     <script>
         window['_fs_host'] = 'fullstory.com';
         window['_fs_script'] = 'edge.fullstory.com/s/fs.js';
@@ -77,15 +74,8 @@
                     f = "XMLHttpRequest", g._w = {}, g._w[f] = m[f], g._w[s] = m[s], m[s] && (m[s] = function () { return g._w[s].apply(this, arguments) }), g._v = "2.0.0")
         }(window, document, window._fs_namespace, "script", window._fs_script);
     </script>
-    <!-- Elfsight Cookie Consent | Untitled Cookie Consent -->
-
-
-    <script src="https://static.elfsight.com/platform/platform.js" async></script>
-    <div class="elfsight-app-a132ef07-972d-41ef-b774-7d054173111d" data-elfsight-app-lazy></div>
-    <!-- Coockies -->
     <!-- HEADER SCRIPT -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
 
     <script>
         AOS.init();
@@ -116,81 +106,10 @@
                 document.getElementById("navbar").style.top = "-400px";
             }
         }
-        <style >
-
-            #cookie - banner.show {
-                display: flex;
-        }
-
-            #cookie - banner.buttons {
-                display: flex;
-            justify - content: flex - end;
-            gap: 10px;
-        }
-
-            #cookie - banner button {
-                border: none;
-            padding: 10px 15px;
-            border - radius: 5px;
-            cursor: pointer;
-            font - size: 14px;
-            transition: background 0.3s ease;
-        }
-
-            #cookie - banner button.accept {
-                background - color: #022720;
-            color: white;
-        }
-
-            #cookie - banner button.accept:hover {
-                background - color: #034036;
-        }
-
-            #cookie - banner button.decline {
-                background - color: #6c757d;
-            color: white;
-        }
-
-            #cookie - banner button.decline:hover {
-                background - color: #5a6268;
-        }
-
-        </style >
-
     </script>
 
-
-    <script>
-        const banner = document.getElementById('cookie-banner');
-        const acceptBtn = document.getElementById('accept-cookies');
-        const rejectBtn = document.getElementById('reject-cookies');
-
-        // Checa se o usuário já escolheu
-        const consent = localStorage.getItem('cookieConsent');
-        if (!consent) {
-            banner.classList.add('show');
-        }
-
-        // Usuário aceita
-        acceptBtn.addEventListener('click', () => {
-            localStorage.setItem('cookieConsent', 'accepted');
-            banner.classList.remove('show');
-        });
-
-        // Usuário recusa
-        rejectBtn.addEventListener('click', () => {
-            localStorage.setItem('cookieConsent', 'rejected');
-            banner.classList.remove('show');
-        });
-    </script>
-
-
-
-
-    <!-- Coockies -->
     <!-- HEADER SCRIPT -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
 
     <script>
         AOS.init();

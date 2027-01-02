@@ -131,6 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
         caption.append(label, icon);
         anchor.append(caption);
         anchor.setAttribute("aria-label", `${title} on ${platforms[platform].label}`);
+        const description = item.dataset.feedDescription;
+        if (description && description !== title) anchor.setAttribute("aria-description", description);
     };
 
     const entries = items.map((item, index) => {

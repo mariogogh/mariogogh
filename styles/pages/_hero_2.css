@@ -11,6 +11,7 @@
     z-index: 50;
     padding-bottom: -2px;
     position: sticky;
+    overflow-x: clip;
     /* Create the parallax scrolling effect */
 }
 
